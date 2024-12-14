@@ -1,0 +1,19 @@
+import { Component, signal, Signal } from '@angular/core';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { SwiperComponent } from '../swiper/swiper.component';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [CommonModule, FaIconComponent, SwiperComponent, NgOptimizedImage],
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.scss',
+})
+export class HomeComponent {
+  slides: Signal<string[]> = signal(
+    ['slide-signature', 'slide-check', 'slide-selfie'].map(
+      (imgName) => `/images/webp/${imgName}.webp`,
+    ),
+  );
+}

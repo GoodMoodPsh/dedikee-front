@@ -1,0 +1,61 @@
+@import '../../../styles/variables';
+
+.stage {
+  position: relative;
+  overflow: hidden;
+
+  &:before {
+    position: absolute;
+    content: '';
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/images/webp/stage.webp');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: brightness(50%);
+    z-index: -1;
+  }
+
+  .stage-content {
+    padding-top: 5rem;
+    padding-bottom: 20rem;
+  }
+}
+
+.newsletter {
+  padding: 11.25rem 0rem 5rem 0rem;
+}
+
+:host {
+  ::ng-deep {
+    .home-slide-img {
+      position: relative !important;
+      width: auto !important;
+      height: 22.5rem !important;
+      margin: 0 1.25rem;
+    }
+  }
+}
+
+@media (min-width: $lg-breakpoint) {
+  .newsletter {
+    padding: 15rem 0rem 7.5rem 0rem;
+  }
+}
+
+@media (min-width: $md-breakpoint) {
+  .newsletter {
+    padding: 15rem 0rem 7.5rem 0rem;
+  }
+
+  :host {
+    ::ng-deep {
+      .home-slide-img {
+        height: 30rem !important;
+        margin: 0 2.5rem;
+      }
+    }
+  }
+}

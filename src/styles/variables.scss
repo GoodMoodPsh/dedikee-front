@@ -1,0 +1,9 @@
+@import '../../node_modules/bootstrap/scss/functions';
+@import '../../node_modules/bootstrap/scss/variables';
+
+// breakpoints
+$md-breakpoint: map-get($grid-breakpoints, md);
+$lg-breakpoint: map-get($grid-breakpoints, lg);
+
+// colors
+$dark-grey: #2d2e33;

@@ -7,9 +7,11 @@
 @import '../node_modules/bootstrap/scss/functions';
 
 // 2. Include any default variable overrides here
+// colors
 $primary: #ffdb1f;
 $black: #171717;
 
+// buttons
 $btn-padding-y: 1.5rem;
 $btn-padding-x: 2.5rem;
 $btn-border-radius: 4.375rem;
@@ -41,6 +43,7 @@ $btn-font-size: 0.75rem;
 @import '../node_modules/bootstrap/scss/utilities/api';
 
 // 8. Add additional custom code here
+@import './styles/variables';
 
 @font-face {
   font-family: 'Unbounded';
@@ -64,8 +67,9 @@ h3 {
   letter-spacing: 0.06rem;
 }
 
-$md-breakpoint: map-get($grid-breakpoints, md);
-$lg-breakpoint: map-get($grid-breakpoints, lg);
+.text-dark-grey {
+  color: $dark-grey;
+}
 
 $corner: 2.5rem;
 $corner-md: 3.75rem;

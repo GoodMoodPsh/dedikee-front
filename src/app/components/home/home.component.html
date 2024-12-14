@@ -1,0 +1,39 @@
+<section class="section stage corner-bottom">
+  <div class="stage-content container d-flex flex-column align-items-center">
+    <h3 class="text-primary fw-bold">DEDIKEE</h3>
+
+    <h1 class="text-white text-center text-uppercase mt-3 mb-5 fw-bold">
+      une vidéo personnalisée<br />de TAYC en quelques clicks
+    </h1>
+
+    <button type="button" class="btn btn-primary text-uppercase">
+      Commander ma dedikee
+      <fa-icon class="ms-2" icon="play"></fa-icon>
+    </button>
+  </div>
+</section>
+
+<section class="newsletter">
+  <h3 class="text-primary fw-bold text-center">NEWSLETTER</h3>
+
+  <h1 class="text-dark-grey text-center text-uppercase mt-3 mb-5 fw-bold">
+    Restez au courant
+  </h1>
+
+  <div class="container-fluid p-0 overflow-hidden">
+    <div class="row">
+      <div class="col-12 col-lg-6">
+        <app-swiper [slides]="slides()">
+          <ng-template let-slide>
+            <img
+              class="home-slide-img"
+              [ngSrc]="slide"
+              alt="slide image"
+              fill
+            />
+          </ng-template>
+        </app-swiper>
+      </div>
+    </div>
+  </div>
+</section>

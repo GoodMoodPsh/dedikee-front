@@ -1,0 +1,9 @@
+<swiper-container #swiperContainer init="false">
+  @for (slide of slides(); track $index) {
+    <swiper-slide>
+      <ng-container
+        *ngTemplateOutlet="slideTemplate; context: { $implicit: slide }"
+      ></ng-container>
+    </swiper-slide>
+  }
+</swiper-container>
