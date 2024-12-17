@@ -39,9 +39,26 @@
   }
 }
 
-@media (min-width: $lg-breakpoint) {
-  .newsletter {
-    padding: 15rem 0rem 7.5rem 0rem;
+.description {
+  .key {
+    font-size: 0.625rem;
+    letter-spacing: 0.1rem;
+  }
+}
+
+.tag {
+  display: inline-flex;
+  padding: 0.875rem 1.5rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3.75rem;
+  border: 1px solid $grey;
+  margin: 0 0.5rem 1rem 0.5rem;
+
+  &:hover {
+    color: $white;
+    background: $black;
+    border-color: $black;
   }
 }
 
@@ -57,5 +74,15 @@
         margin: 0 2.5rem;
       }
     }
+  }
+}
+
+@media (min-width: $lg-breakpoint) {
+  .newsletter {
+    padding: 15rem 0rem 7.5rem 0rem;
+  }
+
+  .tag {
+    margin: 0 1rem 1rem 0;
   }
 }

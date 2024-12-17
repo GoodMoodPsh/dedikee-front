@@ -10,13 +10,36 @@
 // colors
 $primary: #ffdb1f;
 $black: #171717;
+$dark: $black;
 
 // buttons
-$btn-padding-y: 1.5rem;
-$btn-padding-x: 2.5rem;
 $btn-border-radius: 4.375rem;
+$btn-border-radius-sm: 4.375rem;
 $btn-font-weight: 700;
-$btn-font-size: 0.75rem;
+
+$input-btn-padding-y: 1.5rem;
+$input-btn-padding-x: 2.5rem;
+$input-btn-font-size: 0.75rem;
+
+$input-btn-padding-y-sm: 1.12rem;
+$input-btn-padding-x-sm: 1.5rem;
+$input-btn-font-size-sm: 0.625rem;
+
+$btn-padding-y: $input-btn-padding-y;
+$btn-padding-x: $input-btn-padding-x;
+$btn-font-size: $input-btn-font-size;
+
+// spacing
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  '0_75': $spacer * 0.75,
+  1: $spacer,
+  '1_5': $spacer * 1.5,
+  '2_5': $spacer * 2.5,
+  5: $spacer * 5,
+  '7_5': $spacer * 7.5,
+);
 
 // 3. Include remainder of required Bootstrap stylesheets (including any separate color mode stylesheets)
 @import '../node_modules/bootstrap/scss/variables';
@@ -71,6 +94,10 @@ h3 {
   color: $dark-grey;
 }
 
+.text-grey {
+  color: $grey;
+}
+
 $corner: 2.5rem;
 $corner-md: 3.75rem;
 $corner-lg: 5rem;
@@ -79,14 +106,75 @@ $corner-lg: 5rem;
   border-radius: 0 0 $corner $corner;
 }
 
+.surtitle {
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+  font-size: 1rem;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+}
+
+.h1 {
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: $md-breakpoint) {
+  button.btn {
+    padding: $btn-padding-y-sm $btn-padding-x-sm;
+    font-size: $btn-font-size-sm;
+  }
+}
+
 @media (min-width: $md-breakpoint) {
   .corner-bottom {
     border-radius: 0 0 $corner-md $corner-md;
+  }
+
+  .surtitle {
+    font-size: 1.25rem;
+    letter-spacing: 0.05rem;
+  }
+
+  .h1 {
+    font-size: 2rem;
+    letter-spacing: 0.08rem;
   }
 }
 
 @media (min-width: $lg-breakpoint) {
   .corner-bottom {
     border-radius: 0 0 $corner-lg $corner-lg;
+  }
+
+  .surtitle {
+    font-size: 1.5rem;
+    letter-spacing: 0.06rem;
+  }
+
+  .h1 {
+    font-size: 2.5rem;
+    letter-spacing: 0.1rem;
+  }
+}
+
+.btn-primary {
+  &:hover {
+    background: $black;
+    color: $white;
+    border-color: $white;
+  }
+}
+
+.btn-dark {
+  &:hover {
+    background: $primary;
+    border-color: $primary;
+    color: $black;
   }
 }
