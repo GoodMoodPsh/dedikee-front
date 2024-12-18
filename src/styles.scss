@@ -74,20 +74,17 @@ $spacers: (
   src: url('/fonts/Unbounded-VariableFont_wght.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Sinkin Sans';
+  src: url('/fonts/SinkinSans-400Regular-webfont.woff') format('woff');
+}
+
 * {
   font-family: 'Unbounded', sans-serif;
 }
 
 .section {
   padding-top: 7rem;
-}
-
-h1 {
-  letter-spacing: 0.1rem;
-}
-
-h3 {
-  letter-spacing: 0.06rem;
 }
 
 .text-dark-grey {
@@ -98,12 +95,20 @@ h3 {
   color: $grey;
 }
 
+.text-grey-2 {
+  color: $grey-2;
+}
+
 $corner: 2.5rem;
 $corner-md: 3.75rem;
 $corner-lg: 5rem;
 
 .corner-bottom {
   border-radius: 0 0 $corner $corner;
+}
+
+.corner-top {
+  border-radius: $corner $corner 0 0;
 }
 
 .surtitle {
@@ -124,6 +129,54 @@ $corner-lg: 5rem;
   text-transform: uppercase;
 }
 
+.h2 {
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+}
+
+.h6 {
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 0.015rem;
+}
+
+.body-small {
+  font-family: 'Sinkin Sans';
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1rem;
+  letter-spacing: 0.025rem;
+}
+
+.btn-primary {
+  &:hover {
+    background: $black;
+    color: $white;
+    border-color: $white;
+  }
+}
+
+.btn-dark {
+  &:hover {
+    background: $primary;
+    border-color: $primary;
+    color: $black;
+  }
+}
+
+.link-light {
+  &:hover {
+    color: $primary !important;
+  }
+}
+
 @media (max-width: $md-breakpoint) {
   button.btn {
     padding: $btn-padding-y-sm $btn-padding-x-sm;
@@ -136,6 +189,10 @@ $corner-lg: 5rem;
     border-radius: 0 0 $corner-md $corner-md;
   }
 
+  .corner-top {
+    border-radius: $corner-md $corner-md 0 0;
+  }
+
   .surtitle {
     font-size: 1.25rem;
     letter-spacing: 0.05rem;
@@ -144,6 +201,11 @@ $corner-lg: 5rem;
   .h1 {
     font-size: 2rem;
     letter-spacing: 0.08rem;
+  }
+
+  .h2 {
+    font-size: 1.5rem;
+    letter-spacing: 0.06rem;
   }
 }
 
@@ -161,20 +223,9 @@ $corner-lg: 5rem;
     font-size: 2.5rem;
     letter-spacing: 0.1rem;
   }
-}
 
-.btn-primary {
-  &:hover {
-    background: $black;
-    color: $white;
-    border-color: $white;
-  }
-}
-
-.btn-dark {
-  &:hover {
-    background: $primary;
-    border-color: $primary;
-    color: $black;
+  .h2 {
+    font-size: 2rem;
+    letter-spacing: 0.08rem;
   }
 }

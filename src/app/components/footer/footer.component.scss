@@ -1,0 +1,55 @@
+@import '../../../styles/variables';
+
+.footer-yellow-section-content {
+  padding-top: 1.69rem;
+  padding-bottom: 1.69rem;
+}
+
+.newsletter {
+  padding-top: 5rem;
+}
+
+@media (min-width: $md-breakpoint) {
+  .footer-yellow-section-content {
+    padding-top: 2.81rem;
+    padding-bottom: 2.81rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .newsletter {
+    padding-top: 6.25rem;
+  }
+}
+
+@media (min-width: $lg-breakpoint) {
+  .footer-yellow-section-content {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+
+  .newsletter {
+    padding-top: 7.5rem;
+  }
+}
+
+:host {
+  ::ng-deep {
+    .footer-slide {
+      width: 15rem;
+      height: 8.4375rem;
+      border-radius: 2.5rem 2.5rem 0rem 0rem;
+      margin: 0 1.25rem;
+      background-position: 50% 20%;
+      background-repeat: no-repeat;
+      background-size: 175%;
+    }
+
+    @media (min-width: $md-breakpoint) {
+      .footer-slide {
+        width: 25rem;
+        height: 14.0625rem;
+      }
+    }
+  }
+}

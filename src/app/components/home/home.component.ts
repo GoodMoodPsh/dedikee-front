@@ -1,6 +1,7 @@
 import { Component, signal, Signal } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { imageNameToWebpPath } from '../../functions/image';
 import { SwiperComponent } from '../swiper/swiper.component';
 
 @Component({
@@ -12,8 +13,6 @@ import { SwiperComponent } from '../swiper/swiper.component';
 })
 export class HomeComponent {
   slides: Signal<string[]> = signal(
-    ['slide-signature', 'slide-check', 'slide-selfie'].map(
-      (imgName) => `/images/webp/${imgName}.webp`,
-    ),
+    ['slide-signature', 'slide-check', 'slide-selfie'].map(imageNameToWebpPath),
   );
 }

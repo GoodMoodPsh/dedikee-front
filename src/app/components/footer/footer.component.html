@@ -1,0 +1,84 @@
+<section class="corner-top bg-primary">
+  <div class="text-center footer-yellow-section-content container">
+    <div class="h2">0% IA</div>
+    <div class="h2 mx-2_5 d-none d-md-inline-flex">·</div>
+    <div class="h2">100% Tayc</div>
+  </div>
+
+  <section class="corner-top bg-black text-white">
+    <div class="newsletter">
+      <div class="container">
+        <h2 class="text-primary surtitle text-center">NEWSLETTER</h2>
+
+        <h1 class="h1 text-white text-center mt-1 mb-2_5">Restez au courant</h1>
+
+        <div class="socials text-center">
+          <a href="https://x.com/TaycOfficiel" target="_blank" class="me-2_5">
+            <img src="/images/svg/x.svg" alt="x" />
+          </a>
+
+          <a
+            href="https://www.youtube.com/channel/UCsIri75NOR8eQs8DhmAmyUw"
+            target="_blank"
+            class="me-2_5"
+          >
+            <img src="/images/svg/youtube.svg" alt="youtube" />
+          </a>
+
+          <a href="https://instagram.com/tayc" target="_blank" class="me-2_5">
+            <img src="/images/svg/instagram.svg" alt="instagram" />
+          </a>
+
+          <a href="https://facebook.com/TaycAlone" target="_blank">
+            <img src="/images/svg/facebook.svg" alt="facebook" />
+          </a>
+        </div>
+      </div>
+
+      <div class="container-fluid pt-5 px-0">
+        <app-swiper [slides]="slides()">
+          <ng-template let-img>
+            <div
+              class="footer-slide"
+              [ngStyle]="{ 'background-image': 'url(\'' + img + '\')' }"
+            ></div>
+          </ng-template>
+        </app-swiper>
+      </div>
+
+      <div
+        class="container py-1_5 text-center d-lg-flex justify-content-lg-between align-items-lg-center"
+      >
+        <div class="body-small text-grey-2 d-none d-lg-inline-flex">
+          © 2023 Bosse Management
+        </div>
+
+        <div class="d-md-flex justify-content-md-between align-items-lg-center">
+          <div class="body-small text-grey-2 mb-1 mb-lg-0 d-lg-none">
+            © 2023 Bosse Management
+          </div>
+
+          <div class="text-center h6 fw-semibold mb-1 mb-lg-0">
+            <a href="#" class="me-2_5 link-light text-decoration-none">CGV</a>
+
+            <a href="#" class="link-light text-decoration-none"
+              >Mentions légales</a
+            >
+          </div>
+        </div>
+
+        <div>
+          <div class="body-small text-grey-2 mb-1 d-md-inline me-md-1">
+            100% paiement sécurisé
+          </div>
+
+          <img
+            height="43"
+            src="/images/webp/payment-methods.webp"
+            alt="Payment methods"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
