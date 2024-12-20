@@ -1,0 +1,63 @@
+<header
+  [class]="
+    'container-fluid d-flex align-items-center justify-content-between px-md-2_5 px-lg-5' +
+    ' header-' +
+    type()
+  "
+  [ngStyle]="headerStyle()"
+>
+  <a href="#" class="logo">
+    <app-logo-svg [color]="svgColor()" />
+  </a>
+
+  <button type="button" class="btn p-0 d-md-none" (click)="toggleMenu()">
+    @if (isMenuOpen()) {
+      <app-close-svg [color]="svgColor()" />
+    } @else {
+      <app-burger-svg [color]="svgColor()" />
+    }
+  </button>
+
+  <div class="d-none d-md-inline-flex align-items-center">
+    <button
+      [class]="
+        'btn btn-sm text-uppercase me-2_5' +
+        ' btn-outline-' +
+        (type() === 'dark' ? 'light' : 'dark')
+      "
+    >
+      Commander ma dedikee
+    </button>
+
+    <a href="#" class="">
+      <app-basket-svg [color]="svgColor()" />
+    </a>
+  </div>
+</header>
+
+@if (isMenuOpen()) {
+  <div
+    [class]="
+      'menu d-md-none d-flex flex-column justify-content-between' +
+      ' menu-' +
+      type()
+    "
+    [@slideInOut]="isMenuOpen()"
+  >
+    <div class="container-fluid">
+      <a href="#" class="h2 text-decoration-none d-block mb-2_5">Ma dédicace</a>
+      <a href="#" class="h2 text-decoration-none d-block">Mon panier</a>
+    </div>
+
+    <div>
+      <div class="container-fluid mb-2_5">
+        <div class="h2 mb-1">Social</div>
+        <app-socials [color]="svgColor()" />
+      </div>
+
+      <div class="bg-primary corner-top h2 text-center text-black py-1_5 mb-0">
+        100% Tayc
+      </div>
+    </div>
+  </div>
+}

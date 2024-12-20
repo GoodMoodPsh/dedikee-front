@@ -1,4 +1,9 @@
-import { Component, signal, Signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  signal,
+  Signal,
+} from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { imageNameToWebpPath } from '../../functions/image';
@@ -10,6 +15,7 @@ import { SwiperComponent } from '../swiper/swiper.component';
   imports: [CommonModule, FaIconComponent, SwiperComponent, NgOptimizedImage],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
   slides: Signal<string[]> = signal(

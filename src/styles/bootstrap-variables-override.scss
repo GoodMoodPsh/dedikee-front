@@ -1,0 +1,34 @@
+// colors
+$primary: #ffdb1f;
+$black: #171717;
+$dark: $black;
+$light: #fff;
+
+// buttons
+$btn-border-radius: 4.375rem;
+$btn-border-radius-sm: 4.375rem;
+$btn-font-weight: 700;
+
+$input-btn-padding-y: 1.5rem;
+$input-btn-padding-x: 2.5rem;
+$input-btn-font-size: 0.75rem;
+
+$input-btn-padding-y-sm: 1.12rem;
+$input-btn-padding-x-sm: 1.5rem;
+$input-btn-font-size-sm: 0.625rem;
+
+$btn-padding-y: $input-btn-padding-y;
+$btn-padding-x: $input-btn-padding-x;
+$btn-font-size: $input-btn-font-size;
+
+// spacing
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  '0_75': $spacer * 0.75,
+  1: $spacer,
+  '1_5': $spacer * 1.5,
+  '2_5': $spacer * 2.5,
+  5: $spacer * 5,
+  '7_5': $spacer * 7.5,
+);

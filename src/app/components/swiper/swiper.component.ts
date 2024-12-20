@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   ContentChild,
   CUSTOM_ELEMENTS_SCHEMA,
@@ -22,6 +23,7 @@ register();
   templateUrl: './swiper.component.html',
   styleUrl: './swiper.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SwiperComponent implements AfterViewInit {
   @ViewChild('swiperContainer') swiperContainer!: ElementRef;
