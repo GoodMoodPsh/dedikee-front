@@ -19,6 +19,8 @@ import { SwiperComponent } from '../swiper/swiper.component';
 })
 export class HomeComponent {
   slides: Signal<string[]> = signal(
-    ['slide-signature', 'slide-check', 'slide-selfie'].map(imageNameToWebpPath),
+    ['dedikee-phone-01', 'dedikee-phone-02', 'dedikee-phone-03'].map(
+      imageNameToWebpPath,
+    ),
   );
 }
