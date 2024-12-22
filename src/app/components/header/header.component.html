@@ -10,7 +10,11 @@
     <app-logo-svg [color]="svgColor()" />
   </a>
 
-  <button type="button" class="btn p-0 d-md-none" (click)="toggleMenu()">
+  <button
+    type="button"
+    class="btn border-0 p-0 d-md-none"
+    (click)="toggleMenu()"
+  >
     @if (isMenuOpen()) {
       <app-close-svg [color]="svgColor()" />
     } @else {

@@ -124,6 +124,15 @@ $corner-lg: 5rem;
   letter-spacing: 0.025rem;
 }
 
+.btn,
+a {
+  &:hover {
+    svg {
+      fill: $primary;
+    }
+  }
+}
+
 .btn-primary {
   &:hover {
     background: $black;

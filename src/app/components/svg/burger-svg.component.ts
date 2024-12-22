@@ -15,12 +15,12 @@ import { CommonModule } from '@angular/common';
       width="24"
       height="22"
       viewBox="0 0 24 22"
-      fill="none"
+      [attr.fill]="color()"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <rect width="24" height="2" rx="1" [attr.fill]="color()" />
-      <rect y="10" width="24" height="2" rx="1" [attr.fill]="color()" />
-      <rect y="20" width="24" height="2" rx="1" [attr.fill]="color()" />
+      <rect width="24" height="2" rx="1" />
+      <rect y="10" width="24" height="2" rx="1" />
+      <rect y="20" width="24" height="2" rx="1" />
     </svg>
   `,
   styles: `
