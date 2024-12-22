@@ -6,13 +6,19 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { imageNameToWebpPath } from '../../functions/image';
+import { NewsletterInputComponent } from '../newsletter-input/newsletter-input.component';
 import { SocialsComponent } from '../socials/socials.component';
 import { SwiperComponent } from '../swiper/swiper.component';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, SwiperComponent, SocialsComponent],
+  imports: [
+    CommonModule,
+    SwiperComponent,
+    SocialsComponent,
+    NewsletterInputComponent,
+  ],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

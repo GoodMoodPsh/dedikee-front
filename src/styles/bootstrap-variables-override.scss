@@ -8,6 +8,7 @@ $light: #fff;
 $btn-border-radius: 4.375rem;
 $btn-border-radius-sm: 4.375rem;
 $btn-font-weight: 700;
+$btn-font-family: 'Unbounded';
 
 $input-btn-padding-y: 1.5rem;
 $input-btn-padding-x: 2.5rem;
@@ -32,3 +33,6 @@ $spacers: (
   5: $spacer * 5,
   '7_5': $spacer * 7.5,
 );
+
+// input
+$input-btn-font-family: 'Sinkin Sans';

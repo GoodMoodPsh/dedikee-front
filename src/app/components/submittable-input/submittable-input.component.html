@@ -1,0 +1,21 @@
+<form
+  class="submittable-input d-flex align-items-center"
+  (submit)="onSubmit($event)"
+  [ngClass]="{ focused: isFocused() }"
+>
+  <input
+    [formControl]="formControl()"
+    class="form-control"
+    [placeholder]="placeholder()"
+    (focus)="toggleFocus()"
+    (blur)="toggleFocus()"
+  />
+
+  <button
+    type="submit"
+    class="btn btn-sm btn-primary text-uppercase"
+    [disabled]="formControl().invalid"
+  >
+    ok
+  </button>
+</form>

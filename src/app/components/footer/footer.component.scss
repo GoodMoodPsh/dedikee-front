@@ -7,6 +7,11 @@
 
 .newsletter {
   padding-top: 5rem;
+
+  .newsletter-input {
+    width: 100%;
+    max-width: 35rem;
+  }
 }
 
 @media (min-width: $md-breakpoint) {
