@@ -13,13 +13,13 @@ import {
   WritableSignal,
 } from '@angular/core';
 import { CommonModule, DOCUMENT, ViewportScroller } from '@angular/common';
+import { HeaderType } from '../../models/header';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
 import { BurgerSvgComponent } from '../svg/burger-svg.component';
 import { CloseSvgComponent } from '../svg/close-svg.component';
 import { LogoSvgComponent } from '../svg/logo-svg.component';
 import { SocialsComponent } from '../socials/socials.component';
 
-type HeaderType = 'dark' | 'light';
 const SCROLL_HEIGHT_THRESHOLD = 200;
 
 @Component({
@@ -49,7 +49,7 @@ const SCROLL_HEIGHT_THRESHOLD = 200;
 export class HeaderComponent {
   isMenuOpen: WritableSignal<boolean> = signal(false);
   type: InputSignal<HeaderType> = input('dark' as HeaderType);
-  scrollEffect: InputSignal<boolean> = input(!false);
+  scrollEffect: InputSignal<boolean> = input(false);
   headerStyle: WritableSignal<Record<string, string>> = signal({});
 
   private readonly colorBlack: Signal<string>;

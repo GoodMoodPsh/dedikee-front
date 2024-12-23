@@ -3,12 +3,15 @@ import {
   Component,
   inject,
   OnInit,
+  Signal,
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
+import { HeaderType } from './models/header';
+import { HeaderService } from './services/header.service';
 
 @Component({
   standalone: true,
@@ -20,6 +23,10 @@ import { HeaderComponent } from './components/header/header.component';
 })
 export class AppComponent implements OnInit {
   private readonly faIconLibrary = inject(FaIconLibrary);
+  private readonly headerService: HeaderService = inject(HeaderService);
+
+  headerType: Signal<HeaderType> = this.headerService.headerType;
+  scrollEffect: Signal<boolean> = this.headerService.hasScrollEffect;
 
   ngOnInit(): void {
     this.faIconLibrary.addIcons(faPlay);
