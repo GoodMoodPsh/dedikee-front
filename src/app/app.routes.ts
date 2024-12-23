@@ -5,6 +5,6 @@ export const appRoutes: Route[] = [
     path: '',
     pathMatch: 'full',
     loadComponent: () =>
-      import('./pages/home/home.component').then((m) => m.HomeComponent),
+      import('./components/home/home.component').then((m) => m.HomeComponent),
   },
 ];
