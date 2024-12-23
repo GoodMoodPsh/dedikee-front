@@ -1,0 +1,19 @@
+@import '../../../styles/variables';
+
+:host {
+  ::ng-deep {
+    .submit-arrow {
+      &:disabled {
+        border: none;
+      }
+
+      &:hover {
+        background: $primary;
+
+        svg {
+          fill: $black;
+        }
+      }
+    }
+  }
+}

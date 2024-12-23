@@ -55,7 +55,17 @@
 
     <div>
       <div class="container-fluid mb-2_5">
-        <div class="h2 mb-1">Social</div>
+        <div class="h2 mb-1_5">Newsletter</div>
+
+        <div class="mb-2_5">
+          <app-newsletter-input
+            [arrowSubmit]="true"
+            [backgroundType]="type()"
+          />
+        </div>
+
+        <div class="h2 mb-1_5">Social</div>
+
         <app-socials [color]="svgColor()" />
       </div>
 

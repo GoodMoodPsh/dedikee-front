@@ -10,7 +10,7 @@ import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
-import { HeaderType } from './models/header';
+import { ThemeType } from './models/theme';
 import { HeaderService } from './services/header.service';
 
 @Component({
@@ -25,7 +25,7 @@ export class AppComponent implements OnInit {
   private readonly faIconLibrary = inject(FaIconLibrary);
   private readonly headerService: HeaderService = inject(HeaderService);
 
-  headerType: Signal<HeaderType> = this.headerService.headerType;
+  headerType: Signal<ThemeType> = this.headerService.headerType;
   scrollEffect: Signal<boolean> = this.headerService.hasScrollEffect;
 
   ngOnInit(): void {

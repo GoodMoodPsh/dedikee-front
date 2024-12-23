@@ -26,7 +26,21 @@
     }
   }
 
-  button {
+  &.dark {
+    input {
+      color: $black;
+
+      &::placeholder {
+        color: $black;
+      }
+
+      &:focus {
+        color: $black;
+      }
+    }
+  }
+
+  .button-container {
     margin-right: 0.5rem;
   }
 }

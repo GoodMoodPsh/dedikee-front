@@ -1,7 +1,7 @@
 <form
   class="submittable-input d-flex align-items-center"
   (submit)="onSubmit($event)"
-  [ngClass]="{ focused: isFocused() }"
+  [ngClass]="{ focused: isFocused(), dark: backgroundType() === 'light' }"
 >
   <input
     [formControl]="formControl()"
@@ -11,11 +11,17 @@
     (blur)="toggleFocus()"
   />
 
-  <button
-    type="submit"
-    class="btn btn-sm btn-primary text-uppercase"
-    [disabled]="formControl().invalid"
-  >
-    ok
-  </button>
+  <div class="button-container">
+    <ng-content></ng-content>
+
+    @if (!hasContentButton()) {
+      <button
+        type="submit"
+        class="btn btn-sm btn-primary text-uppercase"
+        [disabled]="formControl().invalid"
+      >
+        ok
+      </button>
+    }
+  </div>
 </form>

@@ -2,4 +2,16 @@
   placeholder="Adresse e-mail"
   [formControl]="formControl()"
   (submit)="onSubmit()"
-/>
+  [backgroundType]="backgroundType()"
+>
+  @if (arrowSubmit()) {
+    <button
+      #button
+      type="submit"
+      class="btn btn-sm border-0 submit-arrow"
+      [disabled]="formControl().invalid"
+    >
+      <app-arrow-right-svg />
+    </button>
+  }
+</app-submittable-input>
