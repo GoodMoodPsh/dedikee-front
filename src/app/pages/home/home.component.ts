@@ -9,9 +9,9 @@ import {
   Signal,
 } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { SwiperComponent } from '../../components/swiper/swiper.component';
 import { imageNameToWebpPath } from '../../functions/image';
 import { HeaderService } from '../../services/header.service';
-import { SwiperComponent } from '../swiper/swiper.component';
 
 @Component({
   selector: 'app-home',
