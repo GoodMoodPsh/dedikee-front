@@ -1,25 +1,35 @@
 import { animate, style, transition, trigger } from '@angular/animations';
+import { CommonModule, DOCUMENT, ViewportScroller } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
   HostListener,
   Inject,
   input,
   InputSignal,
+  OnInit,
   Signal,
   signal,
   WritableSignal,
 } from '@angular/core';
-import { CommonModule, DOCUMENT, ViewportScroller } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  NavigationSkipped,
+  NavigationStart,
+  Router,
+  RouterLink,
+} from '@angular/router';
+import { filter } from 'rxjs';
 import { ThemeType } from '../../models/theme';
 import { NewsletterInputComponent } from '../newsletter-input/newsletter-input.component';
+import { SocialsComponent } from '../socials/socials.component';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
 import { BurgerSvgComponent } from '../svg/burger-svg.component';
 import { CloseSvgComponent } from '../svg/close-svg.component';
 import { LogoSvgComponent } from '../svg/logo-svg.component';
-import { SocialsComponent } from '../socials/socials.component';
 
 const SCROLL_HEIGHT_THRESHOLD = 200;
 
@@ -34,6 +44,7 @@ const SCROLL_HEIGHT_THRESHOLD = 200;
     CloseSvgComponent,
     BasketSvgComponent,
     NewsletterInputComponent,
+    RouterLink,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
@@ -48,7 +59,7 @@ const SCROLL_HEIGHT_THRESHOLD = 200;
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   isMenuOpen: WritableSignal<boolean> = signal(false);
   type: InputSignal<ThemeType> = input('dark' as ThemeType);
   scrollEffect: InputSignal<boolean> = input(false);
@@ -64,18 +75,20 @@ export class HeaderComponent {
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private viewportScroller: ViewportScroller,
+    private router: Router,
+    private destroyRef: DestroyRef
   ) {
     this.colorBlack = signal(
       this.document.body
         .computedStyleMap()
         .get('--bs-black')
-        ?.toString() as string,
+        ?.toString() as string
     );
     this.colorWhite = signal(
       this.document.body
         .computedStyleMap()
         .get('--bs-white')
-        ?.toString() as string,
+        ?.toString() as string
     );
 
     effect(() => {
@@ -98,8 +111,23 @@ export class HeaderComponent {
           this.computeHeaderColor();
         }
       },
-      { allowSignalWrites: true },
+      { allowSignalWrites: true }
     );
+  }
+
+  ngOnInit(): void {
+    this.router.events
+      .pipe(
+        filter(
+          (event) =>
+            event instanceof NavigationStart ||
+            event instanceof NavigationSkipped
+        ),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(() => {
+        this.isMenuOpen.set(false);
+      });
   }
 
   toggleMenu(): void {

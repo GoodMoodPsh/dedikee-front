@@ -8,6 +8,7 @@ import {
   signal,
   Signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { SwiperComponent } from '../../components/swiper/swiper.component';
 import { imageNameToWebpPath } from '../../functions/image';
@@ -16,7 +17,13 @@ import { HeaderService } from '../../services/header.service';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FaIconComponent, SwiperComponent, NgOptimizedImage],
+  imports: [
+    CommonModule,
+    FaIconComponent,
+    SwiperComponent,
+    NgOptimizedImage,
+    RouterLink,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,8 +33,8 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   slides: Signal<string[]> = signal(
     ['dedikee-phone-01', 'dedikee-phone-02', 'dedikee-phone-03'].map(
-      imageNameToWebpPath,
-    ),
+      imageNameToWebpPath
+    )
   );
 
   ngOnInit(): void {

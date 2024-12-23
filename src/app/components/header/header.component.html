@@ -6,7 +6,7 @@
   "
   [ngStyle]="headerStyle()"
 >
-  <a href="#" class="logo">
+  <a routerLink="/" class="logo">
     <app-logo-svg [color]="svgColor()" />
   </a>
 
@@ -23,15 +23,16 @@
   </button>
 
   <div class="d-none d-md-inline-flex align-items-center">
-    <button
+    <a
       [class]="
         'btn btn-sm text-uppercase me-2_5' +
         ' btn-outline-' +
         (type() === 'dark' ? 'light' : 'dark')
       "
+      routerLink="ma-dedicace"
     >
       Commander ma dedikee
-    </button>
+    </a>
 
     <a href="#" class="">
       <app-basket-svg [color]="svgColor()" />
@@ -49,7 +50,11 @@
     [@slideInOut]="isMenuOpen()"
   >
     <div class="container-fluid">
-      <a href="#" class="h2 text-decoration-none d-block mb-2_5">Ma dédicace</a>
+      <a
+        routerLink="ma-dedicace"
+        class="h2 text-decoration-none hover-primary d-block mb-2_5"
+        >Ma dédicace</a
+      >
       <a href="#" class="h2 text-decoration-none d-block">Mon panier</a>
     </div>
 
