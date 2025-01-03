@@ -1,10 +1,10 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   input,
   InputSignal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-burger-svg',
@@ -23,12 +23,7 @@ import { CommonModule } from '@angular/common';
       <rect y="20" width="24" height="2" rx="1" />
     </svg>
   `,
-  styles: `
-    svg {
-      width: 100%;
-      height: 100%;
-    }
-  `,
+  styleUrls: ['./svg.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BurgerSvgComponent {

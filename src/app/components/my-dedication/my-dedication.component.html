@@ -1,1 +1,118 @@
-<section class="header-space">my-dedication works!</section>
+<section class="header-space container-fluid">
+  <div class="row mb-3_75">
+    <div
+      class="col-12 col-md-4 col-lg-6 my-dedication-image-container d-flex align-items-center justify-content-center"
+    >
+      <img src="/images/webp/ma-dedicace.webp" alt="ma dedicace" class="ms-1" />
+    </div>
+
+    <form
+      class="col-12 col-md-8 col-lg-6 px-lg-5 px-md-2_5 pt-3_75"
+      [formGroup]="form"
+      (submit)="onSubmit()"
+    >
+      <div class="mb-2_5">
+        <h1 class="h1">Ma dédicace</h1>
+
+        <div class="h2 text-lowercase fw-normal">16€</div>
+      </div>
+
+      <div class="mb-2_5">
+        <label class="form-label" for="type">type de message</label>
+        <select class="form-select" formControlName="type" id="type">
+          @for (option of typeOptions(); track $index) {
+            <option [ngValue]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="mb-1_5">
+        <label class="form-label" for="recipient">pour qui est la vidéo</label>
+        <div id="recipient">
+          @for (option of recipientOptions(); track $index) {
+            <input
+              type="radio"
+              formControlName="recipient"
+              [id]="option.value"
+              [value]="option.value"
+              class="btn-check"
+            />
+            <label [for]="option.value" class="btn mb-1 me-1">
+              <span class="me-0_75">{{ option.labelEmoji }}</span>
+              <span>{{ option.label }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="mb-2_5">
+        <label class="form-label" for="from">de la part de</label>
+        <input
+          id="from"
+          formControlName="from"
+          type="text"
+          class="form-control"
+          placeholder="Adresse e-mail"
+        />
+      </div>
+
+      <div class="mb-2_5">
+        <label class="form-label" for="to">pour qui</label>
+        <input
+          id="to"
+          formControlName="to"
+          type="text"
+          class="form-control"
+          placeholder="Adresse e-mail"
+        />
+      </div>
+
+      <div class="mb-2_5">
+        <label for="message" class="form-label">Ton message</label>
+        <textarea
+          rows="5"
+          id="message"
+          formControlName="message"
+          class="form-control"
+          placeholder="Message"
+        ></textarea>
+      </div>
+
+      <div class="mb-2_5">
+        <label class="form-label" for="complementary-infos"
+          >Informations complémentaires</label
+        >
+        <input
+          id="complementary-infos"
+          formControlName="complementaryInformation"
+          type="text"
+          class="form-control"
+        />
+      </div>
+
+      <div class="mb-2_5 form-check d-flex align-items-center">
+        <input
+          type="checkbox"
+          class="form-check-input me-1"
+          id="cgv"
+          formControlName="cgv"
+        />
+        <label class="form-check-label fw-light" for="cgv"
+          >Je confirme avoir lu et être en accord avec les
+          <span class="fw-bold">CGV</span></label
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-dark w-100 submit-btn text-uppercase align-items-center d-flex justify-content-center"
+        [disabled]="form.invalid"
+      >
+        <app-basket-svg class="me-0_75" />
+        <span>ajouter au panier</span>
+        <span class="mx-1">&bull;</span>
+        <span>16€</span>
+      </button>
+    </form>
+  </div>
+</section>

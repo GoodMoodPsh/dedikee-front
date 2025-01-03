@@ -1,10 +1,10 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   input,
   InputSignal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-basket-svg',
@@ -28,7 +28,7 @@ import { CommonModule } from '@angular/common';
       />
     </svg>
   `,
-  styles: ``,
+  styleUrls: ['./svg.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasketSvgComponent {

@@ -1,5 +1,10 @@
-import { Component, input, InputSignal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  InputSignal,
+} from '@angular/core';
 
 @Component({
   selector: 'app-logo-svg',
@@ -31,12 +36,8 @@ import { CommonModule } from '@angular/common';
       </defs>
     </svg>
   `,
-  styles: `
-    svg {
-      width: 100%;
-      height: 100%;
-    }
-  `,
+  styleUrls: ['./svg.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LogoSvgComponent {
   color: InputSignal<string> = input('white');

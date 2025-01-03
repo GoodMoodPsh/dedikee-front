@@ -30,9 +30,37 @@ $spacers: (
   1: $spacer,
   '1_5': $spacer * 1.5,
   '2_5': $spacer * 2.5,
+  '3_75': $spacer * 3.75,
   5: $spacer * 5,
   '7_5': $spacer * 7.5,
 );
 
 // input
 $input-btn-font-family: 'Sinkin Sans';
+$input-padding-y: 1.25rem;
+$input-padding-x: 1.5rem;
+$input-font-size: 0.625rem;
+$input-border-radius: 0.5rem;
+$input-border-color: #ababac;
+
+// label
+$form-label-margin-bottom: 1rem;
+$form-label-font-size: 0.625rem;
+$form-label-font-style: null;
+$form-label-font-weight: 500;
+$form-label-color: null;
+
+// select
+$form-select-padding-y: 0.875rem;
+$form-select-padding-x: 1.5rem;
+$form-select-font-family: 'Unbounded';
+$form-select-font-size: 0.75rem;
+$form-select-border-radius: 3.75rem;
+$form-select-font-weight: 600;
+$form-select-indicator-color: $primary;
+
+// checkboxes
+$form-check-input-width: 1.75rem;
+$form-check-padding-start: $form-check-input-width + 1rem;
+$form-check-input-checked-color: $black;
+$form-check-input-checked-border-color: $black;

@@ -166,6 +166,32 @@ a {
   }
 }
 
+.form-label {
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}
+
+.btn-check {
+  + .btn {
+    padding: 0.875rem 1.5rem;
+    border-color: $grey;
+  }
+
+  &:checked {
+    + .btn {
+      border-color: $primary;
+      background-color: $primary;
+      color: $black;
+    }
+  }
+}
+
+.form-check-input {
+  &:checked {
+    border-width: 2px;
+  }
+}
+
 @media (max-width: $md-breakpoint) {
   button.btn {
     padding: $btn-padding-y-sm $btn-padding-x-sm;

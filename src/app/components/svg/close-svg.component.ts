@@ -1,10 +1,10 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   input,
   InputSignal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-close-svg',
@@ -28,12 +28,7 @@ import { CommonModule } from '@angular/common';
       </g>
     </svg>
   `,
-  styles: `
-    svg {
-      width: 100%;
-      height: 100%;
-    }
-  `,
+  styleUrls: ['./svg.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CloseSvgComponent {
