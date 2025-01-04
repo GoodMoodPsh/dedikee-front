@@ -4,5 +4,5 @@ export enum DedicationType {
 
 export enum DedicationRecipient {
   me = 'ME',
-  acquaintance = 'ACQUAINTANCE',
+  relative = 'RELATIVE',
 }

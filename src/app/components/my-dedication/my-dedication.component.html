@@ -45,26 +45,27 @@
         </div>
       </div>
 
-      <div class="mb-2_5">
-        <label class="form-label" for="from">de la part de</label>
-        <input
-          id="from"
-          formControlName="from"
-          type="text"
-          class="form-control"
-          placeholder="Adresse e-mail"
-        />
-      </div>
+      @if (isForRelative()) {
+        <div class="mb-2_5">
+          <div class="form-label">
+            <div>de la part de</div>
+            <div class="form-label-hint">(précisez les pronoms)</div>
+          </div>
+          <input
+            id="from"
+            formControlName="from"
+            type="text"
+            class="form-control"
+          />
+        </div>
+      }
 
       <div class="mb-2_5">
-        <label class="form-label" for="to">pour qui</label>
-        <input
-          id="to"
-          formControlName="to"
-          type="text"
-          class="form-control"
-          placeholder="Adresse e-mail"
-        />
+        <div class="form-label">
+          <div>pour qui</div>
+          <div class="form-label-hint">(précisez les pronoms)</div>
+        </div>
+        <input id="to" formControlName="to" type="text" class="form-control" />
       </div>
 
       <div class="mb-2_5">

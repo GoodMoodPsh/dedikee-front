@@ -192,6 +192,14 @@ a {
   }
 }
 
+.form-label-hint {
+  font-family: 'Sinkin Sans';
+  color: $grey;
+  text-transform: lowercase;
+  font-size: 0.675rem;
+  font-weight: 300;
+}
+
 @media (max-width: $md-breakpoint) {
   button.btn {
     padding: $btn-padding-y-sm $btn-padding-x-sm;

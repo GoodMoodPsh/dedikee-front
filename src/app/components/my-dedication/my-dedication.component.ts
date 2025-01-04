@@ -2,10 +2,13 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   inject,
+  OnInit,
   signal,
   Signal,
 } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
   FormBuilder,
   FormControl,
@@ -13,6 +16,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { map, startWith } from 'rxjs';
 import { DedicationRecipient, DedicationType } from '../../models/dedication';
 import { LabelValue } from '../../models/label-value';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
@@ -35,18 +39,26 @@ interface DedicationForm {
   styleUrl: './my-dedication.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MyDedicationComponent {
+export class MyDedicationComponent implements OnInit {
   private fb: FormBuilder = inject(FormBuilder);
+  private destroyRef = inject(DestroyRef);
 
   form: FormGroup<DedicationForm> = this.fb.group({
     type: [DedicationType.birthday, Validators.required],
-    recipient: [DedicationRecipient.acquaintance, Validators.required],
-    from: ['', Validators.email],
-    to: ['', [Validators.required, Validators.email]],
+    recipient: [DedicationRecipient.relative, Validators.required],
+    from: ['', Validators.required],
+    to: ['', Validators.required],
     message: ['', Validators.required],
     complementaryInformation: [''],
     cgv: [false, Validators.requiredTrue],
   });
+
+  isForRelative: Signal<boolean | undefined> = toSignal(
+    this.form.controls.recipient.valueChanges.pipe(
+      startWith(this.form.controls.recipient.value),
+      map((recipient) => recipient === DedicationRecipient.relative)
+    )
+  );
 
   typeOptions: Signal<LabelValue[]> = signal([
     { label: '🥳 Souhaiter un anniversaire', value: DedicationType.birthday },
@@ -58,11 +70,27 @@ export class MyDedicationComponent {
       labelEmoji: '😎',
     },
     {
-      value: DedicationRecipient.acquaintance,
-      label: 'Pour une connaissance',
+      value: DedicationRecipient.relative,
+      label: 'Pour un proche',
       labelEmoji: '🩷',
     },
   ]);
+
+  ngOnInit(): void {
+    this.form.controls.recipient.valueChanges
+      .pipe(
+        startWith(this.form.controls.recipient.value),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((recipient) => {
+        const fromValidators =
+          recipient === DedicationRecipient.relative
+            ? [Validators.required]
+            : [];
+        this.form.controls.from.setValidators(fromValidators);
+        this.form.controls.from.updateValueAndValidity();
+      });
+  }
 
   onSubmit(): void {
     console.log('// TODO: add to basket', this.form.value);
