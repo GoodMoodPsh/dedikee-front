@@ -21,6 +21,7 @@ import {
   NavigationStart,
   Router,
   RouterLink,
+  RouterLinkActive,
 } from '@angular/router';
 import { filter } from 'rxjs';
 import { ThemeType } from '../../models/theme';
@@ -32,6 +33,12 @@ import { CloseSvgComponent } from '../svg/close-svg.component';
 import { LogoSvgComponent } from '../svg/logo-svg.component';
 
 const SCROLL_HEIGHT_THRESHOLD = 200;
+
+interface MenuLink {
+  label: string;
+  path: string;
+  exact?: boolean;
+}
 
 @Component({
   selector: 'app-header',
@@ -45,6 +52,7 @@ const SCROLL_HEIGHT_THRESHOLD = 200;
     BasketSvgComponent,
     NewsletterInputComponent,
     RouterLink,
+    RouterLinkActive,
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
@@ -71,6 +79,11 @@ export class HeaderComponent implements OnInit {
   svgColor: Signal<string> = computed(() => {
     return this.type() === 'dark' ? this.colorWhite() : this.colorBlack();
   });
+  menuLinks: Signal<MenuLink[]> = signal([
+    { label: 'Acceuil', path: '/', exact: true },
+    { label: 'Ma dédicace', path: 'ma-dedicace' },
+    { label: 'Mon panier', path: 'mon-panier' },
+  ]);
 
   constructor(
     @Inject(DOCUMENT) private document: Document,

@@ -50,12 +50,16 @@
     [@slideInOut]="isMenuOpen()"
   >
     <div class="container-fluid">
-      <a
-        routerLink="ma-dedicace"
-        class="h2 text-decoration-none hover-primary d-block mb-2_5"
-        >Ma dédicace</a
-      >
-      <a href="#" class="h2 text-decoration-none d-block">Mon panier</a>
+      @for (menuLink of menuLinks(); track $index) {
+        <a
+          [routerLink]="menuLink.path"
+          [routerLinkActiveOptions]="{ exact: !!menuLink.exact }"
+          routerLinkActive="active"
+          class="h2 text-decoration-none hover-primary d-flex mb-2_5"
+        >
+          {{ menuLink.label }}
+        </a>
+      }
     </div>
 
     <div>
