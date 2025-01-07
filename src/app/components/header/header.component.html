@@ -34,7 +34,11 @@
       Commander ma dedikee
     </a>
 
-    <a href="#" class="">
+    <a
+      routerLink="mon-panier"
+      class="basket"
+      [ngClass]="{ filled: isBasketFilled() }"
+    >
       <app-basket-svg [color]="svgColor()" />
     </a>
   </div>

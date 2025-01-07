@@ -7,6 +7,7 @@ import {
   DestroyRef,
   effect,
   HostListener,
+  inject,
   Inject,
   input,
   InputSignal,
@@ -25,6 +26,7 @@ import {
 } from '@angular/router';
 import { filter } from 'rxjs';
 import { ThemeType } from '../../models/theme';
+import { BasketService } from '../../services/basket.service';
 import { NewsletterInputComponent } from '../newsletter-input/newsletter-input.component';
 import { SocialsComponent } from '../socials/socials.component';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
@@ -75,6 +77,7 @@ export class HeaderComponent implements OnInit {
 
   private readonly colorBlack: Signal<string>;
   private readonly colorWhite: Signal<string>;
+  private readonly basketService: BasketService = inject(BasketService);
 
   svgColor: Signal<string> = computed(() => {
     return this.type() === 'dark' ? this.colorWhite() : this.colorBlack();
@@ -84,6 +87,9 @@ export class HeaderComponent implements OnInit {
     { label: 'Ma dédicace', path: 'ma-dedicace' },
     { label: 'Mon panier', path: 'mon-panier' },
   ]);
+  isBasketFilled: Signal<boolean> = computed(
+    () => !!this.basketService.basketItems().length
+  );
 
   constructor(
     @Inject(DOCUMENT) private document: Document,

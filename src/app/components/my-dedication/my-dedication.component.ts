@@ -16,9 +16,13 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { Router } from '@angular/router';
+import { nanoid } from 'nanoid';
 import { map, startWith } from 'rxjs';
+import { BasketItem } from '../../models/basket';
 import { DedicationRecipient, DedicationType } from '../../models/dedication';
 import { LabelValue } from '../../models/label-value';
+import { BasketService } from '../../services/basket.service';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
 
 interface DedicationForm {
@@ -42,6 +46,8 @@ interface DedicationForm {
 export class MyDedicationComponent implements OnInit {
   private fb: FormBuilder = inject(FormBuilder);
   private destroyRef = inject(DestroyRef);
+  private basketService: BasketService = inject(BasketService);
+  private router: Router = inject(Router);
 
   form: FormGroup<DedicationForm> = this.fb.group({
     type: [DedicationType.birthday, Validators.required],
@@ -93,6 +99,20 @@ export class MyDedicationComponent implements OnInit {
   }
 
   onSubmit(): void {
-    console.log('// TODO: add to basket', this.form.value);
+    const { type, recipient, from, to, complementaryInformation, message } =
+      this.form.value;
+    const basketItem = {
+      id: nanoid(),
+      dedicationType: type,
+      dedicationRecipient: recipient,
+      from,
+      to,
+      message,
+      complementaryInformation,
+    };
+    this.basketService.add(basketItem as BasketItem);
+
+    this.form.reset();
+    this.router.navigate(['ma-dedicace']);
   }
 }
