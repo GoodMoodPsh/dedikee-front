@@ -19,8 +19,11 @@ import {
 import { Router } from '@angular/router';
 import { nanoid } from 'nanoid';
 import { map, startWith } from 'rxjs';
-import { BasketItem } from '../../models/basket';
-import { DedicationRecipient, DedicationType } from '../../models/dedication';
+import {
+  Dedication,
+  DedicationRecipient,
+  DedicationType,
+} from '../../models/dedication';
 import { LabelValue } from '../../models/label-value';
 import { BasketService } from '../../services/basket.service';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
@@ -101,7 +104,7 @@ export class MyDedicationComponent implements OnInit {
   onSubmit(): void {
     const { type, recipient, from, to, complementaryInformation, message } =
       this.form.value;
-    const basketItem = {
+    const dedication = {
       id: nanoid(),
       dedicationType: type,
       dedicationRecipient: recipient,
@@ -110,7 +113,7 @@ export class MyDedicationComponent implements OnInit {
       message,
       complementaryInformation,
     };
-    this.basketService.add(basketItem as BasketItem);
+    this.basketService.addDedicationToBasket(dedication as Dedication);
 
     this.form.reset();
     this.router.navigate(['ma-dedicace']);

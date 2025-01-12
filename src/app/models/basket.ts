@@ -1,11 +1,11 @@
-import { DedicationRecipient, DedicationType } from './dedication';
+export enum BasketItemType {
+  dedication = 'DEDICATION',
+}
 
 export interface BasketItem {
   id: string;
-  dedicationType: DedicationType;
-  dedicationRecipient: DedicationRecipient;
-  from?: string;
-  to: string;
-  message: string;
-  complementaryInformation?: string;
+  type: BasketItemType;
+  dedicationId?: string;
+  quantity: number;
+  unitPrice: number;
 }
