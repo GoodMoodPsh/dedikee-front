@@ -37,7 +37,7 @@
 </section>
 
 <section class="newsletter">
-  <div class="container">
+  <div class="container" #newsletter>
     <h2 class="text-primary surtitle text-center">NEWSLETTER</h2>
 
     <h1 class="h1 text-dark-grey text-center mt-1 mb-2_5">Restez au courant</h1>
@@ -46,16 +46,18 @@
   <div class="container-fluid overflow-hidden">
     <div class="row">
       <div class="col-12 col-lg-6 mb-7_5 mb-lg-0 p-0">
-        <app-swiper [slides]="slides()">
-          <ng-template let-slide>
-            <img
-              class="home-slide-img"
-              [ngSrc]="slide"
-              alt="slide image"
-              fill
-            />
-          </ng-template>
-        </app-swiper>
+        @defer (on viewport(newsletter)) {
+          <app-swiper [slides]="slides()">
+            <ng-template let-slide>
+              <img
+                class="home-slide-img"
+                [ngSrc]="slide"
+                alt="slide image"
+                fill
+              />
+            </ng-template>
+          </app-swiper>
+        }
       </div>
 
       <div

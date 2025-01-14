@@ -5,7 +5,7 @@
     <div class="h2">100% Tayc</div>
   </div>
 
-  <section class="corner-top bg-black text-white">
+  <section class="corner-top bg-black text-white" #blackSection>
     <div class="newsletter">
       <div class="container">
         <h2 class="text-primary surtitle text-center">NEWSLETTER</h2>
@@ -24,14 +24,16 @@
       </div>
 
       <div class="container-fluid pt-5 px-0">
-        <app-swiper [slides]="slides()">
-          <ng-template let-img>
-            <div
-              class="footer-slide"
-              [ngStyle]="{ 'background-image': 'url(\'' + img + '\')' }"
-            ></div>
-          </ng-template>
-        </app-swiper>
+        @defer (on viewport(blackSection)) {
+          <app-swiper [slides]="slides()">
+            <ng-template let-img>
+              <div
+                class="footer-slide"
+                [ngStyle]="{ 'background-image': 'url(\'' + img + '\')' }"
+              ></div>
+            </ng-template>
+          </app-swiper>
+        }
       </div>
 
       <div

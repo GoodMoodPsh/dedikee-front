@@ -6,6 +6,8 @@
     "start": "nx serve",
     "build": "nx build",
     "test": "nx test",
+    "deploy": "npx wrangler pages deploy dist/front/browser",
+    "bnd": "yarn build && yarn deploy",
     "prepare": "husky",
     "img": "node ./scripts/optimize-images.mjs"
   },
