@@ -98,16 +98,10 @@ export class HeaderComponent implements OnInit {
     private destroyRef: DestroyRef
   ) {
     this.colorBlack = signal(
-      this.document.body
-        .computedStyleMap()
-        .get('--bs-black')
-        ?.toString() as string
+      getComputedStyle(this.document.body).getPropertyValue('--bs-black')
     );
     this.colorWhite = signal(
-      this.document.body
-        .computedStyleMap()
-        .get('--bs-white')
-        ?.toString() as string
+      getComputedStyle(this.document.body).getPropertyValue('--bs-white')
     );
 
     effect(() => {
