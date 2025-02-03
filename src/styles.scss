@@ -135,7 +135,7 @@ a {
 
 .btn-primary {
   &:hover {
-    background: $black;
+    background: transparent;
     color: $white;
     border-color: $white;
   }
