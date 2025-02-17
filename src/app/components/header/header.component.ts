@@ -84,7 +84,7 @@ export class HeaderComponent implements OnInit {
   });
   menuLinks: Signal<MenuLink[]> = signal([
     { label: 'Acceuil', path: '/', exact: true },
-    { label: 'Ma dédicace', path: 'ma-dedicace' },
+    { label: 'Ma dédicace', path: 'ma-dedikee' },
     { label: 'Mon panier', path: 'mon-panier' },
   ]);
   isBasketFilled: Signal<boolean> = computed(

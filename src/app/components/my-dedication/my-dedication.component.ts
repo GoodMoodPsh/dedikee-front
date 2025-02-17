@@ -1,9 +1,10 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   inject,
+  OnDestroy,
   OnInit,
   signal,
   Signal,
@@ -46,11 +47,12 @@ interface DedicationForm {
   styleUrl: './my-dedication.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MyDedicationComponent implements OnInit {
+export class MyDedicationComponent implements OnInit, OnDestroy {
   private fb: FormBuilder = inject(FormBuilder);
   private destroyRef = inject(DestroyRef);
   private basketService: BasketService = inject(BasketService);
   private router: Router = inject(Router);
+  private document = inject(DOCUMENT);
 
   form: FormGroup<DedicationForm> = this.fb.group({
     type: [DedicationType.birthday, Validators.required],
@@ -86,6 +88,8 @@ export class MyDedicationComponent implements OnInit {
   ]);
 
   ngOnInit(): void {
+    this.document.body.classList.add('bg-smoke');
+
     this.form.controls.recipient.valueChanges
       .pipe(
         startWith(this.form.controls.recipient.value),
@@ -116,6 +120,10 @@ export class MyDedicationComponent implements OnInit {
     this.basketService.addDedicationToBasket(dedication as Dedication);
 
     this.form.reset();
-    this.router.navigate(['ma-dedicace']);
+    this.router.navigate(['ma-dedikee']);
+  }
+
+  ngOnDestroy() {
+    this.document.body.classList.remove('bg-smoke');
   }
 }

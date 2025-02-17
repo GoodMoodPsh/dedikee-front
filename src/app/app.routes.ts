@@ -8,7 +8,7 @@ export const appRoutes: Route[] = [
       import('./components/home/home.component').then((m) => m.HomeComponent),
   },
   {
-    path: 'ma-dedicace',
+    path: 'ma-dedikee',
     loadComponent: () =>
       import('./components/my-dedication/my-dedication.component').then(
         (m) => m.MyDedicationComponent
