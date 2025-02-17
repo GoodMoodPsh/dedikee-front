@@ -1,0 +1,9 @@
+@if (title) {
+  <div class="h6 m-0 align-content-center">{{ title }}</div>
+}
+
+@if (message) {
+  <div [ngClass]="title ? 'mt-2' : ''" class="body-small align-content-center">
+    {{ message }}
+  </div>
+}

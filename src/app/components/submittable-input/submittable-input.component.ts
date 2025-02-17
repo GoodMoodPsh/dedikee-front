@@ -4,6 +4,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ContentChild,
+  effect,
   ElementRef,
   input,
   InputSignal,
@@ -27,12 +28,25 @@ export class SubmittableInputComponent implements AfterContentInit {
   @ContentChild('button') projectedButton?: ElementRef<HTMLButtonElement>;
 
   formControl: InputSignal<FormControl> = input(
-    new FormControl('', [Validators.required]),
+    new FormControl('', [Validators.required])
   );
   placeholder: InputSignal<string> = input('');
   backgroundType: InputSignal<ThemeType> = input('dark' as ThemeType);
+  isLoading: InputSignal<boolean> = input(false);
   isFocused: WritableSignal<boolean> = signal(false);
   hasContentButton: WritableSignal<boolean> = signal(false);
+
+  constructor() {
+    effect(() => {
+      const isLoading = this.isLoading();
+
+      if (isLoading) {
+        this.formControl().disable();
+      } else {
+        this.formControl().enable();
+      }
+    });
+  }
 
   submit: OutputEmitterRef<void> = output();
 

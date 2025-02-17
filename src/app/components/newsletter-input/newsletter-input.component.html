@@ -3,6 +3,7 @@
   [formControl]="formControl()"
   (submit)="onSubmit()"
   [backgroundType]="backgroundType()"
+  [isLoading]="isLoading()"
 >
   @if (arrowSubmit()) {
     <button
@@ -10,6 +11,7 @@
       type="submit"
       class="btn btn-sm border-0 submit-arrow"
       [disabled]="formControl().invalid"
+      [ngClass]="{ loading: isLoading() }"
     >
       <app-arrow-right-svg />
     </button>
