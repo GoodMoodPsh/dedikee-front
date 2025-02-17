@@ -6,6 +6,7 @@ import {
   ContentChild,
   effect,
   ElementRef,
+  Input,
   input,
   InputSignal,
   output,
@@ -27,9 +28,8 @@ import { ThemeType } from '../../models/theme';
 export class SubmittableInputComponent implements AfterContentInit {
   @ContentChild('button') projectedButton?: ElementRef<HTMLButtonElement>;
 
-  formControl: InputSignal<FormControl> = input(
-    new FormControl('', [Validators.required])
-  );
+  @Input()
+  formControl: FormControl = new FormControl('', [Validators.required]);
   placeholder: InputSignal<string> = input('');
   backgroundType: InputSignal<ThemeType> = input('dark' as ThemeType);
   isLoading: InputSignal<boolean> = input(false);
@@ -41,9 +41,9 @@ export class SubmittableInputComponent implements AfterContentInit {
       const isLoading = this.isLoading();
 
       if (isLoading) {
-        this.formControl().disable();
+        this.formControl.disable();
       } else {
-        this.formControl().enable();
+        this.formControl.enable();
       }
     });
   }

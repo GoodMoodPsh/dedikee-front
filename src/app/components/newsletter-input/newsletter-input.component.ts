@@ -6,7 +6,6 @@ import {
   input,
   InputSignal,
   signal,
-  Signal,
   WritableSignal,
 } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
@@ -26,9 +25,10 @@ import { ArrowRightSvgComponent } from '../svg/arrow-right-svg.component';
 export class NewsletterInputComponent {
   private readonly toastrService: ToastrService = inject(ToastrService);
 
-  formControl: Signal<FormControl> = signal(
-    new FormControl('', [Validators.required, Validators.email])
-  );
+  formControl: FormControl = new FormControl('', [
+    Validators.required,
+    Validators.email,
+  ]);
   arrowSubmit: InputSignal<boolean> = input(false);
   backgroundType: InputSignal<ThemeType> = input('dark' as ThemeType);
   isLoading: WritableSignal<boolean> = signal(false);
@@ -39,11 +39,11 @@ export class NewsletterInputComponent {
       // TODO: register for newsletter
       await new Promise((resolve) => {
         setTimeout(() => {
-          console.log('// TODO: Register', this.formControl().value);
+          console.log('// TODO: Register', this.formControl.value);
           resolve(true);
         }, 2000);
       });
-      this.formControl().reset();
+      this.formControl.reset();
       this.toastrService.show(
         'Tu receveras bientôt toutes les dernières nouvelles concernant TAYC',
         'MERCI POUR TON INSCRIPTION !'

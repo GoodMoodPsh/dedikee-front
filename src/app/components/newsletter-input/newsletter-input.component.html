@@ -1,6 +1,6 @@
 <app-submittable-input
   placeholder="Adresse e-mail"
-  [formControl]="formControl()"
+  [formControl]="formControl"
   (submit)="onSubmit()"
   [backgroundType]="backgroundType()"
   [isLoading]="isLoading()"
@@ -10,7 +10,7 @@
       #button
       type="submit"
       class="btn btn-sm border-0 submit-arrow"
-      [disabled]="formControl().invalid"
+      [disabled]="formControl.invalid"
       [ngClass]="{ loading: isLoading() }"
     >
       <app-arrow-right-svg />
