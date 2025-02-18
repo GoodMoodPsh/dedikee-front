@@ -18,6 +18,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
+import { NgOptionComponent, NgSelectComponent } from '@ng-select/ng-select';
 import { nanoid } from 'nanoid';
 import { map, startWith } from 'rxjs';
 import {
@@ -27,6 +28,7 @@ import {
 } from '../../models/dedication';
 import { LabelValue } from '../../models/label-value';
 import { BasketService } from '../../services/basket.service';
+import { EmoLabelComponent } from '../emo-label/emo-label.component';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
 
 interface DedicationForm {
@@ -42,7 +44,14 @@ interface DedicationForm {
 @Component({
   selector: 'app-my-dedication',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, BasketSvgComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    BasketSvgComponent,
+    NgSelectComponent,
+    NgOptionComponent,
+    EmoLabelComponent,
+  ],
   templateUrl: './my-dedication.component.html',
   styleUrl: './my-dedication.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,7 +64,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   private document = inject(DOCUMENT);
 
   form: FormGroup<DedicationForm> = this.fb.group({
-    type: [DedicationType.birthday, Validators.required],
+    type: [null as unknown as DedicationType, Validators.required],
     recipient: [DedicationRecipient.relative, Validators.required],
     from: ['', Validators.required],
     to: ['', Validators.required],
@@ -72,18 +81,16 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   );
 
   typeOptions: Signal<LabelValue[]> = signal([
-    { label: '🥳 Souhaiter un anniversaire', value: DedicationType.birthday },
+    { value: DedicationType.birthday, emoLabel: 'birthday' },
   ]);
   recipientOptions: Signal<LabelValue<DedicationRecipient>[]> = signal([
     {
       value: DedicationRecipient.me,
-      label: 'Pour moi',
-      labelEmoji: '😎',
+      emoLabel: 'forMe',
     },
     {
       value: DedicationRecipient.relative,
-      label: 'Pour un proche',
-      labelEmoji: '🩷',
+      emoLabel: 'forRelative',
     },
   ]);
 

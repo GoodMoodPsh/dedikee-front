@@ -1,0 +1,75 @@
+@import '@ng-select/ng-select/themes/default.theme.css';
+@import './variables';
+
+.ng-select {
+  .ng-select-container {
+    color: $black;
+    border-radius: $border-radius;
+    border-color: $grey;
+    padding: 1.75rem 1.5rem;
+
+    .ng-value-container {
+      padding: 0;
+
+      .ng-placeholder {
+        @extend .body-small;
+        color: $grey-3;
+      }
+
+      .ng-value {
+        @extend .h6;
+        margin: 0;
+      }
+    }
+
+    .ng-arrow-wrapper {
+      padding: 0;
+      width: 16px;
+
+      .ng-arrow {
+        width: 16px;
+        height: 16px;
+        border: none;
+        background-image: url('/images/svg/chevron.svg');
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+    }
+  }
+
+  &.ng-select-opened {
+    .ng-select-container {
+      .ng-arrow {
+        top: 0;
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &.ng-select-focused {
+    &:not(.ng-select-opened) {
+      .ng-select-container {
+        border-color: $primary;
+        outline: 0;
+        box-shadow: 0 0 0 0.25rem rgba(255, 219, 31, 0.25);
+      }
+    }
+  }
+}
+
+.ng-dropdown-panel {
+  .ng-dropdown-panel-items {
+    .ng-option {
+      padding: 1.25rem 1.5rem;
+      font-family: 'Sinkin Sans';
+      font-size: 0.625rem;
+      line-height: 1.5;
+      color: $black !important;
+      background-color: $white !important;
+
+      .ng-option-label {
+        font-weight: 400 !important;
+      }
+    }
+  }
+}

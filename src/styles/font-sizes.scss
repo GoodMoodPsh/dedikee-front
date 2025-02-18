@@ -1,0 +1,79 @@
+@import './variables';
+
+.surtitle {
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+  font-size: 1rem;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+}
+
+.h1 {
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+}
+
+.h2 {
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+}
+
+.h6 {
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 0.015rem;
+}
+
+.body-small {
+  font-family: 'Sinkin Sans';
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1rem;
+  letter-spacing: 0.025rem;
+}
+
+@media (min-width: $md-breakpoint) {
+  .surtitle {
+    font-size: 1.25rem;
+    letter-spacing: 0.05rem;
+  }
+
+  .h1 {
+    font-size: 2rem;
+    letter-spacing: 0.08rem;
+  }
+
+  .h2 {
+    font-size: 1.5rem;
+    letter-spacing: 0.06rem;
+  }
+}
+
+@media (min-width: $lg-breakpoint) {
+  .surtitle {
+    font-size: 1.5rem;
+    letter-spacing: 0.06rem;
+  }
+
+  .h1 {
+    font-size: 2.5rem;
+    letter-spacing: 0.1rem;
+  }
+
+  .h2 {
+    font-size: 2rem;
+    letter-spacing: 0.08rem;
+  }
+}

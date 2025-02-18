@@ -37,6 +37,8 @@
 // 8. Add additional custom code here
 @import './styles/variables';
 @import './styles/keyframes';
+@import './styles/font-sizes';
+@import './styles/ng-select';
 
 @import 'ngx-toastr/toastr';
 @import 'ngx-toastr/toastr-bs5-alert';
@@ -86,50 +88,6 @@ $corner-lg: 5rem;
 
 .corner-top {
   border-radius: $corner $corner 0 0;
-}
-
-.surtitle {
-  font-style: normal;
-  font-weight: 800;
-  line-height: normal;
-  font-size: 1rem;
-  letter-spacing: 0.04rem;
-  text-transform: uppercase;
-}
-
-.h1 {
-  font-size: 1.5rem;
-  font-style: normal;
-  font-weight: 800;
-  line-height: normal;
-  letter-spacing: 0.06rem;
-  text-transform: uppercase;
-}
-
-.h2 {
-  font-size: 1.25rem;
-  font-style: normal;
-  font-weight: 800;
-  line-height: normal;
-  letter-spacing: 0.05rem;
-  text-transform: uppercase;
-}
-
-.h6 {
-  font-size: 0.75rem;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  letter-spacing: 0.015rem;
-}
-
-.body-small {
-  font-family: 'Sinkin Sans';
-  font-size: 0.625rem;
-  font-style: normal;
-  font-weight: 300;
-  line-height: 1rem;
-  letter-spacing: 0.025rem;
 }
 
 .btn,
@@ -286,21 +244,6 @@ button[type='submit'] {
     border-radius: $corner-md $corner-md 0 0;
   }
 
-  .surtitle {
-    font-size: 1.25rem;
-    letter-spacing: 0.05rem;
-  }
-
-  .h1 {
-    font-size: 2rem;
-    letter-spacing: 0.08rem;
-  }
-
-  .h2 {
-    font-size: 1.5rem;
-    letter-spacing: 0.06rem;
-  }
-
   .header-space {
     padding-top: $header-md-height;
   }
@@ -309,20 +252,5 @@ button[type='submit'] {
 @media (min-width: $lg-breakpoint) {
   .corner-bottom {
     border-radius: 0 0 $corner-lg $corner-lg;
-  }
-
-  .surtitle {
-    font-size: 1.5rem;
-    letter-spacing: 0.06rem;
-  }
-
-  .h1 {
-    font-size: 2.5rem;
-    letter-spacing: 0.1rem;
-  }
-
-  .h2 {
-    font-size: 2rem;
-    letter-spacing: 0.08rem;
   }
 }

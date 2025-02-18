@@ -19,11 +19,19 @@
 
       <div class="mb-2_5">
         <label class="form-label" for="type">type de message</label>
-        <select class="form-select" formControlName="type" id="type">
-          @for (option of typeOptions(); track $index) {
-            <option [ngValue]="option.value">{{ option.label }}</option>
+        <ng-select
+          id="type"
+          [searchable]="false"
+          [clearable]="false"
+          placeholder="Choisir l’occasion de votre Dedikee"
+          [formControl]="form.controls.type"
+        >
+          @for (option of typeOptions(); track option.value) {
+            <ng-option [value]="option.value">
+              <app-emo-label [name]="option.emoLabel"></app-emo-label>
+            </ng-option>
           }
-        </select>
+        </ng-select>
       </div>
 
       <div class="mb-1_5">
@@ -38,8 +46,7 @@
               class="btn-check"
             />
             <label [for]="option.value" class="btn mb-1 me-1">
-              <span class="me-0_75">{{ option.labelEmoji }}</span>
-              <span>{{ option.label }}</span>
+              <app-emo-label [name]="option.emoLabel" />
             </label>
           }
         </div>
