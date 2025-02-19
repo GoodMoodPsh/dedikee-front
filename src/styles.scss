@@ -263,3 +263,9 @@ button[type='submit'] {
     border-radius: 0 0 $corner-lg $corner-lg;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
