@@ -30,6 +30,7 @@
 @import '../node_modules/bootstrap/scss/helpers';
 @import '../node_modules/bootstrap/scss/buttons';
 @import '../node_modules/bootstrap/scss/forms';
+@import '../node_modules/bootstrap/scss/card';
 
 // 7. Optionally include utilities API last to generate classes based on the Sass map in `_utilities.scss`
 @import '../node_modules/bootstrap/scss/utilities/api';
@@ -235,6 +236,12 @@ button[type='submit'] {
 
 .cursor-pointer {
   cursor: pointer;
+}
+
+.card {
+  box-shadow:
+    0px 4px 8px 0px rgba(14, 14, 16, 0.04),
+    0px 16px 24px 0px rgba(0, 0, 0, 0.08);
 }
 
 @media (max-width: $md-breakpoint) {
