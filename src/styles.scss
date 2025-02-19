@@ -164,6 +164,11 @@ a {
   text-transform: lowercase;
   font-size: 0.675rem;
   font-weight: 300;
+  letter-spacing: 0.025rem;
+}
+
+.no-text-transform {
+  text-transform: none;
 }
 
 .toast-container {
@@ -226,6 +231,10 @@ button[type='submit'] {
       animation: spin 2s linear infinite;
     }
   }
+}
+
+.cursor-pointer {
+  cursor: pointer;
 }
 
 @media (max-width: $md-breakpoint) {

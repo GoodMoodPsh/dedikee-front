@@ -64,8 +64,15 @@
       font-family: 'Sinkin Sans';
       font-size: 0.625rem;
       line-height: 1.5;
-      color: $black !important;
       background-color: $white !important;
+
+      &:not(.ng-option-disabled) {
+        color: $black !important;
+      }
+
+      &.ng-option-disabled {
+        color: $grey;
+      }
 
       .ng-option-label {
         font-weight: 400 !important;

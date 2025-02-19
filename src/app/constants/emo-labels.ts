@@ -13,7 +13,7 @@ export const EMO_LABELS: Record<EmoLabelType, EmoLabel> = {
     label: 'Saint-Valentin',
     emoji: '🌹',
   },
-  consulting: {
+  advice: {
     label: 'Conseil',
     emoji: '🙏',
   },
@@ -49,7 +49,7 @@ export const EMO_LABELS: Record<EmoLabelType, EmoLabel> = {
     label: 'Demande en mariage',
     emoji: '💍',
   },
-  supporting: {
+  encouragement: {
     label: 'Encouragement',
     emoji: '💪',
   },

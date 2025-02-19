@@ -8,6 +8,7 @@ export class DedicationService {
   private dedications: Record<string, Dedication> = {};
 
   addDedication(dedication: Dedication): void {
+    console.log(dedication);
     this.dedications[dedication.id] = dedication;
   }
 }

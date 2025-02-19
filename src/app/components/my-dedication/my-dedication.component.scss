@@ -37,6 +37,24 @@
   }
 }
 
+.customization-container {
+  border-radius: 1.5rem;
+  border: 2px solid $black;
+
+  .customization-label {
+    margin-right: 0.5rem;
+  }
+
+  .chip {
+    border-radius: 6.1875rem;
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+.character-count {
+  margin-top: 0.25rem;
+}
+
 @media (min-width: $md-breakpoint) {
   .my-dedication-image-container {
     position: sticky;

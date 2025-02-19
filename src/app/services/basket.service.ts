@@ -30,8 +30,9 @@ export class BasketService {
       type: BasketItemType.dedication,
       quantity: 1,
       dedicationId: dedication.id,
-      unitPrice: 16,
+      unitPrice: dedication.price,
     };
     this.add(item);
+    console.log(this.basketItems());
   }
 }

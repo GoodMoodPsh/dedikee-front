@@ -4,17 +4,18 @@ export interface EmoLabel {
 }
 
 export type EmoLabelType =
+  | 'advice'
   | 'artisticCareer'
   | 'bigUp'
   | 'birthday'
   | 'both'
   | 'boyGenderReveal'
   | 'career'
-  | 'consulting'
   | 'contactEmail'
   | 'createAccount'
   | 'deliveryDelay'
   | 'email'
+  | 'encouragement'
   | 'forMe'
   | 'forRelative'
   | 'futureParent'
@@ -27,5 +28,4 @@ export type EmoLabelType =
   | 'proposal'
   | 'sms'
   | 'sport'
-  | 'supporting'
   | 'valentine';

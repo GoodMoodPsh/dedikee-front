@@ -8,6 +8,7 @@ import {
   OnInit,
   signal,
   Signal,
+  WritableSignal,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -20,7 +21,12 @@ import {
 import { Router } from '@angular/router';
 import { NgOptionComponent, NgSelectComponent } from '@ng-select/ng-select';
 import { nanoid } from 'nanoid';
+import { ToastrService } from 'ngx-toastr';
 import { map, startWith } from 'rxjs';
+import {
+  updateValidators,
+  valueChangesWithInitial,
+} from '../../functions/form';
 import {
   Dedication,
   DedicationRecipient,
@@ -36,9 +42,9 @@ interface DedicationForm {
   recipient: FormControl<DedicationRecipient | null>;
   from: FormControl<string | null>;
   to: FormControl<string | null>;
-  message: FormControl<string | null>;
   complementaryInformation: FormControl<string | null>;
   cgv: FormControl<boolean | null>;
+  customization: FormControl<boolean | null>;
 }
 
 @Component({
@@ -62,15 +68,16 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   private basketService: BasketService = inject(BasketService);
   private router: Router = inject(Router);
   private document = inject(DOCUMENT);
+  private toastrService = inject(ToastrService);
 
   form: FormGroup<DedicationForm> = this.fb.group({
     type: [null as unknown as DedicationType, Validators.required],
-    recipient: [DedicationRecipient.relative, Validators.required],
+    recipient: [null as unknown as DedicationRecipient, Validators.required],
     from: ['', Validators.required],
     to: ['', Validators.required],
-    message: ['', Validators.required],
     complementaryInformation: [''],
     cgv: [false, Validators.requiredTrue],
+    customization: [false],
   });
 
   isForRelative: Signal<boolean | undefined> = toSignal(
@@ -81,7 +88,16 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   );
 
   typeOptions: Signal<LabelValue[]> = signal([
-    { value: DedicationType.birthday, emoLabel: 'birthday' },
+    { value: DedicationType.birthday, emoLabel: 'birthday', disabled: true },
+    { value: DedicationType.bigUp, emoLabel: 'bigUp' },
+    { value: DedicationType.valentine, emoLabel: 'valentine' },
+    {
+      value: DedicationType.encouragement,
+      emoLabel: 'encouragement',
+      disabled: true,
+    },
+    { value: DedicationType.goodNews, emoLabel: 'goodNews', disabled: true },
+    { value: DedicationType.advice, emoLabel: 'advice', disabled: true },
   ]);
   recipientOptions: Signal<LabelValue<DedicationRecipient>[]> = signal([
     {
@@ -94,26 +110,46 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     },
   ]);
 
+  price: WritableSignal<number> = signal(16);
+
   ngOnInit(): void {
     this.document.body.classList.add('bg-smoke');
 
-    this.form.controls.recipient.valueChanges
-      .pipe(
-        startWith(this.form.controls.recipient.value),
-        takeUntilDestroyed(this.destroyRef)
-      )
+    valueChangesWithInitial(this.form.controls.recipient)
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((recipient) => {
-        const fromValidators =
-          recipient === DedicationRecipient.relative
-            ? [Validators.required]
-            : [];
-        this.form.controls.from.setValidators(fromValidators);
-        this.form.controls.from.updateValueAndValidity();
+        const isForRelative = recipient === DedicationRecipient.relative;
+        const fromValidators = isForRelative ? [Validators.required] : [];
+
+        if (!isForRelative) {
+          this.form.controls.from.setValue(null);
+        }
+
+        updateValidators(this.form.controls.from, fromValidators);
+      });
+
+    valueChangesWithInitial(this.form.controls.customization)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((isCustomizationEnabled) => {
+        const price = isCustomizationEnabled ? 26 : 16;
+        const complementaryInformationValidators = isCustomizationEnabled
+          ? [Validators.required, Validators.maxLength(150)]
+          : [];
+
+        if (!isCustomizationEnabled) {
+          this.form.controls.complementaryInformation.setValue(null);
+        }
+
+        updateValidators(
+          this.form.controls.complementaryInformation,
+          complementaryInformationValidators
+        );
+        this.price.set(price);
       });
   }
 
   onSubmit(): void {
-    const { type, recipient, from, to, complementaryInformation, message } =
+    const { type, recipient, from, to, complementaryInformation } =
       this.form.value;
     const dedication = {
       id: nanoid(),
@@ -121,13 +157,17 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       dedicationRecipient: recipient,
       from,
       to,
-      message,
       complementaryInformation,
+      price: this.price(),
     };
     this.basketService.addDedicationToBasket(dedication as Dedication);
 
     this.form.reset();
     this.router.navigate(['ma-dedikee']);
+    this.toastrService.success(
+      '',
+      'Votre dedikee a bien été ajoutée au panier'
+    );
   }
 
   ngOnDestroy() {

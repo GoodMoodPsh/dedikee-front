@@ -14,7 +14,12 @@
       <div class="mb-2_5">
         <h1 class="h1">Ma dédikee</h1>
 
-        <div class="h2 text-lowercase fw-normal">16€</div>
+        <div class="h2 text-lowercase fw-normal">
+          @if (!form.dirty) {
+            <span>à partir de </span>
+          }
+          {{ price() }}€
+        </div>
       </div>
 
       <div class="mb-2_5">
@@ -27,7 +32,7 @@
           [formControl]="form.controls.type"
         >
           @for (option of typeOptions(); track option.value) {
-            <ng-option [value]="option.value">
+            <ng-option [value]="option.value" [disabled]="option.disabled">
               <app-emo-label [name]="option.emoLabel"></app-emo-label>
             </ng-option>
           }
@@ -52,50 +57,76 @@
         </div>
       </div>
 
-      @if (isForRelative()) {
-        <div class="mb-2_5">
+      <div class="row">
+        @if (isForRelative()) {
+          <div class="mb-2_5 col-12 col-md-6">
+            <div class="form-label">
+              <div>de la part de</div>
+              <div class="form-label-hint">(précisez les pronoms)</div>
+            </div>
+            <input
+              id="from"
+              formControlName="from"
+              type="text"
+              class="form-control"
+            />
+          </div>
+        }
+
+        <div class="mb-2_5 col-12" [ngClass]="{ 'col-md-6': isForRelative() }">
           <div class="form-label">
-            <div>de la part de</div>
+            <div>pour qui</div>
             <div class="form-label-hint">(précisez les pronoms)</div>
           </div>
           <input
-            id="from"
-            formControlName="from"
+            id="to"
+            formControlName="to"
             type="text"
             class="form-control"
           />
         </div>
-      }
+      </div>
 
-      <div class="mb-2_5">
-        <div class="form-label">
-          <div>pour qui</div>
-          <div class="form-label-hint">(précisez les pronoms)</div>
+      <div class="customization-container p-1_5 mb-2_5">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <span class="h5 customization-label">Personnalisation</span>
+            <span class="bg-primary h6 chip">+&nbsp;10€</span>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input cursor-pointer"
+              type="checkbox"
+              role="switch"
+              formControlName="customization"
+            />
+          </div>
         </div>
-        <input id="to" formControlName="to" type="text" class="form-control" />
-      </div>
 
-      <div class="mb-2_5">
-        <label for="message" class="form-label">Ton message</label>
-        <textarea
-          rows="5"
-          id="message"
-          formControlName="message"
-          class="form-control"
-          placeholder="Message"
-        ></textarea>
-      </div>
+        @if (form.controls.customization.value) {
+          <div class="mt-1_5">
+            <div class="form-label no-text-transform">
+              <div class="text-uppercase">Informations complémentaires</div>
+              <div class="form-label-hint no-text-transform">
+                Vous voulez que Tayc dise quelque chose de spécial ?
+              </div>
+            </div>
 
-      <div class="mb-2_5">
-        <label class="form-label" for="complementary-infos"
-          >Informations complémentaires</label
-        >
-        <input
-          id="complementary-infos"
-          formControlName="complementaryInformation"
-          type="text"
-          class="form-control"
-        />
+            <textarea
+              rows="5"
+              id="complementary-infos"
+              formControlName="complementaryInformation"
+              class="form-control"
+            ></textarea>
+
+            <div class="form-label-hint text-end character-count">
+              caractères ({{
+                form.controls.complementaryInformation.value?.length || 0
+              }}
+              / 150)
+            </div>
+          </div>
+        }
       </div>
 
       <div class="mb-2_5 form-check d-flex align-items-center">
@@ -119,7 +150,7 @@
         <app-basket-svg class="me-0_75" />
         <span>ajouter au panier</span>
         <span class="mx-1">&bull;</span>
-        <span>16€</span>
+        <span>{{ price() }}€</span>
       </button>
     </form>
   </div>

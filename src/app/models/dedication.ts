@@ -1,5 +1,10 @@
 export enum DedicationType {
   birthday = 'BIRTHDAY',
+  bigUp = 'BIG_UP',
+  valentine = 'VALENTINE',
+  encouragement = 'ENCOURAGEMENT',
+  goodNews = 'GOOD_NEWS',
+  advice = 'ADVICE',
 }
 
 export enum DedicationRecipient {
@@ -13,6 +18,6 @@ export interface Dedication {
   dedicationRecipient: DedicationRecipient;
   from?: string;
   to: string;
-  message: string;
   complementaryInformation?: string;
+  price: number;
 }
