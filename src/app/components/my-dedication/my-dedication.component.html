@@ -23,21 +23,24 @@
       </div>
 
       <div class="mb-2_5">
-        <label class="form-label" for="type">type de message</label>
-        <ng-select
-          id="type"
-          [searchable]="false"
-          [clearable]="false"
+        <app-dropdown
+          label="type de message"
           placeholder="Choisir l’occasion de votre Dedikee"
-          [formControl]="form.controls.type"
-        >
-          @for (option of typeOptions(); track option.value) {
-            <ng-option [value]="option.value" [disabled]="option.disabled">
-              <app-emo-label [name]="option.emoLabel"></app-emo-label>
-            </ng-option>
-          }
-        </ng-select>
+          [control]="form.controls.type"
+          [options]="typeOptions()"
+        />
       </div>
+
+      @if (subTypeOptions().length) {
+        <div class="mb-2_5">
+          <app-dropdown
+            label="Sous-thématique"
+            placeholder="Choisir la sous-thématique de votre Dedikee"
+            [control]="form.controls.subType"
+            [options]="subTypeOptions()"
+          />
+        </div>
+      }
 
       <div class="mb-1_5">
         <label class="form-label" for="recipient">pour qui est la vidéo</label>
@@ -107,47 +110,46 @@
         </div>
       }
 
-      <div class="customization-container p-1_5 mb-2_5">
-        <div class="d-flex justify-content-between align-items-center">
-          <div>
-            <span class="h5 customization-label">Personnalisation</span>
-            <span class="bg-primary h6 chip">+&nbsp;10€</span>
-          </div>
-          <div class="form-check form-switch">
-            <input
-              class="form-check-input cursor-pointer"
-              type="checkbox"
-              role="switch"
-              formControlName="customization"
-            />
-          </div>
+      @if (subTypeOptions().length) {
+        <div class="mb-2_5">
+          <app-textarea
+            label="Informations complémentaires"
+            subLabel="Vous voulez que Tayc dise quelque chose de spécial ?"
+            [noSubLabelTransform]="true"
+            [control]="form.controls.complementaryInformation"
+            [maxLength]="150"
+          />
         </div>
-
-        @if (form.controls.customization.value) {
-          <div class="mt-1_5">
-            <div class="form-label no-text-transform">
-              <div class="text-uppercase">Informations complémentaires</div>
-              <div class="form-label-hint no-text-transform">
-                Vous voulez que Tayc dise quelque chose de spécial ?
-              </div>
+      } @else {
+        <div class="customization-container p-1_5 mb-2_5">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <span class="h5 customization-label">Personnalisation</span>
+              <span class="bg-primary h6 chip">+&nbsp;10€</span>
             </div>
-
-            <textarea
-              rows="5"
-              id="complementary-infos"
-              formControlName="complementaryInformation"
-              class="form-control"
-            ></textarea>
-
-            <div class="form-label-hint text-end character-count">
-              caractères ({{
-                form.controls.complementaryInformation.value.length
-              }}
-              / 150)
+            <div class="form-check form-switch">
+              <input
+                class="form-check-input cursor-pointer"
+                type="checkbox"
+                role="switch"
+                formControlName="customization"
+              />
             </div>
           </div>
-        }
-      </div>
+
+          @if (form.controls.customization.value) {
+            <div class="mt-1_5">
+              <app-textarea
+                label="Informations complémentaires"
+                subLabel="Vous voulez que Tayc dise quelque chose de spécial ?"
+                [noSubLabelTransform]="true"
+                [control]="form.controls.complementaryInformation"
+                [maxLength]="150"
+              />
+            </div>
+          }
+        </div>
+      }
 
       <div class="mb-2_5 form-check d-flex align-items-center">
         <input

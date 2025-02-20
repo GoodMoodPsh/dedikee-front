@@ -1,9 +1,19 @@
 @if (label()) {
-  <div class="form-label d-inline-block">
-    <div>{{ label() }}</div>
+  <div
+    class="form-label d-inline-block"
+    [ngClass]="{ 'no-text-transform': noSubLabelTransform() }"
+  >
+    <div [ngClass]="{ 'text-uppercase': noSubLabelTransform() }">
+      {{ label() }}
+    </div>
 
     @if (subLabel()) {
-      <div class="form-label-hint">(précisez les pronoms)</div>
+      <div
+        class="form-label-hint"
+        [ngClass]="{ 'no-text-transform': noSubLabelTransform() }"
+      >
+        {{ subLabel() }}
+      </div>
     }
   </div>
 }

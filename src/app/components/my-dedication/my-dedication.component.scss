@@ -51,18 +51,10 @@
   }
 }
 
-.character-count {
-  margin-top: 0.25rem;
-}
-
 .attach-mail {
   background-image: url('/images/svg/attach-mail.svg');
   background-position: 1.5rem;
   background-repeat: no-repeat;
-}
-
-textarea {
-  resize: none;
 }
 
 @media (min-width: $md-breakpoint) {

@@ -205,6 +205,11 @@ button[type='submit'] {
     0px 16px 24px 0px rgba(0, 0, 0, 0.08);
 }
 
+.btn-check:not(:checked) + .btn:hover {
+  border-color: $white;
+  background-color: $white;
+}
+
 //.ng-invalid {
 //  &.ng-dirty, &.ng-touched {
 //    @extend .is-invalid;

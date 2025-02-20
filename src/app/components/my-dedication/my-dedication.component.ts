@@ -20,9 +20,9 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NgOptionComponent, NgSelectComponent } from '@ng-select/ng-select';
 import { nanoid } from 'nanoid';
 import { ToastrService } from 'ngx-toastr';
+import { filter, pairwise } from 'rxjs';
 import {
   updateValidators,
   valueChangesWithInitial,
@@ -30,17 +30,21 @@ import {
 import {
   Dedication,
   DedicationRecipient,
+  DedicationSubType,
   DedicationType,
 } from '../../models/dedication';
 import { LabelValue } from '../../models/label-value';
 import { BasketService } from '../../services/basket.service';
 import { DatePickerComponent } from '../date-picker/date-picker.component';
+import { DropdownComponent } from '../dropdown/dropdown.component';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
 import { FormLabelComponent } from '../form-label/form-label.component';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
+import { TextareaComponent } from '../textarea/textarea.component';
 
 interface DedicationForm {
   type: FormControl<DedicationType>;
+  subType: FormControl<DedicationSubType>;
   recipient: FormControl<DedicationRecipient>;
   from: FormControl<string>;
   to: FormControl<string>;
@@ -51,6 +55,37 @@ interface DedicationForm {
   age: FormControl<number>;
 }
 
+const GOOD_NEWS_SUB_TYPES_LABEL_VALUES: LabelValue[] = [
+  { value: DedicationSubType.futureParent, emoLabel: 'futureParent' },
+  { value: DedicationSubType.boyGenderReveal, emoLabel: 'boyGenderReveal' },
+  { value: DedicationSubType.girlGenderReveal, emoLabel: 'girlGenderReveal' },
+  { value: DedicationSubType.passedTests, emoLabel: 'passedTests' },
+  { value: DedicationSubType.proposal, emoLabel: 'proposal' },
+];
+
+const ADVICE_SUB_TYPES_LABEL_VALUES: LabelValue[] = [
+  { value: DedicationSubType.artisticCareer, emoLabel: 'artisticCareer' },
+  { value: DedicationSubType.sport, emoLabel: 'sport' },
+];
+
+const ENCOURAGEMENT_SUB_TYPES_LABEL_VALUES: LabelValue[] = [
+  {
+    value: DedicationSubType.personalDevelopment,
+    emoLabel: 'personalDevelopment',
+  },
+  { value: DedicationSubType.career, emoLabel: 'career' },
+];
+
+const SUB_TYPES_LABEL_VALUES_BY_TYPE: Record<string, LabelValue[]> = {
+  [DedicationType.goodNews]: GOOD_NEWS_SUB_TYPES_LABEL_VALUES,
+  [DedicationType.advice]: ADVICE_SUB_TYPES_LABEL_VALUES,
+  [DedicationType.encouragement]: ENCOURAGEMENT_SUB_TYPES_LABEL_VALUES,
+};
+
+const STANDARD_PRICE = 16;
+const OPTION_PRICE = 10;
+const PREMIUM_PRICE = 26;
+
 @Component({
   selector: 'app-my-dedication',
   standalone: true,
@@ -58,11 +93,11 @@ interface DedicationForm {
     CommonModule,
     ReactiveFormsModule,
     BasketSvgComponent,
-    NgSelectComponent,
-    NgOptionComponent,
-    EmoLabelComponent,
     DatePickerComponent,
     FormLabelComponent,
+    DropdownComponent,
+    TextareaComponent,
+    EmoLabelComponent,
   ],
   templateUrl: './my-dedication.component.html',
   styleUrl: './my-dedication.component.scss',
@@ -78,6 +113,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
 
   form: FormGroup<DedicationForm> = this.fb.nonNullable.group({
     type: [null as unknown as DedicationType, Validators.required],
+    subType: [null as unknown as DedicationSubType],
     recipient: [DedicationRecipient.relative, Validators.required],
     from: ['', Validators.required],
     to: ['', Validators.required],
@@ -95,13 +131,9 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     { value: DedicationType.birthday, emoLabel: 'birthday' },
     { value: DedicationType.bigUp, emoLabel: 'bigUp' },
     { value: DedicationType.valentine, emoLabel: 'valentine' },
-    {
-      value: DedicationType.encouragement,
-      emoLabel: 'encouragement',
-      disabled: true,
-    },
-    { value: DedicationType.goodNews, emoLabel: 'goodNews', disabled: true },
-    { value: DedicationType.advice, emoLabel: 'advice', disabled: true },
+    { value: DedicationType.encouragement, emoLabel: 'encouragement' },
+    { value: DedicationType.goodNews, emoLabel: 'goodNews' },
+    { value: DedicationType.advice, emoLabel: 'advice' },
   ]);
   recipientOptions: Signal<LabelValue<DedicationRecipient>[]> = signal([
     {
@@ -114,7 +146,8 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     },
   ]);
 
-  price: WritableSignal<number> = signal(16);
+  price: WritableSignal<number> = signal(STANDARD_PRICE);
+  subTypeOptions: WritableSignal<LabelValue[]> = signal([]);
 
   ngOnInit(): void {
     this.document.body.classList.add('bg-smoke');
@@ -136,7 +169,9 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     valueChangesWithInitial(this.form.controls.customization)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((isCustomizationEnabled) => {
-        const price = isCustomizationEnabled ? 26 : 16;
+        const price = isCustomizationEnabled
+          ? STANDARD_PRICE + OPTION_PRICE
+          : STANDARD_PRICE;
         const complementaryInformationValidators = isCustomizationEnabled
           ? [Validators.required, Validators.maxLength(150)]
           : [];
@@ -153,8 +188,12 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       });
 
     valueChangesWithInitial(this.form.controls.type)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((type) => {
+      .pipe(
+        pairwise(),
+        filter((values) => values.includes(DedicationType.birthday)),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(([, type]) => {
         const isBirthday = type === DedicationType.birthday;
         const birthdayValidators = isBirthday ? [Validators.required] : [];
         const ageValidators = isBirthday
@@ -170,6 +209,30 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
         updateValidators(this.form.controls.age, ageValidators);
         this.isBirthday.set(isBirthday);
       });
+
+    valueChangesWithInitial(this.form.controls.type)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((type) => {
+        const subTypeLabelValues =
+          SUB_TYPES_LABEL_VALUES_BY_TYPE[type as string] || [];
+        const subTypeValidators = subTypeLabelValues.length
+          ? [Validators.required]
+          : [];
+
+        this.subTypeOptions.set(subTypeLabelValues);
+        this.form.controls.subType.reset();
+        updateValidators(this.form.controls.subType, subTypeValidators);
+
+        if (subTypeLabelValues.length) {
+          this.price.set(PREMIUM_PRICE);
+        } else {
+          this.price.set(STANDARD_PRICE);
+
+          if (this.form.controls.complementaryInformation.value) {
+            this.form.controls.customization.setValue(true);
+          }
+        }
+      });
   }
 
   onSubmit(): void {
@@ -181,11 +244,13 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       complementaryInformation,
       birthday,
       age,
+      subType,
     } = this.form.value;
     const dedication = {
       id: nanoid(),
-      dedicationType: type,
-      dedicationRecipient: recipient,
+      type,
+      subType,
+      recipient,
       from,
       to,
       complementaryInformation,
