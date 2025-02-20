@@ -88,15 +88,15 @@
       </div>
 
       @if (isBirthday()) {
-        <div class="row mb-2_5">
-          <div class="col-6">
+        <div class="row">
+          <div class="col-12 col-md-6 mb-2_5">
             <app-date-picker
               [control]="form.controls.birthday"
               label="date de l'anniversaire"
             />
           </div>
 
-          <div class="col-6">
+          <div class="col-12 col-md-6 mb-2_5">
             <label class="form-label" for="age">âge à célébrer</label>
 
             <input
