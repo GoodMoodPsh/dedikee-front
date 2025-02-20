@@ -90,46 +90,8 @@ $corner-lg: 5rem;
   border-radius: $corner $corner 0 0;
 }
 
-.btn,
-a {
-  &:hover {
-    svg {
-      fill: $primary;
-    }
-  }
-}
-
-.btn-primary {
-  &:hover {
-    background: transparent;
-    color: $white;
-    border-color: $white;
-  }
-}
-
-.btn-dark,
-.btn-outline-light {
-  &:hover {
-    background: $primary;
-    border-color: $primary;
-    color: $black;
-  }
-}
-
-.link-light {
-  &:hover {
-    color: $primary !important;
-  }
-}
-
 .header-space {
   padding-top: $header-height;
-}
-
-.hover-primary {
-  &:hover {
-    color: $primary;
-  }
 }
 
 .form-label {
@@ -205,11 +167,6 @@ button[type='submit'] {
     0px 16px 24px 0px rgba(0, 0, 0, 0.08);
 }
 
-.btn-check:not(:checked) + .btn:hover {
-  border-color: $white;
-  background-color: $white;
-}
-
 //.ng-invalid {
 //  &.ng-dirty, &.ng-touched {
 //    @extend .is-invalid;
@@ -246,5 +203,50 @@ button[type='submit'] {
 @media (prefers-reduced-motion: no-preference) {
   :root {
     scroll-behavior: auto;
+  }
+}
+
+@media (hover: hover) {
+  .btn,
+  a {
+    &:hover {
+      svg {
+        fill: $primary;
+      }
+    }
+  }
+
+  .btn-primary {
+    &:hover {
+      background: transparent;
+      color: $white;
+      border-color: $white;
+    }
+  }
+
+  .btn-dark,
+  .btn-outline-light {
+    &:hover {
+      background: $primary;
+      border-color: $primary;
+      color: $black;
+    }
+  }
+
+  .link-light {
+    &:hover {
+      color: $primary !important;
+    }
+  }
+
+  .hover-primary {
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  .btn-check:not(:checked) + .btn:hover {
+    border-color: $white;
+    background-color: $white;
   }
 }
