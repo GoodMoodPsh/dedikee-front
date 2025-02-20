@@ -19,5 +19,7 @@ export interface Dedication {
   from?: string;
   to: string;
   complementaryInformation?: string;
+  birthday?: string;
+  age?: number;
   price: number;
 }

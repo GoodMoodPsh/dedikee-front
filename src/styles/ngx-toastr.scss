@@ -1,0 +1,39 @@
+@import 'ngx-toastr/toastr';
+@import 'ngx-toastr/toastr-bs5-alert';
+@import './variables';
+
+.toast-container {
+  .ngx-toastr {
+    display: flex;
+    flex-direction: column;
+    min-width: 300px;
+    width: fit-content;
+    max-width: 90%;
+    color: $black !important;
+    padding: 1.25rem 1rem 1.25rem 3.25rem;
+    background-position: 1rem 1.25rem;
+    background-size: 1.5rem;
+    border: none;
+
+    &:not(
+        .toast-success,
+        .toast-error,
+        .toast-error,
+        .toast-warning,
+        .toast-info
+      ) {
+      background-color: $white;
+      background-image: url('/images/webp/check-toast.webp');
+    }
+
+    &.toast-success {
+      background-image: url('/images/webp/success-toast-icon.webp');
+      background-color: $success;
+    }
+
+    &.toast-error {
+      background-image: url('/images/webp/error-toast-icon.webp');
+      background-color: $danger;
+    }
+  }
+}

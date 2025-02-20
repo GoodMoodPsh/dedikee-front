@@ -1,0 +1,13 @@
+<app-form-label [label]="label()" [subLabel]="subLabel()" />
+
+<div class="position-relative">
+  <input
+    type="text"
+    class="form-control"
+    [formControl]="control()"
+    placeholder="JJ / MM / AAAA"
+    mwlFlatpickr
+    (flatpickrChange)="onChange($event)"
+  />
+  <fa-icon [icon]="faCalendar" data-toggle></fa-icon>
+</div>

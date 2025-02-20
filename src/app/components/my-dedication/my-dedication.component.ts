@@ -1,4 +1,4 @@
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { CommonModule, DOCUMENT, formatDate } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,19 +10,19 @@ import {
   Signal,
   WritableSignal,
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   FormBuilder,
   FormControl,
   FormGroup,
   ReactiveFormsModule,
+  ValidatorFn,
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgOptionComponent, NgSelectComponent } from '@ng-select/ng-select';
 import { nanoid } from 'nanoid';
 import { ToastrService } from 'ngx-toastr';
-import { map, startWith } from 'rxjs';
 import {
   updateValidators,
   valueChangesWithInitial,
@@ -34,17 +34,21 @@ import {
 } from '../../models/dedication';
 import { LabelValue } from '../../models/label-value';
 import { BasketService } from '../../services/basket.service';
+import { DatePickerComponent } from '../date-picker/date-picker.component';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
+import { FormLabelComponent } from '../form-label/form-label.component';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
 
 interface DedicationForm {
-  type: FormControl<DedicationType | null>;
-  recipient: FormControl<DedicationRecipient | null>;
-  from: FormControl<string | null>;
-  to: FormControl<string | null>;
-  complementaryInformation: FormControl<string | null>;
-  cgv: FormControl<boolean | null>;
-  customization: FormControl<boolean | null>;
+  type: FormControl<DedicationType>;
+  recipient: FormControl<DedicationRecipient>;
+  from: FormControl<string>;
+  to: FormControl<string>;
+  complementaryInformation: FormControl<string>;
+  cgv: FormControl<boolean>;
+  customization: FormControl<boolean>;
+  birthday: FormControl<string>;
+  age: FormControl<number>;
 }
 
 @Component({
@@ -57,6 +61,8 @@ interface DedicationForm {
     NgSelectComponent,
     NgOptionComponent,
     EmoLabelComponent,
+    DatePickerComponent,
+    FormLabelComponent,
   ],
   templateUrl: './my-dedication.component.html',
   styleUrl: './my-dedication.component.scss',
@@ -70,25 +76,23 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   private document = inject(DOCUMENT);
   private toastrService = inject(ToastrService);
 
-  form: FormGroup<DedicationForm> = this.fb.group({
+  form: FormGroup<DedicationForm> = this.fb.nonNullable.group({
     type: [null as unknown as DedicationType, Validators.required],
-    recipient: [null as unknown as DedicationRecipient, Validators.required],
+    recipient: [DedicationRecipient.relative, Validators.required],
     from: ['', Validators.required],
     to: ['', Validators.required],
     complementaryInformation: [''],
+    birthday: [''],
+    age: [null as unknown as number],
     cgv: [false, Validators.requiredTrue],
     customization: [false],
   });
 
-  isForRelative: Signal<boolean | undefined> = toSignal(
-    this.form.controls.recipient.valueChanges.pipe(
-      startWith(this.form.controls.recipient.value),
-      map((recipient) => recipient === DedicationRecipient.relative)
-    )
-  );
+  isForRelative: WritableSignal<boolean | undefined> = signal(false);
+  isBirthday: WritableSignal<boolean | undefined> = signal(false);
 
   typeOptions: Signal<LabelValue[]> = signal([
-    { value: DedicationType.birthday, emoLabel: 'birthday', disabled: true },
+    { value: DedicationType.birthday, emoLabel: 'birthday' },
     { value: DedicationType.bigUp, emoLabel: 'bigUp' },
     { value: DedicationType.valentine, emoLabel: 'valentine' },
     {
@@ -122,10 +126,11 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
         const fromValidators = isForRelative ? [Validators.required] : [];
 
         if (!isForRelative) {
-          this.form.controls.from.setValue(null);
+          this.form.controls.from.reset();
         }
 
         updateValidators(this.form.controls.from, fromValidators);
+        this.isForRelative.set(isForRelative);
       });
 
     valueChangesWithInitial(this.form.controls.customization)
@@ -137,7 +142,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
           : [];
 
         if (!isCustomizationEnabled) {
-          this.form.controls.complementaryInformation.setValue(null);
+          this.form.controls.complementaryInformation.reset();
         }
 
         updateValidators(
@@ -146,11 +151,37 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
         );
         this.price.set(price);
       });
+
+    valueChangesWithInitial(this.form.controls.type)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((type) => {
+        const isBirthday = type === DedicationType.birthday;
+        const birthdayValidators = isBirthday ? [Validators.required] : [];
+        const ageValidators = isBirthday
+          ? [Validators.required, Validators.min(0), integerValidator]
+          : [];
+
+        if (!isBirthday) {
+          this.form.controls.birthday.reset();
+          this.form.controls.age.reset();
+        }
+
+        updateValidators(this.form.controls.birthday, birthdayValidators);
+        updateValidators(this.form.controls.age, ageValidators);
+        this.isBirthday.set(isBirthday);
+      });
   }
 
   onSubmit(): void {
-    const { type, recipient, from, to, complementaryInformation } =
-      this.form.value;
+    const {
+      type,
+      recipient,
+      from,
+      to,
+      complementaryInformation,
+      birthday,
+      age,
+    } = this.form.value;
     const dedication = {
       id: nanoid(),
       dedicationType: type,
@@ -159,6 +190,8 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       to,
       complementaryInformation,
       price: this.price(),
+      birthday: birthday ? formatDate(birthday, 'YYYY-MM-dd', 'en') : undefined,
+      age,
     };
     this.basketService.addDedicationToBasket(dedication as Dedication);
 
@@ -174,3 +207,8 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     this.document.body.classList.remove('bg-smoke');
   }
 }
+
+const integerValidator: ValidatorFn = (control) => {
+  const { value } = control;
+  return Number.isInteger(value) ? null : { nonInteger: true };
+};

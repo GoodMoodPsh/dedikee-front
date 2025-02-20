@@ -40,9 +40,8 @@
 @import './styles/keyframes';
 @import './styles/font-sizes';
 @import './styles/ng-select';
-
-@import 'ngx-toastr/toastr';
-@import 'ngx-toastr/toastr-bs5-alert';
+@import './styles/ngx-toastr';
+@import './styles/flatpickr';
 
 //@font-face {
 //  font-family: 'Unbounded';
@@ -172,44 +171,6 @@ a {
   text-transform: none;
 }
 
-.toast-container {
-  &.toast-bottom-center {
-    .ngx-toastr {
-      display: flex;
-      flex-direction: column;
-      min-width: 300px;
-      width: fit-content;
-      max-width: 90%;
-      color: $black !important;
-      padding: 1.25rem 1rem 1.25rem 3.25rem;
-      background-position: 1rem 1.25rem;
-      background-size: 1.5rem;
-      border: none;
-
-      &:not(
-          .toast-success,
-          .toast-error,
-          .toast-error,
-          .toast-warning,
-          .toast-info
-        ) {
-        background-color: $white;
-        background-image: url('/images/webp/check-toast.webp');
-      }
-
-      &.toast-success {
-        background-image: url('/images/webp/success-toast-icon.webp');
-        background-color: $success;
-      }
-
-      &.toast-error {
-        background-image: url('/images/webp/error-toast-icon.webp');
-        background-color: $danger;
-      }
-    }
-  }
-}
-
 button[type='submit'] {
   &.loading {
     position: relative;
@@ -243,6 +204,12 @@ button[type='submit'] {
     0px 4px 8px 0px rgba(14, 14, 16, 0.04),
     0px 16px 24px 0px rgba(0, 0, 0, 0.08);
 }
+
+//.ng-invalid {
+//  &.ng-dirty, &.ng-touched {
+//    @extend .is-invalid;
+//  }
+//}
 
 @media (max-width: $md-breakpoint) {
   button.btn {

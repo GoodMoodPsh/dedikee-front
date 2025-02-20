@@ -1,0 +1,9 @@
+@if (label()) {
+  <div class="form-label d-inline-block">
+    <div>{{ label() }}</div>
+
+    @if (subLabel()) {
+      <div class="form-label-hint">(précisez les pronoms)</div>
+    }
+  </div>
+}

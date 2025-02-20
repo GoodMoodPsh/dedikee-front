@@ -60,10 +60,10 @@
       <div class="row">
         @if (isForRelative()) {
           <div class="mb-2_5 col-12 col-md-6">
-            <div class="form-label">
-              <div>de la part de</div>
-              <div class="form-label-hint">(précisez les pronoms)</div>
-            </div>
+            <app-form-label
+              label="de la part de"
+              subLabel="(précisez les pronoms)"
+            />
             <input
               id="from"
               formControlName="from"
@@ -74,10 +74,7 @@
         }
 
         <div class="mb-2_5 col-12" [ngClass]="{ 'col-md-6': isForRelative() }">
-          <div class="form-label">
-            <div>pour qui</div>
-            <div class="form-label-hint">(précisez les pronoms)</div>
-          </div>
+          <app-form-label label="pour qui" subLabel="(précisez les pronoms)" />
           <input
             id="to"
             formControlName="to"
@@ -86,6 +83,29 @@
           />
         </div>
       </div>
+
+      @if (isBirthday()) {
+        <div class="row mb-2_5">
+          <div class="col-6">
+            <app-date-picker
+              [control]="form.controls.birthday"
+              label="date de l'anniversaire"
+            />
+          </div>
+
+          <div class="col-6">
+            <label class="form-label" for="age">âge à célébrer</label>
+
+            <input
+              id="age"
+              formControlName="age"
+              type="number"
+              class="form-control"
+              placeholder="âge en chiffre numérique"
+            />
+          </div>
+        </div>
+      }
 
       <div class="customization-container p-1_5 mb-2_5">
         <div class="d-flex justify-content-between align-items-center">
@@ -121,7 +141,7 @@
 
             <div class="form-label-hint text-end character-count">
               caractères ({{
-                form.controls.complementaryInformation.value?.length || 0
+                form.controls.complementaryInformation.value.length
               }}
               / 150)
             </div>
