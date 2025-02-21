@@ -1,5 +1,9 @@
 @import '../../../styles/variables';
 
+:host {
+  z-index: 100;
+}
+
 .footer-yellow-section-content {
   padding-top: 1.69rem;
   padding-bottom: 1.69rem;

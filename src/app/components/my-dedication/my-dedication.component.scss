@@ -12,6 +12,7 @@
     url('/images/webp/dedicace-pattern.webp') lightgray 50% / cover no-repeat;
   background-blend-mode: color, normal, normal, normal;
   height: 30rem;
+  margin-bottom: 3.75rem;
 
   img {
     height: 25rem;
@@ -62,6 +63,7 @@
     position: sticky;
     top: $header-md-height;
     height: 30rem;
+    margin-bottom: -3.75rem;
 
     img {
       height: 20rem;
