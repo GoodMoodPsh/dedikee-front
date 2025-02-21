@@ -82,9 +82,9 @@ const SUB_TYPES_LABEL_VALUES_BY_TYPE: Record<string, LabelValue[]> = {
   [DedicationType.encouragement]: ENCOURAGEMENT_SUB_TYPES_LABEL_VALUES,
 };
 
-const STANDARD_PRICE = 16;
-const OPTION_PRICE = 10;
-const PREMIUM_PRICE = 26;
+const STANDARD_PRICE = 30;
+const OPTION_PRICE = 20;
+const PREMIUM_PRICE = 90;
 
 @Component({
   selector: 'app-my-dedication',
@@ -147,6 +147,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   ]);
 
   price: WritableSignal<number> = signal(STANDARD_PRICE);
+  customizationPrice: Signal<number> = signal(OPTION_PRICE);
   subTypeOptions: WritableSignal<LabelValue[]> = signal([]);
 
   ngOnInit(): void {
@@ -172,17 +173,13 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
         const price = isCustomizationEnabled
           ? STANDARD_PRICE + OPTION_PRICE
           : STANDARD_PRICE;
-        const complementaryInformationValidators = isCustomizationEnabled
-          ? [Validators.required, Validators.maxLength(150)]
-          : [];
 
         if (!isCustomizationEnabled) {
           this.form.controls.complementaryInformation.reset();
         }
 
-        updateValidators(
-          this.form.controls.complementaryInformation,
-          complementaryInformationValidators
+        this.setComplementaryInformationValidators(
+          isCustomizationEnabled as boolean
         );
         this.price.set(price);
       });
@@ -225,11 +222,14 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
 
         if (subTypeLabelValues.length) {
           this.price.set(PREMIUM_PRICE);
+          this.setComplementaryInformationValidators(true);
         } else {
           this.price.set(STANDARD_PRICE);
 
           if (this.form.controls.complementaryInformation.value) {
             this.form.controls.customization.setValue(true);
+          } else {
+            this.setComplementaryInformationValidators(false);
           }
         }
       });
@@ -270,6 +270,17 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.document.body.classList.remove('bg-smoke');
+  }
+
+  private setComplementaryInformationValidators(isDisplayed: boolean): void {
+    const complementaryInformationValidators = isDisplayed
+      ? [Validators.required, Validators.maxLength(150)]
+      : [];
+
+    updateValidators(
+      this.form.controls.complementaryInformation,
+      complementaryInformationValidators
+    );
   }
 }
 
