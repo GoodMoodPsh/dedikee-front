@@ -19,7 +19,6 @@ import { ArrowRightSvgComponent } from '../svg/arrow-right-svg.component';
   standalone: true,
   imports: [CommonModule, SubmittableInputComponent, ArrowRightSvgComponent],
   templateUrl: './newsletter-input.component.html',
-  styleUrls: ['./newsletter-input.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NewsletterInputComponent {
@@ -29,7 +28,6 @@ export class NewsletterInputComponent {
     Validators.required,
     Validators.email,
   ]);
-  arrowSubmit: InputSignal<boolean> = input(false);
   backgroundType: InputSignal<ThemeType> = input('dark' as ThemeType);
   isLoading: WritableSignal<boolean> = signal(false);
 

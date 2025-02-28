@@ -3,7 +3,10 @@
 }
 
 @if (message) {
-  <div [ngClass]="title ? 'mt-2' : ''" class="body-small align-content-center">
+  <div
+    [ngClass]="title ? 'mt-0_5' : ''"
+    class="body-small align-content-center"
+  >
     {{ message }}
   </div>
 }

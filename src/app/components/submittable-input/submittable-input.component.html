@@ -17,9 +17,13 @@
     @if (!hasContentButton()) {
       <button
         type="submit"
-        class="btn btn-sm btn-primary text-uppercase"
+        class="btn btn-sm text-uppercase"
         [disabled]="formControl.invalid || isLoading()"
-        [ngClass]="{ loading: isLoading() }"
+        [ngClass]="{
+          loading: isLoading(),
+          'btn-light': backgroundType() === 'dark',
+          'btn-dark': backgroundType() === 'light',
+        }"
       >
         <span>ok</span>
       </button>

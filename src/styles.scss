@@ -170,6 +170,12 @@ button[type='submit'] {
       background-position: center;
       animation: spin 2s linear infinite;
     }
+
+    &.btn-dark {
+      &:after {
+        background-image: url('/images/svg/dot-loader.svg');
+      }
+    }
   }
 }
 
@@ -259,6 +265,14 @@ button[type='submit'] {
       background: $primary;
       border-color: $primary;
       color: $black;
+    }
+  }
+
+  .btn-light {
+    &:hover {
+      background-color: $dark;
+      border-color: $dark;
+      color: $white;
     }
   }
 
