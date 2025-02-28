@@ -54,6 +54,18 @@
   src: url('/fonts/SinkinSans-400Regular-webfont.woff') format('woff');
 }
 
+@font-face {
+  font-family: 'Sinkin Sans';
+  font-weight: 300;
+  src: url('/fonts/SinkinSans-300Light-webfont.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Sinkin Sans';
+  font-weight: 600;
+  src: url('/fonts/SinkinSans-600SemiBold-webfont.woff') format('woff');
+}
+
 * {
   font-family: 'Unbounded', sans-serif;
 }
@@ -76,6 +88,10 @@
 
 .text-grey-2 {
   color: $grey-2;
+}
+
+.text-grey-3 {
+  color: $grey-3;
 }
 
 $corner: 2.5rem;
@@ -154,6 +170,19 @@ button[type='submit'] {
       background-position: center;
       animation: spin 2s linear infinite;
     }
+  }
+}
+
+.btn.btn-rounded {
+  --bs-btn-border-radius: 50%;
+  padding: 1.25rem;
+  position: relative;
+
+  > * {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 }
 

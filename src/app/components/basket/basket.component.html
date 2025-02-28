@@ -1,0 +1,130 @@
+<section class="header-space corner-bottom stage">
+  <h1
+    class="h1 text-white text-center mt-2 mb-3_75 mt-md-3_75 mb-md-5 mt-lg-5 mb-lg-7_5"
+  >
+    Votre panier
+  </h1>
+</section>
+
+<section class="container-xxl py-2_5 px-md-2_5 py-md-3_75 basket-content">
+  <div class="row">
+    <div class="col-12 col-md-7">
+      @for (basketItem of basketItems(); track $index) {
+        @if (basketItem.dedication) {
+          <div class="dedikee mb-1_5 d-lg-flex">
+            <div class="pt-1_5 px-1_5 pb-0_5 pb-lg-1_5 pe-lg-0 flex-lg-grow-1">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="h5_6 m-0">Ma Dedikee</div>
+                <div class="h6 m-0">{{ basketItem.unitPrice | appPrice }}</div>
+              </div>
+
+              <div class="mt-1">
+                @if (basketItem.dedication.type) {
+                  <app-emo-label
+                    [name]="
+                      emoLabelByDedicationType()[basketItem.dedication.type]
+                    "
+                    labelClass="ms-1 body-small text-grey-3 fw-semibold"
+                  />
+                }
+
+                @if (basketItem.dedication.recipient) {
+                  <app-emo-label
+                    [name]="
+                      emoLabelByRecipient()[basketItem.dedication.recipient]
+                    "
+                  >
+                    <span
+                      #label
+                      class="ms-1 body-small text-grey-3 fw-semibold"
+                    >
+                      Pour “{{ basketItem.dedication.to }}”
+                    </span>
+                  </app-emo-label>
+                }
+
+                <app-emo-label name="deliveryDelay">
+                  <span #label class="ms-1 body-small text-grey-3 fw-semibold">
+                    Livraison par mail sous 15 jours
+                  </span>
+                </app-emo-label>
+              </div>
+            </div>
+
+            <div
+              class="d-flex justify-content-between align-items-center pb-1_5 px-1_5 ps-lg-0 pt-lg-0_75 align-self-lg-start"
+            >
+              <a
+                class="update-link mx-lg-2_5"
+                [routerLink]="['ma-dedikee', basketItem.dedication.id]"
+                >Modifier</a
+              >
+
+              <button type="button" class="btn btn-dark btn-rounded">
+                <img src="/images/svg/trash.svg" alt="delete" />
+              </button>
+            </div>
+          </div>
+        }
+      }
+
+      <app-message-card
+        title="Ajouter une dedikee !"
+        message="Rendez un de vos proches heureux, ou faites vous un cadeau à vous même."
+        btnLabel="Commander"
+        btnLink="/ma-dedikee"
+      />
+    </div>
+
+    <div class="col-12 col-md-5 mt-1_5 mt-md-0 ps-md-2_5 ps-lg-5">
+      <div class="bg-black recap text-white">
+        <div class="px-1_5 pt-2 pb-1_5">
+          <div class="h5 text-uppercase mb-1_5">Recap’</div>
+
+          <div class="mb-1_5">
+            <app-submittable-input placeholder="Code promo" />
+          </div>
+
+          <div class="mb-1_5">
+            <div
+              class="d-flex justify-content-between align-items-center mb-0_5"
+            >
+              <div class="body-small text-grey">Sous-total HT</div>
+              <div class="h6 fw-normal m-0">
+                {{ totalPriceExcludingTaxes() | appPrice }}
+              </div>
+            </div>
+
+            <div
+              class="d-flex justify-content-between align-items-center text-primary"
+            >
+              <div class="body-small">
+                <span class="fw-medium">Total</span> TVA incluse
+              </div>
+              <div class="h6 m-0 fw-bold">{{ totalPrice() | appPrice }}</div>
+            </div>
+          </div>
+
+          <div
+            class="mb-1_5 delivery-banner d-flex align-items-center py-1 px-1_5"
+          >
+            <app-attach-mail-svg color="#FFDB1F" />
+            <div class="ms-1 text-uppercase h8">
+              Livraison sous 15 jours max
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button
+              type="button"
+              class="btn btn-sm btn-primary text-uppercase"
+              [disabled]="!totalPrice()"
+            >
+              valider mon panier
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

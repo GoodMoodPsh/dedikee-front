@@ -1,0 +1,53 @@
+@import '../../../styles/variables';
+
+.message-card-container {
+  container-type: inline-size;
+}
+
+.image-container {
+  border-radius: 0.5rem;
+  margin: 0.5rem;
+  background-color: #d9d9d9;
+  overflow: hidden;
+
+  img {
+    height: 7.5rem;
+  }
+}
+
+.message-title {
+  width: 75%;
+}
+
+.large-btn-container {
+  display: none;
+}
+
+@container (min-width: 475px) {
+  .card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .image-container {
+    min-width: 7.5rem;
+  }
+
+  .message-container {
+    flex: 1;
+  }
+
+  .message-title {
+    width: 100%;
+  }
+
+  .btn-arrow {
+    display: none;
+  }
+
+  .large-btn-container {
+    display: block;
+  }
+}

@@ -1,14 +1,16 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Signal, signal, WritableSignal } from '@angular/core';
 import { Dedication } from '../models/dedication';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DedicationService {
-  private dedications: Record<string, Dedication> = {};
+  private writableDedications: WritableSignal<Dedication[]> = signal([]);
+
+  dedications: Signal<Dedication[]> = this.writableDedications.asReadonly();
 
   addDedication(dedication: Dedication): void {
     console.log(dedication);
-    this.dedications[dedication.id] = dedication;
+    this.writableDedications.set([...this.writableDedications(), dedication]);
   }
 }

@@ -1,4 +1,9 @@
 @if (emoLabel()) {
-  <span class="me-0_75">{{ emoLabel()?.emoji }}</span
-  >{{ emoLabel()?.label }}
+  {{ emoLabel()?.emoji }}
+
+  @if (labelContent()) {
+    <ng-content></ng-content>
+  } @else {
+    <span [class]="labelClass()">{{ emoLabel()?.label }}</span>
+  }
 }

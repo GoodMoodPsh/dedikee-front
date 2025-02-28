@@ -1,3 +1,5 @@
+import { Dedication } from './dedication';
+
 export enum BasketItemType {
   dedication = 'DEDICATION',
 }
@@ -5,7 +7,7 @@ export enum BasketItemType {
 export interface BasketItem {
   id: string;
   type: BasketItemType;
-  dedicationId?: string;
+  dedication?: Partial<Dedication>;
   quantity: number;
   unitPrice: number;
 }

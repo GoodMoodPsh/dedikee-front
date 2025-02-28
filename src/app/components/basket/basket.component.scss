@@ -1,0 +1,48 @@
+@import '../../../styles/variables';
+@import '../../../styles/font-sizes';
+
+.stage {
+  position: relative;
+  overflow: hidden;
+
+  &:before {
+    position: absolute;
+    content: '';
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/images/webp/stage.webp');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: grayscale(1) brightness(0.3);
+    z-index: -1;
+  }
+}
+
+.dedikee {
+  border: 1px solid #000;
+  border-radius: 1.5rem;
+}
+
+.update-link {
+  @extend .h6;
+  color: $grey-3;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid $grey-3;
+
+  &:hover {
+    color: $primary;
+    border-bottom-color: $primary;
+  }
+}
+
+.recap {
+  border-radius: 1.5rem 1.5rem 0.5rem 0.5rem;
+
+  .delivery-banner {
+    background-color: #313131;
+    border-radius: 1.5rem;
+  }
+}

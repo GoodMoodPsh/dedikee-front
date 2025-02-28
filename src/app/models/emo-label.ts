@@ -29,3 +29,5 @@ export type EmoLabelType =
   | 'sms'
   | 'sport'
   | 'valentine';
+
+export type EmoLabelTypeMap<T extends string> = Record<T, EmoLabelType>;

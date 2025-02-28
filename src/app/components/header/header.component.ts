@@ -87,9 +87,7 @@ export class HeaderComponent implements OnInit {
     { label: 'Ma dédicace', path: 'ma-dedikee' },
     { label: 'Mon panier', path: 'mon-panier' },
   ]);
-  isBasketFilled: Signal<boolean> = computed(
-    () => !!this.basketService.basketItems().length
-  );
+  isBasketFilled: Signal<boolean> = this.basketService.isBasketFilled;
 
   constructor(
     @Inject(DOCUMENT) private document: Document,

@@ -1,4 +1,5 @@
 import {
+  computed,
   inject,
   Injectable,
   Signal,
@@ -6,6 +7,7 @@ import {
   WritableSignal,
 } from '@angular/core';
 import { nanoid } from 'nanoid';
+import { groupById } from '../functions/object';
 import { BasketItem, BasketItemType } from '../models/basket';
 import { Dedication } from '../models/dedication';
 import { DedicationService } from './dedication.service';
@@ -14,25 +16,49 @@ import { DedicationService } from './dedication.service';
   providedIn: 'root',
 })
 export class BasketService {
-  private items: WritableSignal<BasketItem[]> = signal([]);
   private dedicationService = inject(DedicationService);
+  private writableItems: WritableSignal<BasketItem[]> = signal([]);
 
-  basketItems: Signal<BasketItem[]> = this.items.asReadonly();
+  isBasketFilled: Signal<boolean> = computed(
+    () => !!this.writableItems().length
+  );
+
+  items: Signal<BasketItem[]> = computed(() => {
+    const items = this.writableItems();
+    const dedications = this.dedicationService.dedications();
+    const dedicationsById = groupById(dedications);
+
+    return items.map((item) => {
+      const dedication = dedicationsById[item.dedication?.id as string];
+
+      if (dedication) {
+        return {
+          ...item,
+          dedication,
+          unitPrice: dedication.price,
+        };
+      }
+
+      return item;
+    });
+  });
 
   add(item: BasketItem): void {
-    this.items.set([...this.items(), item]);
+    this.writableItems.set([...this.writableItems(), item]);
   }
 
-  addDedicationToBasket(dedication: Dedication): void {
-    this.dedicationService.addDedication(dedication);
+  putDedicationIntoBasket(dedication: Dedication): void {
+    const dedicationId = nanoid();
     const item = {
       id: nanoid(),
       type: BasketItemType.dedication,
       quantity: 1,
-      dedicationId: dedication.id,
+      dedication: { id: dedicationId },
       unitPrice: dedication.price,
     };
+
+    this.dedicationService.addDedication({ ...dedication, id: dedicationId });
     this.add(item);
-    console.log(this.basketItems());
+    console.log({ ...item, dedication: { ...dedication, ...item.dedication } });
   }
 }

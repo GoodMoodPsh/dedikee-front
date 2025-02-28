@@ -20,9 +20,12 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
-import { nanoid } from 'nanoid';
 import { ToastrService } from 'ngx-toastr';
 import { filter, pairwise } from 'rxjs';
+import {
+  DEDICATION_TYPE_LABEL_VALUES,
+  RECIPIENT_LABEL_VALUES,
+} from '../../constants/label-values';
 import {
   updateValidators,
   valueChangesWithInitial,
@@ -127,24 +130,10 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   isForRelative: WritableSignal<boolean | undefined> = signal(false);
   isBirthday: WritableSignal<boolean | undefined> = signal(false);
 
-  typeOptions: Signal<LabelValue[]> = signal([
-    { value: DedicationType.birthday, emoLabel: 'birthday' },
-    { value: DedicationType.bigUp, emoLabel: 'bigUp' },
-    { value: DedicationType.valentine, emoLabel: 'valentine' },
-    { value: DedicationType.encouragement, emoLabel: 'encouragement' },
-    { value: DedicationType.goodNews, emoLabel: 'goodNews' },
-    { value: DedicationType.advice, emoLabel: 'advice' },
-  ]);
-  recipientOptions: Signal<LabelValue<DedicationRecipient>[]> = signal([
-    {
-      value: DedicationRecipient.me,
-      emoLabel: 'forMe',
-    },
-    {
-      value: DedicationRecipient.relative,
-      emoLabel: 'forRelative',
-    },
-  ]);
+  typeOptions: Signal<LabelValue[]> = signal(DEDICATION_TYPE_LABEL_VALUES);
+  recipientOptions: Signal<LabelValue<DedicationRecipient>[]> = signal(
+    RECIPIENT_LABEL_VALUES
+  );
 
   price: WritableSignal<number> = signal(STANDARD_PRICE);
   customizationPrice: Signal<number> = signal(OPTION_PRICE);
@@ -247,7 +236,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       subType,
     } = this.form.value;
     const dedication = {
-      id: nanoid(),
+      id: '',
       type,
       subType,
       recipient,
@@ -258,7 +247,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       birthday: birthday ? formatDate(birthday, 'YYYY-MM-dd', 'en') : undefined,
       age,
     };
-    this.basketService.addDedicationToBasket(dedication as Dedication);
+    this.basketService.putDedicationIntoBasket(dedication as Dedication);
 
     this.form.reset();
     this.router.navigate(['ma-dedikee']);

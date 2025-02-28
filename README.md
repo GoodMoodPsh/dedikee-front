@@ -11,5 +11,5 @@ yarn nx g @nx/angular:component src/app/components/$COMPONENT/$COMPONENT --name 
 
 ```shell
 export COMPONENT=
-yarn nx g @nx/angular:component src/app/components/svg/$COMPONENT --name $COMPONENT --skipTests -t -s -c "OnPush"
+yarn nx g @nx/angular:component src/app/components/svg/$COMPONENT-svg --name $COMPONENT-svg --skipTests -t -s -c "OnPush"
 ```

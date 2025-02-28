@@ -1,0 +1,23 @@
+<div class="message-card-container">
+  <div class="card">
+    <div class="image-container text-center">
+      <img src="/images/webp/tayc-message.webp" alt="tayc" />
+    </div>
+
+    <div class="p-1 message-container">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="h5_6 text-uppercase message-title">{{ title() }}</div>
+        <a class="btn btn-dark btn-rounded btn-arrow" [routerLink]="btnLink()">
+          <app-arrow-right-svg color="white" />
+        </a>
+      </div>
+      <div class="body-small">{{ message() }}</div>
+    </div>
+
+    <div class="large-btn-container pe-1">
+      <a [routerLink]="btnLink()" class="btn btn-sm btn-dark text-uppercase">{{
+        btnLabel()
+      }}</a>
+    </div>
+  </div>
+</div>

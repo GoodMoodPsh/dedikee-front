@@ -1,9 +1,17 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { CurrencyPipe, registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
+import {
+  ApplicationConfig,
+  LOCALE_ID,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideToastr } from 'ngx-toastr';
 import { appRoutes } from './app.routes';
 import { ToastComponent } from './components/toast/toast.component';
+
+registerLocaleData(localeFr, 'fr');
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -17,5 +25,7 @@ export const appConfig: ApplicationConfig = {
       positionClass: 'toast-bottom-center',
       toastComponent: ToastComponent,
     }),
+    { provide: LOCALE_ID, useValue: 'fr' },
+    CurrencyPipe,
   ],
 };

@@ -28,9 +28,11 @@ $btn-font-size: $input-btn-font-size;
 $spacer: 1rem;
 $spacers: (
   0: 0,
+  '0_5': $spacer * 0.5,
   '0_75': $spacer * 0.75,
   1: $spacer,
   '1_5': $spacer * 1.5,
+  2: $spacer * 2,
   '2_5': $spacer * 2.5,
   '3_75': $spacer * 3.75,
   5: $spacer * 5,

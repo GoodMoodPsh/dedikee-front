@@ -14,4 +14,15 @@ export const appRoutes: Route[] = [
         (m) => m.MyDedicationComponent
       ),
   },
+  {
+    path: 'mon-panier',
+    loadComponent: () =>
+      import('./components/basket/basket.component').then(
+        (m) => m.BasketComponent
+      ),
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
 ];
