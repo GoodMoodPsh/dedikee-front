@@ -6,7 +6,8 @@
     "start:front": "nx serve front",
     "build:front": "nx build front",
     "test": "nx test",
-    "deploy:front": "npx wrangler pages deploy dist/front/browser",
+    "deploy:front": "npx wrangler pages deploy dist/front/browser --project-name dedikee",
+    "deploy:front:staging": "npx wrangler pages deploy dist/front/browser --project-name dedikee --branch staging",
     "bnd:front": "yarn build:front && yarn deploy:front",
     "prepare": "husky",
     "img": "node ./scripts/optimize-images.mjs"
