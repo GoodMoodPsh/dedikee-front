@@ -26,7 +26,7 @@ import { SwiperComponent } from '../swiper/swiper.component';
 export class FooterComponent {
   slides: Signal<string[]> = signal(
     ['footer-stage-1', 'footer-stage-2', 'footer-stage-3', 'stage'].map(
-      imageNameToWebpPath,
-    ),
+      imageNameToWebpPath
+    )
   );
 }

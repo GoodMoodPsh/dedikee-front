@@ -1,10 +1,10 @@
 {
   "name": "front",
-  "$schema": "node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "includedScripts": [],
   "projectType": "application",
   "prefix": "app",
-  "sourceRoot": "./src",
+  "sourceRoot": "apps/front/src",
   "tags": [],
   "targets": {
     "build": {
@@ -12,18 +12,22 @@
       "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/front",
-        "index": "./src/index.html",
-        "browser": "./src/main.ts",
+        "index": "apps/front/src/index.html",
+        "browser": "apps/front/src/main.ts",
         "polyfills": ["zone.js", "@angular/localize/init"],
-        "tsConfig": "tsconfig.app.json",
+        "tsConfig": "apps/front/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": [
           {
             "glob": "**/*",
             "input": "public"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/front/public"
           }
         ],
-        "styles": ["./src/styles.scss"],
+        "styles": ["apps/front/src/styles.scss"],
         "scripts": []
       },
       "configurations": {
@@ -71,14 +75,14 @@
     "lint": {
       "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["./src"]
+        "lintFilePatterns": ["apps/front/src"]
       }
     },
     "test": {
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/{projectName}"],
       "options": {
-        "jestConfig": "jest.config.ts"
+        "jestConfig": "apps/front/jest.config.ts"
       }
     },
     "serve-static": {

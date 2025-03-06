@@ -3,11 +3,11 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "start": "nx serve",
-    "build": "nx build",
+    "start:front": "nx serve front",
+    "build:front": "nx build front",
     "test": "nx test",
-    "deploy": "npx wrangler pages deploy dist/front/browser",
-    "bnd": "yarn build && yarn deploy",
+    "deploy:front": "npx wrangler pages deploy dist/front/browser",
+    "bnd:front": "yarn build:front && yarn deploy:front",
     "prepare": "husky",
     "img": "node ./scripts/optimize-images.mjs"
   },
