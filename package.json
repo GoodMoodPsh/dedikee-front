@@ -9,8 +9,10 @@
     "deploy:front": "npx wrangler pages deploy dist/front/browser --project-name dedikee",
     "deploy:front:staging": "npx wrangler pages deploy dist/front/browser --project-name dedikee --branch staging",
     "bnd:front": "yarn build:front && yarn deploy:front",
+    "bnd:front:staging": "yarn build:front -c staging && yarn deploy:front:staging",
     "prepare": "husky",
-    "img": "node ./scripts/optimize-images.mjs"
+    "img": "node ./scripts/optimize-images.mjs",
+    "models": "./scripts/generate-models.sh http://localhost:8787/openapi.json"
   },
   "private": true,
   "dependencies": {
@@ -55,6 +57,7 @@
     "@nx/js": "20.0.11",
     "@nx/web": "20.0.11",
     "@nx/workspace": "20.0.11",
+    "@openapitools/openapi-generator-cli": "^2.17.0",
     "@schematics/angular": "~18.2.0",
     "@swc-node/register": "~1.9.1",
     "@swc/core": "~1.5.7",
