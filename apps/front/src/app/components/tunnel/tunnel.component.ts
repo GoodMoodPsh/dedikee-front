@@ -17,6 +17,7 @@ import {
 } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { HeaderService } from '../../services/header.service';
+import { BasketRecapComponent } from '../basket-recap/basket-recap.component';
 import { LogoSvgComponent } from '../svg/logo-svg.component';
 
 interface Step {
@@ -28,7 +29,13 @@ interface Step {
 @Component({
   selector: 'app-tunnel',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, LogoSvgComponent],
+  imports: [
+    CommonModule,
+    RouterOutlet,
+    RouterLink,
+    LogoSvgComponent,
+    BasketRecapComponent,
+  ],
   templateUrl: './tunnel.component.html',
   styleUrl: './tunnel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

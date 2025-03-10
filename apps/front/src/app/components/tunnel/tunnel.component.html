@@ -5,7 +5,9 @@
 </header>
 
 <section class="container-lg py-2_5 px-md-2_5 py-md-3_75">
-  <div class="d-flex stepper align-items-center text-uppercase">
+  <div
+    class="d-flex stepper align-items-center text-uppercase mb-2_5 mb-md-3_75 mb-lg-5"
+  >
     @for (step of steps(); let index = $index, last = $last; track index) {
       <div class="step" [ngClass]="{ active: step.isActive }">
         <span class="d-md-none">
@@ -24,5 +26,13 @@
     }
   </div>
 
-  <router-outlet />
+  <div class="row">
+    <div class="col-12 col-md-5 mt-1_5 mt-md-0 ps-md-2_5 ps-lg-5 order-md-1">
+      <app-basket-recap />
+    </div>
+
+    <div class="col-12 col-md-7 mt-2_5 mt-md-0">
+      <router-outlet />
+    </div>
+  </div>
 </section>

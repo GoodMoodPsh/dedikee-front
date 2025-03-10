@@ -1,0 +1,45 @@
+<div class="bg-black recap text-white">
+  <div class="px-1_5 pt-2 pb-1_5">
+    <div class="h5 text-uppercase mb-1_5">Recap’</div>
+
+    <div class="mb-1_5">
+      <app-submittable-input placeholder="Code promo" />
+    </div>
+
+    <div class="mb-1_5">
+      <div class="d-flex justify-content-between align-items-center mb-0_5">
+        <div class="body-small text-grey">Sous-total HT</div>
+        <div class="h6 fw-normal m-0">
+          {{ totalPriceExcludingTaxes() | appPrice }}
+        </div>
+      </div>
+
+      <div
+        class="d-flex justify-content-between align-items-center text-primary"
+      >
+        <div class="body-small">
+          <span class="fw-medium">Total</span> TVA incluse
+        </div>
+        <div class="h6 m-0 fw-bold">{{ totalPrice() | appPrice }}</div>
+      </div>
+    </div>
+
+    <div class="mb-1_5 delivery-banner d-flex align-items-center py-1 px-1_5">
+      <app-attach-mail-svg color="#FFDB1F" />
+      <div class="ms-1 text-uppercase h8">Livraison sous 15 jours max</div>
+    </div>
+
+    @if (canValidate()) {
+      <div class="d-grid">
+        <button
+          type="button"
+          class="btn btn-sm btn-primary text-uppercase"
+          [disabled]="!totalPrice()"
+          routerLink="/ma-commande/mes-informations"
+        >
+          valider mon panier
+        </button>
+      </div>
+    }
+  </div>
+</div>

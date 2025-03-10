@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   inject,
   OnDestroy,
   OnInit,
@@ -19,6 +18,7 @@ import { EmoLabelTypeMap } from '../../models/emo-label';
 import { PricePipe } from '../../pipes/price.pipe';
 import { BasketService } from '../../services/basket.service';
 import { HeaderService } from '../../services/header.service';
+import { BasketRecapComponent } from '../basket-recap/basket-recap.component';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
 import { MessageCardComponent } from '../message-card/message-card.component';
 import { SubmittableInputComponent } from '../submittable-input/submittable-input.component';
@@ -35,6 +35,7 @@ import { AttachMailSvgComponent } from '../svg/attach-mail-svg.component';
     MessageCardComponent,
     SubmittableInputComponent,
     AttachMailSvgComponent,
+    BasketRecapComponent,
   ],
   templateUrl: './basket.component.html',
   styleUrl: './basket.component.scss',
@@ -50,15 +51,6 @@ export class BasketComponent implements OnInit, OnDestroy {
   );
   emoLabelByRecipient: Signal<EmoLabelTypeMap<DedicationRecipient>> = signal(
     EMO_LABEL_BY_RECIPIENT
-  );
-  totalPriceExcludingTaxes: Signal<number> = computed(() =>
-    this.basketItems().reduce(
-      (price, basketItem) => price + basketItem.quantity * basketItem.unitPrice,
-      0
-    )
-  );
-  totalPrice: Signal<number> = computed(
-    () => this.totalPriceExcludingTaxes() * 1.2
   );
 
   ngOnInit(): void {
