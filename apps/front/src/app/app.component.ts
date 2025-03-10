@@ -27,6 +27,7 @@ export class AppComponent implements OnInit {
 
   headerType: Signal<ThemeType> = this.headerService.headerType;
   scrollEffect: Signal<boolean> = this.headerService.hasScrollEffect;
+  isHeaderVisible: Signal<boolean> = this.headerService.isVisible;
 
   ngOnInit(): void {
     this.faIconLibrary.addIcons(faPlay);

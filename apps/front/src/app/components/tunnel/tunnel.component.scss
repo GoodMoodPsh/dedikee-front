@@ -1,0 +1,66 @@
+@import '../../../styles/variables';
+
+header {
+  height: 7.5rem;
+  position: relative;
+  overflow: hidden;
+
+  &:before {
+    position: absolute;
+    content: '';
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/images/webp/footer-stage-3.webp');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: brightness(50%);
+    z-index: -1;
+  }
+
+  a {
+    height: 2.5rem;
+  }
+}
+
+.stepper {
+  font-size: 0.625rem;
+  font-weight: 700;
+
+  .step {
+    &.active {
+      padding: 1.12rem 1.5rem;
+      color: $white;
+      background-color: $black;
+      border-radius: 4.375rem;
+    }
+  }
+
+  .connector {
+    border-top: 1px solid $black;
+    flex: auto;
+    margin: 0.25rem;
+  }
+}
+
+@media (min-width: $md-breakpoint) {
+  .stepper {
+    .step {
+      padding: 1.12rem 1.5rem;
+      color: $black;
+      border-radius: 4.375rem;
+      border: 1px solid $black;
+    }
+
+    .connector {
+      margin: 0.75rem;
+    }
+  }
+}
+
+@media (min-width: $lg-breakpoint) {
+  header {
+    height: 10rem;
+  }
+}

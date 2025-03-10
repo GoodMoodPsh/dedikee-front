@@ -7,9 +7,11 @@ import { ThemeType } from '../models/theme';
 export class HeaderService {
   private type: WritableSignal<ThemeType> = signal('light');
   private scrollEffect: WritableSignal<boolean> = signal(false);
+  private writableIsVisible: WritableSignal<boolean> = signal(true);
 
   headerType: Signal<ThemeType> = this.type.asReadonly();
   hasScrollEffect: Signal<boolean> = this.scrollEffect.asReadonly();
+  isVisible: Signal<boolean> = this.writableIsVisible.asReadonly();
 
   setHeaderType(headerType: ThemeType): void {
     this.type.set(headerType);
@@ -17,5 +19,9 @@ export class HeaderService {
 
   setScrollEffect(scrollEffect: boolean): void {
     this.scrollEffect.set(scrollEffect);
+  }
+
+  setIsVisible(isVisible: boolean): void {
+    this.writableIsVisible.set(isVisible);
   }
 }

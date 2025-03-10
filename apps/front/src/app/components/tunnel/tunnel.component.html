@@ -1,0 +1,28 @@
+<header class="corner-bottom d-flex justify-content-center align-items-center">
+  <a routerLink="/">
+    <app-logo-svg />
+  </a>
+</header>
+
+<section class="container-lg py-2_5 px-md-2_5 py-md-3_75">
+  <div class="d-flex stepper align-items-center text-uppercase">
+    @for (step of steps(); let index = $index, last = $last; track index) {
+      <div class="step" [ngClass]="{ active: step.isActive }">
+        <span class="d-md-none">
+          @if (step.isActive) {
+            {{ step.label }}
+          } @else {
+            {{ index + 1 | number: '2.0-0' }}
+          }
+        </span>
+        <span class="d-none d-md-block">{{ step.label }}</span>
+      </div>
+
+      @if (!last) {
+        <div class="connector"></div>
+      }
+    }
+  </div>
+
+  <router-outlet />
+</section>

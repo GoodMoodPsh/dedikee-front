@@ -1,0 +1,81 @@
+import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  OnDestroy,
+  OnInit,
+  Signal,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterOutlet,
+} from '@angular/router';
+import { filter, map, startWith } from 'rxjs';
+import { HeaderService } from '../../services/header.service';
+import { LogoSvgComponent } from '../svg/logo-svg.component';
+
+interface Step {
+  label: string;
+  path: string;
+  isActive: boolean;
+}
+
+@Component({
+  selector: 'app-tunnel',
+  standalone: true,
+  imports: [CommonModule, RouterOutlet, RouterLink, LogoSvgComponent],
+  templateUrl: './tunnel.component.html',
+  styleUrl: './tunnel.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class TunnelComponent implements OnInit, OnDestroy {
+  private readonly headerService = inject(HeaderService);
+  private readonly router = inject(Router);
+
+  private url: Signal<string | undefined> = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => event.url),
+      startWith(this.router.url)
+    )
+  );
+
+  steps: Signal<Step[]> = computed(() => {
+    const url = this.url();
+
+    return [
+      {
+        label: 'Panier',
+        path: '',
+      },
+      {
+        label: 'Informations',
+        path: 'ma-commande/mes-informations',
+      },
+      {
+        label: 'Paiement',
+        path: 'ma-commande/paiement',
+      },
+      {
+        label: 'Résumé',
+        path: 'ma-commande/résumé',
+      },
+    ].map((s) => ({
+      ...s,
+      isActive: !!(s.path && url?.endsWith(s.path)),
+    }));
+  });
+
+  ngOnInit() {
+    this.headerService.setIsVisible(false);
+  }
+
+  ngOnDestroy() {
+    this.headerService.setIsVisible(true);
+  }
+}

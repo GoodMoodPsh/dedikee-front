@@ -1,4 +1,6 @@
-<app-header [type]="headerType()" [scrollEffect]="scrollEffect()" />
+@if (isHeaderVisible()) {
+  <app-header [type]="headerType()" [scrollEffect]="scrollEffect()" />
+}
 
 <main class="flex-grow-1">
   <router-outlet></router-outlet>

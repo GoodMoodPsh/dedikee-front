@@ -22,6 +22,22 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: 'ma-commande',
+    loadComponent: () =>
+      import('./components/tunnel/tunnel.component').then(
+        (m) => m.TunnelComponent
+      ),
+    children: [
+      {
+        path: 'mes-informations',
+        loadComponent: () =>
+          import(
+            './components/tunnel-information/tunnel-information.component'
+          ).then((m) => m.TunnelInformationComponent),
+      },
+    ],
+  },
+  {
     path: '**',
     redirectTo: '',
   },
