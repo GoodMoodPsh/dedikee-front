@@ -30,11 +30,40 @@
       "
       class="overflow-hidden"
     >
-      <div class="my-1_5">
+      @if (withItems() && items().length) {
+        <div class="items mt-1_5 flex-1">
+          @for (basketItem of items(); let last = $last; track $index) {
+            @if (basketItem.dedication) {
+              <div class="dedikee">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="h5_6 m-0">Ma Dedikee</div>
+                  <a
+                    class="bold-link primary m-0"
+                    [routerLink]="'/ma-dedikee/' + basketItem.dedication.id"
+                    >Modifier</a
+                  >
+                </div>
+
+                <div class="my-0_5">
+                  <app-basket-dedikee-content
+                    [dedication]="$any(basketItem.dedication)"
+                  />
+                </div>
+              </div>
+
+              @if (!last) {
+                <hr />
+              }
+            }
+          }
+        </div>
+      }
+
+      <div class="mt-1_5">
         <app-submittable-input placeholder="Code promo" />
       </div>
 
-      <div class="mb-1_5">
+      <div class="my-1_5">
         <div class="d-flex justify-content-between align-items-center mb-0_5">
           <div class="body-small text-grey">Sous-total HT</div>
           <div class="h6 fw-normal m-0">

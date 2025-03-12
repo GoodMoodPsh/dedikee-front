@@ -45,6 +45,7 @@ export class BasketService {
 
   add(item: BasketItem): void {
     this.writableItems.set([...this.writableItems(), item]);
+    console.log(this.writableItems());
   }
 
   putDedicationIntoBasket(dedication: Dedication): void {
@@ -59,6 +60,5 @@ export class BasketService {
 
     this.dedicationService.addDedication({ ...dedication, id: dedicationId });
     this.add(item);
-    console.log({ ...item, dedication: { ...dedication, ...item.dedication } });
   }
 }

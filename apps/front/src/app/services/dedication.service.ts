@@ -10,7 +10,7 @@ export class DedicationService {
   dedications: Signal<Dedication[]> = this.writableDedications.asReadonly();
 
   addDedication(dedication: Dedication): void {
-    console.log(dedication);
     this.writableDedications.set([...this.writableDedications(), dedication]);
+    console.log(this.writableDedications());
   }
 }

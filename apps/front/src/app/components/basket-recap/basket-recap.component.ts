@@ -20,8 +20,10 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { debounceTime, fromEvent, map, startWith } from 'rxjs';
+import { BasketItem } from '../../models/basket';
 import { PricePipe } from '../../pipes/price.pipe';
 import { BasketService } from '../../services/basket.service';
+import { BasketDedikeeContentComponent } from '../basket-dedikee-content/basket-dedikee-content.component';
 import { SubmittableInputComponent } from '../submittable-input/submittable-input.component';
 import { AttachMailSvgComponent } from '../svg/attach-mail-svg.component';
 import { ChevronSvgComponent } from '../svg/chevron-svg.component';
@@ -38,6 +40,7 @@ const MD_BREAKPOINT = 768;
     SubmittableInputComponent,
     RouterLink,
     ChevronSvgComponent,
+    BasketDedikeeContentComponent,
   ],
   templateUrl: './basket-recap.component.html',
   styleUrl: './basket-recap.component.scss',
@@ -60,6 +63,7 @@ export class BasketRecapComponent {
 
   isCollapsible: InputSignal<boolean> = input(false);
   canValidate: InputSignal<boolean> = input(false);
+  withItems: InputSignal<boolean> = input(false);
 
   isContentVisible: WritableSignal<boolean> = signal(false);
   totalPriceExcludingTaxes: Signal<number> = computed(() =>
@@ -74,6 +78,7 @@ export class BasketRecapComponent {
   totalPrice: Signal<number> = computed(
     () => this.totalPriceExcludingTaxes() * 1.2
   );
+  items: Signal<BasketItem[]> = this.basketService.items;
 
   private windowWidth: Signal<number | undefined> = toSignal(
     fromEvent(window, 'resize').pipe(

@@ -19,35 +19,9 @@
               </div>
 
               <div class="mt-1">
-                @if (basketItem.dedication.type) {
-                  <app-emo-label
-                    [name]="
-                      emoLabelByDedicationType()[basketItem.dedication.type]
-                    "
-                    labelClass="ms-1 body-small text-grey-3 fw-semibold"
-                  />
-                }
-
-                @if (basketItem.dedication.recipient) {
-                  <app-emo-label
-                    [name]="
-                      emoLabelByRecipient()[basketItem.dedication.recipient]
-                    "
-                  >
-                    <span
-                      #label
-                      class="ms-1 body-small text-grey-3 fw-semibold"
-                    >
-                      Pour “{{ basketItem.dedication.to }}”
-                    </span>
-                  </app-emo-label>
-                }
-
-                <app-emo-label name="deliveryDelay">
-                  <span #label class="ms-1 body-small text-grey-3 fw-semibold">
-                    Livraison par mail sous 15 jours
-                  </span>
-                </app-emo-label>
+                <app-basket-dedikee-content
+                  [dedication]="$any(basketItem.dedication)"
+                />
               </div>
             </div>
 

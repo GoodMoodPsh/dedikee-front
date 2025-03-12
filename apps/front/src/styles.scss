@@ -214,19 +214,14 @@ button[type='submit'] {
   padding: 0.5rem 0;
   border-bottom: 2px solid $grey-3;
 
-  &:hover {
+  &.dark {
     color: $dark;
     border-bottom-color: $dark;
   }
 
-  &.dark {
-    color: $dark;
-    border-bottom-color: $dark;
-
-    &:hover {
-      color: $primary;
-      border-bottom-color: $primary;
-    }
+  &.primary {
+    color: $primary;
+    border-bottom-color: $primary;
   }
 }
 
@@ -319,5 +314,22 @@ button[type='submit'] {
   .btn-check:not(:checked) + .btn:hover {
     border-color: $white;
     background-color: $white;
+  }
+
+  .bold-link {
+    &:hover {
+      color: $dark;
+      border-bottom-color: $dark;
+    }
+
+    &.dark:hover {
+      color: $primary;
+      border-bottom-color: $primary;
+    }
+
+    &.primary:hover {
+      color: $white;
+      border-bottom-color: $white;
+    }
   }
 }

@@ -9,4 +9,22 @@
     background-color: #313131;
     border-radius: 1.5rem;
   }
+
+  .items {
+    max-height: 11.75rem;
+    overflow: auto;
+
+    .dedikee {
+      .bold-link {
+        font-size: 0.625rem;
+        padding: 0.25rem 0;
+      }
+
+      &::ng-deep app-basket-dedikee-content {
+        .text-grey-3 {
+          color: #c7c8ca;
+        }
+      }
+    }
+  }
 }

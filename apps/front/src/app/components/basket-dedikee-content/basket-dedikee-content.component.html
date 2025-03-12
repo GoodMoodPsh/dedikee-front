@@ -1,0 +1,16 @@
+<app-emo-label
+  [name]="dedicationTypeEmoLabel()"
+  labelClass="ms-1 body-small text-grey-3 fw-semibold"
+/>
+
+<app-emo-label [name]="recipientEmoLabel()">
+  <span #label class="ms-1 body-small text-grey-3 fw-semibold">
+    Pour “{{ dedication().to }}”
+  </span>
+</app-emo-label>
+
+<app-emo-label name="deliveryDelay">
+  <span #label class="ms-1 body-small text-grey-3 fw-semibold">
+    Livraison par mail sous 15 jours
+  </span>
+</app-emo-label>
