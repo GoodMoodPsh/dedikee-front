@@ -202,6 +202,34 @@ button[type='submit'] {
     0px 16px 24px 0px rgba(0, 0, 0, 0.08);
 }
 
+.flat-card {
+  border: 1px solid #000;
+  border-radius: 1.5rem;
+}
+
+.bold-link {
+  @extend .h6;
+  color: $grey-3;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid $grey-3;
+
+  &:hover {
+    color: $dark;
+    border-bottom-color: $dark;
+  }
+
+  &.dark {
+    color: $dark;
+    border-bottom-color: $dark;
+
+    &:hover {
+      color: $primary;
+      border-bottom-color: $primary;
+    }
+  }
+}
+
 //.ng-invalid {
 //  &.ng-dirty, &.ng-touched {
 //    @extend .is-invalid;

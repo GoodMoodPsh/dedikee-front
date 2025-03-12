@@ -11,7 +11,7 @@
     <div class="col-12 col-md-7">
       @for (basketItem of basketItems(); track $index) {
         @if (basketItem.dedication) {
-          <div class="dedikee mb-1_5 d-lg-flex">
+          <div class="flat-card mb-1_5 d-lg-flex">
             <div class="pt-1_5 px-1_5 pb-0_5 pb-lg-1_5 pe-lg-0 flex-lg-grow-1">
               <div class="d-flex justify-content-between align-items-center">
                 <div class="h5_6 m-0">Ma Dedikee</div>
@@ -55,7 +55,7 @@
               class="d-flex justify-content-between align-items-center pb-1_5 px-1_5 ps-lg-0 pt-lg-0_75 align-self-lg-start"
             >
               <a
-                class="update-link mx-lg-2_5"
+                class="bold-link mx-lg-2_5"
                 [routerLink]="['ma-dedikee', basketItem.dedication.id]"
                 >Modifier</a
               >

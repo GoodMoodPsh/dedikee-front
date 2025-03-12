@@ -1,1 +1,167 @@
-<p>tunnel-information works!</p>
+<form [formGroup]="form" (submit)="onSubmit()">
+  <h2 class="h2 mb-1_5 mb-md-2_5">Coordonnées de contact</h2>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="adresse e-mail" />
+    <input
+      formControlName="email"
+      type="email"
+      class="form-control"
+      placeholder="mail@gmail.com"
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5 form-check d-flex align-items-center">
+    <input
+      type="checkbox"
+      class="form-check-input me-1"
+      id="same-address"
+      formControlName="sameEmailAddress"
+    />
+    <label class="form-check-label body-regular" for="same-address">
+      L’adresse e-mail renseignée est la même que celle du destinataire
+    </label>
+  </div>
+
+  <div class="mb-2_5 mb-md-3_75 mb-lg-5">
+    <app-form-label label="adresse e-mail du destinataire" />
+    <input
+      formControlName="recipientEmail"
+      type="email"
+      class="form-control"
+      placeholder="mail@gmail.com"
+    />
+  </div>
+
+  <h2 class="h2 mb-1_5 mb-md-2_5">Coordonnées de facturation</h2>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="prénom(s)" />
+    <input
+      formControlName="firstName"
+      type="text"
+      class="form-control"
+      placeholder="Prénom"
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="nom de famille" />
+    <input
+      formControlName="lastName"
+      type="text"
+      class="form-control"
+      placeholder="Nom"
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="société" subLabel="Facultatif" />
+    <input
+      formControlName="lastName"
+      type="text"
+      class="form-control"
+      placeholder="Nom de votre société"
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="adresse postal" />
+    <input
+      formControlName="address"
+      type="text"
+      class="form-control"
+      placeholder="Numéro et nom de la rue"
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="informations complémentaires" />
+    <input
+      formControlName="complementaryAddress"
+      type="text"
+      class="form-control"
+      placeholder="Appartement, suites, etc."
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="code postal" />
+    <input
+      formControlName="zipCode"
+      type="text"
+      class="form-control"
+      placeholder="NNNNN"
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="Ville" />
+    <input
+      formControlName="city"
+      type="text"
+      class="form-control"
+      placeholder="Nom de la ville"
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="pays / region" />
+    <input
+      formControlName="country"
+      type="text"
+      class="form-control"
+      placeholder="Saisissez votre pays"
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5">
+    <app-form-label label="téléphone" subLabel="Facultatif" />
+    <input
+      formControlName="phoneNumber"
+      type="tel"
+      class="form-control"
+      placeholder="10 chiffres"
+    />
+  </div>
+
+  <div class="mb-1_5 mb-md-2_5 form-check d-flex align-items-center">
+    <input
+      type="checkbox"
+      class="form-check-input me-1"
+      id="sub-to-mail"
+      formControlName="subscribeToMail"
+    />
+    <label class="form-check-label body-regular" for="sub-to-mail">
+      Envoyez-moi des nouvelles et des offres par e-mail
+    </label>
+  </div>
+
+  <div class="form-check d-flex align-items-center">
+    <input
+      type="checkbox"
+      class="form-check-input me-1"
+      id="sub-to-sms"
+      formControlName="subscribeToSms"
+    />
+    <label class="form-check-label body-regular" for="sub-to-sms">
+      Envoyez-moi des nouvelles et des offres par SMS
+    </label>
+  </div>
+
+  <div
+    class="mt-2_5 mt-md-3_75 mt-lg-5 text-center d-md-flex justify-content-md-between align-items-md-center"
+  >
+    <div class="order-md-1">
+      <button
+        type="submit"
+        class="btn btn-primary btn-sm text-uppercase w-100 mb-0_75"
+        [disabled]="form.invalid"
+      >
+        continuer vers le paiement
+      </button>
+    </div>
+
+    <a class="bold-link" routerLink="/mon-panier">Précédent</a>
+  </div>
+</form>

@@ -18,6 +18,7 @@ import {
 import { filter, map, startWith } from 'rxjs';
 import { HeaderService } from '../../services/header.service';
 import { BasketRecapComponent } from '../basket-recap/basket-recap.component';
+import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
 import { LogoSvgComponent } from '../svg/logo-svg.component';
 
 interface Step {
@@ -35,6 +36,7 @@ interface Step {
     RouterLink,
     LogoSvgComponent,
     BasketRecapComponent,
+    DedikeeWarningComponent,
   ],
   templateUrl: './tunnel.component.html',
   styleUrl: './tunnel.component.scss',

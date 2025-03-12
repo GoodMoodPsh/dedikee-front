@@ -1,5 +1,4 @@
 @import '../../../styles/variables';
-@import '../../../styles/font-sizes';
 
 .stage {
   position: relative;
@@ -17,23 +16,5 @@
     background-size: cover;
     filter: grayscale(1) brightness(0.3);
     z-index: -1;
-  }
-}
-
-.dedikee {
-  border: 1px solid #000;
-  border-radius: 1.5rem;
-}
-
-.update-link {
-  @extend .h6;
-  color: $grey-3;
-  text-decoration: none;
-  padding: 0.5rem 0;
-  border-bottom: 2px solid $grey-3;
-
-  &:hover {
-    color: $dark;
-    border-bottom-color: $dark;
   }
 }
