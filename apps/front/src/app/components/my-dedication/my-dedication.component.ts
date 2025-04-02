@@ -52,6 +52,7 @@ interface DedicationForm {
   to: FormControl<string>;
   complementaryInformation: FormControl<string>;
   cgv: FormControl<boolean>;
+  convention: FormControl<boolean>;
   customization: FormControl<boolean>;
   age: FormControl<number>;
 }
@@ -120,6 +121,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     complementaryInformation: [''],
     age: [null as unknown as number, [ageValidator]],
     cgv: [false, Validators.requiredTrue],
+    convention: [false, Validators.requiredTrue],
     customization: [false],
   });
 

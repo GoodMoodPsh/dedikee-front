@@ -1,6 +1,6 @@
 export enum DedicationType {
   birthday = 'BIRTHDAY',
-  bigUp = 'BIG_UP',
+  dedikee = 'DEDIKEE',
   valentine = 'VALENTINE',
   encouragement = 'ENCOURAGEMENT',
   goodNews = 'GOOD_NEWS',

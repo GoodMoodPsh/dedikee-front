@@ -6,7 +6,7 @@ export interface EmoLabel {
 export type EmoLabelType =
   | 'advice'
   | 'artisticCareer'
-  | 'bigUp'
+  | 'dedikee'
   | 'birthday'
   | 'both'
   | 'boyGenderReveal'

@@ -63,26 +63,25 @@
       <div class="row">
         @if (isForRelative()) {
           <div class="mb-2_5 col-12 col-md-6">
-            <app-form-label
-              label="de la part de"
-              subLabel="(précisez les pronoms)"
-            />
+            <app-form-label label="de la part de" />
             <input
               id="from"
               formControlName="from"
               type="text"
               class="form-control"
+              placeholder="Nom ou pseudo"
             />
           </div>
         }
 
         <div class="mb-2_5 col-12" [ngClass]="{ 'col-md-6': isForRelative() }">
-          <app-form-label label="pour qui" subLabel="(précisez les pronoms)" />
+          <app-form-label label="pour qui" />
           <input
             id="to"
             formControlName="to"
             type="text"
             class="form-control"
+            placeholder="Nom ou pseudo"
           />
         </div>
       </div>
@@ -97,7 +96,7 @@
               formControlName="age"
               type="number"
               class="form-control"
-              placeholder="âge en chiffre numérique"
+              placeholder="Âge en chiffre"
             />
           </div>
         </div>
@@ -146,7 +145,7 @@
         </div>
       }
 
-      <div class="mb-2_5 form-check d-flex align-items-center">
+      <div class="mb-0_75 form-check d-flex align-items-center">
         <input
           type="checkbox"
           class="form-check-input me-1"
@@ -155,7 +154,24 @@
         />
         <label class="form-check-label fw-light" for="cgv"
           >Je confirme avoir lu et être en accord avec les
-          <span class="fw-bold">CGV</span></label
+          <a class="fw-bold link-dark link-decoration" href="#" target="_blank"
+            >CGV</a
+          ></label
+        >
+      </div>
+
+      <div class="mb-2_5 form-check d-flex align-items-center">
+        <input
+          type="checkbox"
+          class="form-check-input me-1"
+          id="convention"
+          formControlName="convention"
+        />
+        <label class="form-check-label fw-light" for="convention"
+          >Je confirme avoir lu et être en accord avec la
+          <a class="fw-bold link-dark link-decoration" href="#" target="_blank"
+            >Charte Dedikee</a
+          ></label
         >
       </div>
 

@@ -11,8 +11,8 @@ export const EMO_LABELS: Record<EmoLabelType, EmoLabel> = {
     label: 'Anniversaire',
     emoji: '🎂',
   },
-  bigUp: {
-    label: 'Big up',
+  dedikee: {
+    label: 'Dedikee',
     emoji: '📣',
   },
   valentine: {

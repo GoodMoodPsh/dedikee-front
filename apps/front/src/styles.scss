@@ -225,6 +225,15 @@ button[type='submit'] {
   }
 }
 
+.link-decoration {
+  text-decoration: none;
+  border-bottom: 2px solid;
+
+  &.link-dark {
+    border-bottom-color: $dark;
+  }
+}
+
 //.ng-invalid {
 //  &.ng-dirty, &.ng-touched {
 //    @extend .is-invalid;

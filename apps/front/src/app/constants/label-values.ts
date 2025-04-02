@@ -3,7 +3,7 @@ import { LabelValue } from '../models/label-value';
 
 export const DEDICATION_TYPE_LABEL_VALUES: LabelValue<DedicationType>[] = [
   { value: DedicationType.birthday, emoLabel: 'birthday' },
-  { value: DedicationType.bigUp, emoLabel: 'bigUp' },
+  { value: DedicationType.dedikee, emoLabel: 'dedikee' },
   { value: DedicationType.valentine, emoLabel: 'valentine' },
   { value: DedicationType.encouragement, emoLabel: 'encouragement' },
   { value: DedicationType.goodNews, emoLabel: 'goodNews' },
