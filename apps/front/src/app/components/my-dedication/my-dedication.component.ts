@@ -1,4 +1,4 @@
-import { CommonModule, DOCUMENT, formatDate } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -38,7 +38,6 @@ import {
 } from '../../models/dedication';
 import { LabelValue } from '../../models/label-value';
 import { BasketService } from '../../services/basket.service';
-import { DatePickerComponent } from '../date-picker/date-picker.component';
 import { DropdownComponent } from '../dropdown/dropdown.component';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
 import { FormLabelComponent } from '../form-label/form-label.component';
@@ -54,7 +53,6 @@ interface DedicationForm {
   complementaryInformation: FormControl<string>;
   cgv: FormControl<boolean>;
   customization: FormControl<boolean>;
-  birthday: FormControl<string>;
   age: FormControl<number>;
 }
 
@@ -96,7 +94,6 @@ const PREMIUM_PRICE = 90;
     CommonModule,
     ReactiveFormsModule,
     BasketSvgComponent,
-    DatePickerComponent,
     FormLabelComponent,
     DropdownComponent,
     TextareaComponent,
@@ -121,8 +118,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     from: ['', Validators.required],
     to: ['', Validators.required],
     complementaryInformation: [''],
-    birthday: [''],
-    age: [null as unknown as number],
+    age: [null as unknown as number, [ageValidator]],
     cgv: [false, Validators.requiredTrue],
     customization: [false],
   });
@@ -181,18 +177,11 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       )
       .subscribe(([, type]) => {
         const isBirthday = type === DedicationType.birthday;
-        const birthdayValidators = isBirthday ? [Validators.required] : [];
-        const ageValidators = isBirthday
-          ? [Validators.required, Validators.min(0), integerValidator]
-          : [];
 
         if (!isBirthday) {
-          this.form.controls.birthday.reset();
           this.form.controls.age.reset();
         }
 
-        updateValidators(this.form.controls.birthday, birthdayValidators);
-        updateValidators(this.form.controls.age, ageValidators);
         this.isBirthday.set(isBirthday);
       });
 
@@ -231,7 +220,6 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       from,
       to,
       complementaryInformation,
-      birthday,
       age,
       subType,
     } = this.form.value;
@@ -244,7 +232,6 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       to,
       complementaryInformation,
       price: this.price(),
-      birthday: birthday ? formatDate(birthday, 'YYYY-MM-dd', 'en') : undefined,
       age,
     };
     this.basketService.putDedicationIntoBasket(dedication as Dedication);
@@ -273,7 +260,20 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   }
 }
 
-const integerValidator: ValidatorFn = (control) => {
+const ageValidator: ValidatorFn = (control) => {
   const { value } = control;
+
+  if (!value && value !== 0) {
+    return null;
+  }
+
+  if (!Number.isFinite(value)) {
+    return { nan: true };
+  }
+
+  if (value <= 0) {
+    return { negative: true };
+  }
+
   return Number.isInteger(value) ? null : { nonInteger: true };
 };
