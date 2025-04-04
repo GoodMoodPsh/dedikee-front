@@ -234,11 +234,12 @@ button[type='submit'] {
   }
 }
 
-//.ng-invalid {
-//  &.ng-dirty, &.ng-touched {
-//    @extend .is-invalid;
-//  }
-//}
+.ng-invalid {
+  &.ng-dirty,
+  &.ng-touched {
+    @extend .is-invalid;
+  }
+}
 
 @media (max-width: $md-breakpoint) {
   button.btn {

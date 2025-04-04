@@ -7,7 +7,10 @@
 <textarea rows="5" [formControl]="control()" class="form-control"></textarea>
 
 @if (maxLength()) {
-  <div class="form-label-hint text-end character-count">
+  <div
+    class="form-label-hint text-end character-count"
+    [ngClass]="{ 'text-danger': control().hasError('maxlength') }"
+  >
     caractères ({{ control().value.length }} / {{ maxLength() }})
   </div>
 }
