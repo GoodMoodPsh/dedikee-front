@@ -10,22 +10,10 @@
     <app-logo-svg [color]="svgColor()" />
   </a>
 
-  <button
-    type="button"
-    class="btn border-0 p-0 d-md-none"
-    (click)="toggleMenu()"
-  >
-    @if (isMenuOpen()) {
-      <app-close-svg [color]="svgColor()" />
-    } @else {
-      <app-burger-svg [color]="svgColor()" />
-    }
-  </button>
-
-  <div class="d-none d-md-inline-flex align-items-center">
+  <div class="d-inline-flex align-items-center">
     <a
       [class]="
-        'btn btn-sm text-uppercase me-2_5' +
+        'btn btn-sm text-uppercase me-2_5 d-none d-md-inline' +
         ' btn-outline-' +
         (type() === 'dark' ? 'light' : 'dark')
       "
@@ -36,11 +24,23 @@
 
     <a
       routerLink="mon-panier"
-      class="basket"
+      class="basket me-2_5 me-md-0"
       [ngClass]="{ filled: isBasketFilled() }"
     >
       <app-basket-svg [color]="svgColor()" />
     </a>
+
+    <button
+      type="button"
+      class="btn menu-btn border-0 p-0 d-md-none"
+      (click)="toggleMenu()"
+    >
+      @if (isMenuOpen()) {
+        <app-close-svg [color]="svgColor()" />
+      } @else {
+        <app-burger-svg [color]="svgColor()" />
+      }
+    </button>
   </div>
 </header>
 
