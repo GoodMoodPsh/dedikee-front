@@ -3,6 +3,8 @@
 .submittable-input {
   border-radius: 5.25rem;
   border: 1px solid $grey-3;
+  justify-self: center;
+  width: calc(100% - 0.5rem);
 
   &.focused {
     border-color: transparent;
