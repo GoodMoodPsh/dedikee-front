@@ -38,6 +38,7 @@ import {
 } from '../../models/dedication';
 import { LabelValue } from '../../models/label-value';
 import { BasketService } from '../../services/basket.service';
+import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
 import { DropdownComponent } from '../dropdown/dropdown.component';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
 import { FormLabelComponent } from '../form-label/form-label.component';
@@ -99,6 +100,7 @@ const PREMIUM_PRICE = 90;
     DropdownComponent,
     TextareaComponent,
     EmoLabelComponent,
+    DedikeeWarningComponent,
   ],
   templateUrl: './my-dedication.component.html',
   styleUrl: './my-dedication.component.scss',
