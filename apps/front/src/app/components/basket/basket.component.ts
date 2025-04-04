@@ -12,6 +12,7 @@ import { BasketService } from '../../services/basket.service';
 import { HeaderService } from '../../services/header.service';
 import { BasketDedikeeContentComponent } from '../basket-dedikee-content/basket-dedikee-content.component';
 import { BasketRecapComponent } from '../basket-recap/basket-recap.component';
+import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
 import { MessageCardComponent } from '../message-card/message-card.component';
 import { SubmittableInputComponent } from '../submittable-input/submittable-input.component';
@@ -30,6 +31,7 @@ import { AttachMailSvgComponent } from '../svg/attach-mail-svg.component';
     AttachMailSvgComponent,
     BasketRecapComponent,
     BasketDedikeeContentComponent,
+    DedikeeWarningComponent,
   ],
   templateUrl: './basket.component.html',
   styleUrl: './basket.component.scss',
