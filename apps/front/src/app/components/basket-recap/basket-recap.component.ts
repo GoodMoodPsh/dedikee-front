@@ -66,7 +66,7 @@ export class BasketRecapComponent {
   withItems: InputSignal<boolean> = input(false);
 
   isContentVisible: WritableSignal<boolean> = signal(false);
-  totalPriceExcludingTaxes: Signal<number> = computed(() =>
+  totalPrice: Signal<number> = computed(() =>
     this.basketService
       .items()
       .reduce(
@@ -75,8 +75,8 @@ export class BasketRecapComponent {
         0
       )
   );
-  totalPrice: Signal<number> = computed(
-    () => this.totalPriceExcludingTaxes() * 1.2
+  totalPriceExcludingTaxes: Signal<number> = computed(
+    () => this.totalPrice() / 1.2
   );
   items: Signal<BasketItem[]> = this.basketService.items;
 
