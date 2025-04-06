@@ -1,12 +1,25 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  InputSignal,
+  signal,
+  WritableSignal,
+} from '@angular/core';
+import { EXPAND_COLLAPSE_ANIMATION } from '../../constants/animations';
+import { ExpandButtonComponent } from '../expand-button/expand-button.component';
 
 @Component({
   selector: 'app-dedikee-warning',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ExpandButtonComponent],
   templateUrl: './dedikee-warning.component.html',
   styleUrl: './dedikee-warning.component.scss',
+  animations: [EXPAND_COLLAPSE_ANIMATION],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DedikeeWarningComponent {}
+export class DedikeeWarningComponent {
+  isCollapsible: InputSignal<boolean> = input(false);
+  isContentVisible: WritableSignal<boolean> = signal(false);
+}

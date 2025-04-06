@@ -1,9 +1,26 @@
-<div class="flat-card py-1_5 pe-1_5 ps-3_75">
-  <div class="h6 text-uppercase">mise en garde</div>
-  <div class="body-regular">
-    L’équipe de Dedikee se réserve le droit de ne pas traiter la demande et de
-    ne pas rembourser la personne si son message est injurieux, haineux, à des
-    fins de promotions commercial etc. Consulter notre
-    <a target="_blank" href="#" class="bold-link dark">charte</a>
+<div class="flat-card pt-1_5 pb-1 pe-1_5 ps-3_75">
+  <div class="h6 text-uppercase position-relative">
+    mise en garde
+
+    @if (isCollapsible()) {
+      <app-expand-button
+        class="expand-btn"
+        [(isContentVisible)]="isContentVisible"
+        color="#ffdb1f"
+      />
+    }
+  </div>
+  <div
+    class="overflow-hidden"
+    [@expandCollapse]="
+      !isCollapsible() || isContentVisible() ? 'expanded' : 'collapsed'
+    "
+  >
+    <div class="body-regular pb-0_5">
+      L’équipe de Dedikee se réserve le droit de ne pas traiter la demande et de
+      ne pas rembourser la personne si son message est injurieux, haineux, à des
+      fins de promotions commercial etc. Consulter notre
+      <a target="_blank" href="#" class="bold-link dark">charte</a>
+    </div>
   </div>
 </div>

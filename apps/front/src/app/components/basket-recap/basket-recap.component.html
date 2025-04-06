@@ -12,15 +12,7 @@
       Recap’
 
       @if (isCollapsible() && canToggle()) {
-        <button
-          type="button"
-          class="btn btn-sm btn-rounded btn-outline-dark"
-          (click)="toggleContent()"
-        >
-          <app-chevron-svg
-            [@rotateArrow]="isContentVisible() ? 'up' : 'down'"
-          />
-        </button>
+        <app-expand-button [(isContentVisible)]="isContentVisible" />
       }
     </div>
 
