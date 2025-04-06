@@ -11,6 +11,25 @@ export class DedicationService {
 
   addDedication(dedication: Dedication): void {
     this.writableDedications.set([...this.writableDedications(), dedication]);
-    console.log(this.writableDedications());
+  }
+
+  get(id: string): Dedication {
+    const dedication = this.writableDedications().find(
+      (dedication) => dedication.id === id
+    );
+
+    if (!dedication) {
+      throw new Error('Dedication not found.');
+    }
+
+    return dedication;
+  }
+
+  updateDedication(dedication: Dedication): void {
+    this.writableDedications.update((dedications) =>
+      dedications.map((currentDedication) =>
+        currentDedication.id === dedication.id ? dedication : currentDedication
+      )
+    );
   }
 }

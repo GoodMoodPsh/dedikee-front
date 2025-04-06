@@ -45,10 +45,17 @@ export class BasketService {
 
   add(item: BasketItem): void {
     this.writableItems.set([...this.writableItems(), item]);
-    console.log(this.writableItems());
   }
 
   putDedicationIntoBasket(dedication: Dedication): void {
+    if (dedication.id) {
+      this.updateDedicationInBasket(dedication);
+    } else {
+      this.addDedicationIntoBasket(dedication);
+    }
+  }
+
+  private addDedicationIntoBasket(dedication: Dedication): void {
     const dedicationId = nanoid();
     const item = {
       id: nanoid(),
@@ -60,5 +67,19 @@ export class BasketService {
 
     this.dedicationService.addDedication({ ...dedication, id: dedicationId });
     this.add(item);
+  }
+
+  private updateDedicationInBasket(dedication: Dedication): void {
+    this.dedicationService.updateDedication(dedication);
+    this.writableItems.update((items) =>
+      items.map((item) =>
+        item.dedication?.id === dedication.id
+          ? {
+              ...item,
+              unitPrice: dedication.price,
+            }
+          : item
+      )
+    );
   }
 }

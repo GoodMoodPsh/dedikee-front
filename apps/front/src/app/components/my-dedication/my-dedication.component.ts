@@ -4,6 +4,8 @@ import {
   Component,
   DestroyRef,
   inject,
+  input,
+  InputSignal,
   OnDestroy,
   OnInit,
   signal,
@@ -114,6 +116,8 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   private document = inject(DOCUMENT);
   private toastrService = inject(ToastrService);
 
+  dedication: InputSignal<Dedication | undefined> = input();
+
   form: FormGroup<DedicationForm> = this.fb.nonNullable.group({
     type: [null as unknown as DedicationType, Validators.required],
     subType: [null as unknown as DedicationSubType],
@@ -142,6 +146,26 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.document.body.classList.add('bg-smoke');
 
+    const dedication = this.dedication();
+
+    if (dedication) {
+      const { type, subType, from, to, complementaryInformation, price, age } =
+        dedication;
+
+      this.isBirthday.set(type === DedicationType.birthday);
+
+      this.form.patchValue({
+        type,
+        subType,
+        recipient: from ? DedicationRecipient.relative : DedicationRecipient.me,
+        from,
+        to,
+        complementaryInformation,
+        customization: price === STANDARD_PRICE + OPTION_PRICE,
+        age,
+      });
+    }
+
     valueChangesWithInitial(this.form.controls.recipient)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((recipient) => {
@@ -163,7 +187,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
           ? STANDARD_PRICE + OPTION_PRICE
           : STANDARD_PRICE;
 
-        if (!isCustomizationEnabled) {
+        if (!isCustomizationEnabled && !this.form.controls.subType.value) {
           this.form.controls.complementaryInformation.reset();
         }
 
@@ -199,7 +223,15 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
           : [];
 
         this.subTypeOptions.set(subTypeLabelValues);
-        this.form.controls.subType.reset();
+
+        if (
+          !subTypeLabelValues.find(
+            (subTypeLabelValue) =>
+              subTypeLabelValue.value === this.form.controls.subType.value
+          )
+        ) {
+          this.form.controls.subType.reset();
+        }
         updateValidators(this.form.controls.subType, subTypeValidators);
 
         if (subTypeLabelValues.length) {
@@ -228,7 +260,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       subType,
     } = this.form.value;
     const dedication = {
-      id: '',
+      id: this.dedication()?.id ?? '',
       type,
       subType,
       recipient,

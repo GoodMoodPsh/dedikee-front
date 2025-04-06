@@ -1,4 +1,6 @@
-import { Route } from '@angular/router';
+import { inject } from '@angular/core';
+import { ActivatedRouteSnapshot, Route, Router } from '@angular/router';
+import { DedicationService } from './services/dedication.service';
 
 export const appRoutes: Route[] = [
   {
@@ -9,10 +11,36 @@ export const appRoutes: Route[] = [
   },
   {
     path: 'ma-dedikee',
-    loadComponent: () =>
-      import('./components/my-dedication/my-dedication.component').then(
-        (m) => m.MyDedicationComponent
-      ),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('./components/my-dedication/my-dedication.component').then(
+            (m) => m.MyDedicationComponent
+          ),
+      },
+      {
+        path: ':id',
+        resolve: {
+          dedication: (route: ActivatedRouteSnapshot) => {
+            const dedicationService = inject(DedicationService);
+            const router = inject(Router);
+
+            try {
+              return dedicationService.get(route.params['id']);
+            } catch {
+              router.navigate(['/ma-dedikee']);
+              return null;
+            }
+          },
+        },
+        loadComponent: () =>
+          import('./components/my-dedication/my-dedication.component').then(
+            (m) => m.MyDedicationComponent
+          ),
+      },
+    ],
   },
   {
     path: 'mon-panier',
