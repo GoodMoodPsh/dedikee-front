@@ -14,7 +14,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { FormLabelComponent } from '../form-label/form-label.component';
 
@@ -46,6 +46,7 @@ interface InformationForm {
 export class TunnelInformationComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
 
   form: FormGroup<InformationForm> = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -89,6 +90,8 @@ export class TunnelInformationComponent implements OnInit {
   }
 
   onSubmit(): void {
+    console.log('//TODO: create order');
     console.log(this.form.getRawValue());
+    this.router.navigate(['/ma-commande', 'paiement']);
   }
 }

@@ -1,0 +1,24 @@
+<form id="payment-form" (submit)="onSubmit($event)">
+  <div id="payment-element">
+    <!--Stripe.js injects the Payment Element-->
+  </div>
+  <div id="payment-message" class="hidden"></div>
+
+  <div
+    class="mt-2_5 mt-md-3_75 mt-lg-5 text-center d-md-flex justify-content-md-between align-items-md-center"
+  >
+    <div class="order-md-1">
+      <button
+        type="submit"
+        class="btn btn-primary btn-sm text-uppercase w-100 mb-0_75"
+        [disabled]="!isPaymentFormComplete()"
+      >
+        valider votre commande
+      </button>
+    </div>
+
+    <a class="bold-link" routerLink="/ma-commande/mes-informations"
+      >Précédent</a
+    >
+  </div>
+</form>

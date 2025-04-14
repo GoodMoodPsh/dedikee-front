@@ -1,6 +1,9 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Route, Router } from '@angular/router';
+import { loadStripe } from '@stripe/stripe-js/pure/index';
+import { environment } from '../environments/environment';
 import { DedicationService } from './services/dedication.service';
+import { OrderService } from './services/order.service';
 
 export const appRoutes: Route[] = [
   {
@@ -62,6 +65,24 @@ export const appRoutes: Route[] = [
           import(
             './components/tunnel-information/tunnel-information.component'
           ).then((m) => m.TunnelInformationComponent),
+      },
+      {
+        path: 'paiement',
+        loadComponent: () =>
+          import('./components/tunnel-payment/tunnel-payment.component').then(
+            (m) => m.TunnelPaymentComponent
+          ),
+        resolve: {
+          stripe: () => loadStripe(environment.stripe.key),
+          stripeClientSecret: () => inject(OrderService).fetchPaymentKey(),
+        },
+      },
+      {
+        path: 'confirmation',
+        loadComponent: () =>
+          import(
+            './components/payment-confirmed/payment-confirmed.component'
+          ).then((m) => m.PaymentConfirmedComponent),
       },
     ],
   },

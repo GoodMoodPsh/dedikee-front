@@ -72,13 +72,17 @@ export class TunnelComponent implements OnInit, OnDestroy {
       },
       {
         label: 'Résumé',
-        path: 'ma-commande/résumé',
+        path: 'ma-commande/confirmation',
       },
     ].map((s) => ({
       ...s,
-      isActive: !!(s.path && url?.endsWith(s.path)),
+      isActive: !!(s.path && url?.includes(s.path)),
     }));
   });
+
+  isConfirmation: Signal<boolean> = computed(
+    () => !!this.url()?.includes('ma-commande/confirmation')
+  );
 
   ngOnInit() {
     this.headerService.setIsVisible(false);
