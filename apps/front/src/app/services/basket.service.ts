@@ -7,9 +7,10 @@ import {
   WritableSignal,
 } from '@angular/core';
 import { nanoid } from 'nanoid';
+import { DEDICATION_PRICES } from '../constants/dedications';
 import { groupById } from '../functions/object';
+import { Dedication } from '../models/api';
 import { BasketItem, BasketItemType } from '../models/basket';
-import { Dedication } from '../models/dedication';
 import { DedicationService } from './dedication.service';
 
 @Injectable({
@@ -35,7 +36,7 @@ export class BasketService {
         return {
           ...item,
           dedication,
-          unitPrice: dedication.price,
+          unitPrice: DEDICATION_PRICES[dedication.price],
         };
       }
 
@@ -62,7 +63,7 @@ export class BasketService {
       type: BasketItemType.dedication,
       quantity: 1,
       dedication: { id: dedicationId },
-      unitPrice: dedication.price,
+      unitPrice: DEDICATION_PRICES[dedication.price],
     };
 
     this.dedicationService.addDedication({ ...dedication, id: dedicationId });
@@ -76,7 +77,7 @@ export class BasketService {
         item.dedication?.id === dedication.id
           ? {
               ...item,
-              unitPrice: dedication.price,
+              unitPrice: DEDICATION_PRICES[dedication.price],
             }
           : item
       )

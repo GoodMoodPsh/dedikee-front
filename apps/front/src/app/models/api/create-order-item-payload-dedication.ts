@@ -10,7 +10,7 @@
 
 export interface CreateOrderItemPayloadDedication {
   type: CreateOrderItemPayloadDedicationType;
-  subType?: CreateOrderItemPayloadDedicationSubType | null;
+  subType?: CreateOrderItemPayloadDedicationSubType;
   recipient: CreateOrderItemPayloadDedicationRecipient;
   from?: string;
   to: string;

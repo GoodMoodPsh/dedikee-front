@@ -1,4 +1,4 @@
-import { DedicationRecipient, DedicationType } from '../models/dedication';
+import { DedicationRecipient, DedicationType } from '../models/api';
 import { EmoLabel, EmoLabelType, EmoLabelTypeMap } from '../models/emo-label';
 import { LabelValue } from '../models/label-value';
 import {

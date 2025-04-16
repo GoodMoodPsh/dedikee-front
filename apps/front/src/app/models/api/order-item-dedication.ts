@@ -11,7 +11,7 @@
 export interface OrderItemDedication {
   id: string;
   type: OrderItemDedicationType;
-  subType?: OrderItemDedicationSubType | null;
+  subType?: OrderItemDedicationSubType;
   recipient: OrderItemDedicationRecipient;
   from?: string;
   to: string;

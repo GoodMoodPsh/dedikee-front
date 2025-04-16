@@ -1,5 +1,5 @@
 import { Injectable, Signal, signal, WritableSignal } from '@angular/core';
-import { Dedication } from '../models/dedication';
+import { Dedication } from '../models/api';
 
 @Injectable({
   providedIn: 'root',

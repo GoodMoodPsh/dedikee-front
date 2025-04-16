@@ -1,4 +1,4 @@
-import { Dedication } from './dedication';
+import { Dedication } from './api';
 
 export enum BasketItemType {
   dedication = 'DEDICATION',

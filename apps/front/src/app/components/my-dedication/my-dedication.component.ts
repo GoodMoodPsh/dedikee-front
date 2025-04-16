@@ -2,6 +2,7 @@ import { CommonModule, DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   inject,
   input,
@@ -24,6 +25,7 @@ import {
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { filter, pairwise } from 'rxjs';
+import { DEDICATION_PRICES } from '../../constants/dedications';
 import {
   DEDICATION_TYPE_LABEL_VALUES,
   RECIPIENT_LABEL_VALUES,
@@ -34,10 +36,11 @@ import {
 } from '../../functions/form';
 import {
   Dedication,
+  DedicationPrice,
   DedicationRecipient,
   DedicationSubType,
   DedicationType,
-} from '../../models/dedication';
+} from '../../models/api';
 import { LabelValue } from '../../models/label-value';
 import { BasketService } from '../../services/basket.service';
 import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
@@ -87,10 +90,6 @@ const SUB_TYPES_LABEL_VALUES_BY_TYPE: Record<string, LabelValue[]> = {
   [DedicationType.encouragement]: ENCOURAGEMENT_SUB_TYPES_LABEL_VALUES,
 };
 
-const STANDARD_PRICE = 30;
-const OPTION_PRICE = 20;
-const PREMIUM_PRICE = 90;
-
 @Component({
   selector: 'app-my-dedication',
   standalone: true,
@@ -139,8 +138,14 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     RECIPIENT_LABEL_VALUES
   );
 
-  price: WritableSignal<number> = signal(STANDARD_PRICE);
-  customizationPrice: Signal<number> = signal(OPTION_PRICE);
+  dedicationPrice: WritableSignal<DedicationPrice> = signal(
+    DedicationPrice.standard
+  );
+  price = computed(() => DEDICATION_PRICES[this.dedicationPrice()]);
+  customizationPrice: Signal<number> = signal(
+    DEDICATION_PRICES[DedicationPrice.withOptions] -
+      DEDICATION_PRICES[DedicationPrice.withOptions]
+  );
   subTypeOptions: WritableSignal<LabelValue[]> = signal([]);
 
   ngOnInit(): void {
@@ -161,7 +166,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
         from,
         to,
         complementaryInformation,
-        customization: price === STANDARD_PRICE + OPTION_PRICE,
+        customization: price === DedicationPrice.withOptions,
         age,
       });
     }
@@ -184,8 +189,8 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((isCustomizationEnabled) => {
         const price = isCustomizationEnabled
-          ? STANDARD_PRICE + OPTION_PRICE
-          : STANDARD_PRICE;
+          ? DedicationPrice.withOptions
+          : DedicationPrice.standard;
 
         if (!isCustomizationEnabled && !this.form.controls.subType.value) {
           this.form.controls.complementaryInformation.reset();
@@ -194,7 +199,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
         this.setComplementaryInformationValidators(
           isCustomizationEnabled as boolean
         );
-        this.price.set(price);
+        this.dedicationPrice.set(price);
       });
 
     valueChangesWithInitial(this.form.controls.type)
@@ -235,10 +240,10 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
         updateValidators(this.form.controls.subType, subTypeValidators);
 
         if (subTypeLabelValues.length) {
-          this.price.set(PREMIUM_PRICE);
+          this.dedicationPrice.set(DedicationPrice.premium);
           this.setComplementaryInformationValidators(true);
         } else {
-          this.price.set(STANDARD_PRICE);
+          this.dedicationPrice.set(DedicationPrice.standard);
 
           if (this.form.controls.complementaryInformation.value) {
             this.form.controls.customization.setValue(true);
@@ -267,7 +272,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       from,
       to,
       complementaryInformation,
-      price: this.price(),
+      price: this.dedicationPrice(),
       age,
     };
     this.basketService.putDedicationIntoBasket(dedication as Dedication);

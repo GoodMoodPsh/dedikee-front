@@ -1,4 +1,4 @@
-import { DedicationRecipient, DedicationType } from '../models/dedication';
+import { DedicationRecipient, DedicationType } from '../models/api';
 import { LabelValue } from '../models/label-value';
 
 export const DEDICATION_TYPE_LABEL_VALUES: LabelValue<DedicationType>[] = [

@@ -11,7 +11,7 @@
 export interface Dedication {
   id: string;
   type: DedicationType;
-  subType?: DedicationSubType | null;
+  subType?: DedicationSubType;
   recipient: DedicationRecipient;
   from?: string;
   to: string;

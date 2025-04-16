@@ -11,7 +11,7 @@ import {
   EMO_LABEL_BY_DEDICATION_TYPE,
   EMO_LABEL_BY_RECIPIENT,
 } from '../../constants/emo-labels';
-import { Dedication } from '../../models/dedication';
+import { Dedication } from '../../models/api';
 import { EmoLabelType } from '../../models/emo-label';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
 

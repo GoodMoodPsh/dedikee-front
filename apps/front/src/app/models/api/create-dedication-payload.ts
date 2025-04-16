@@ -10,7 +10,7 @@
 
 export interface CreateDedicationPayload {
   type: CreateDedicationPayloadType;
-  subType?: CreateDedicationPayloadSubType | null;
+  subType?: CreateDedicationPayloadSubType;
   recipient: CreateDedicationPayloadRecipient;
   from?: string;
   to: string;
