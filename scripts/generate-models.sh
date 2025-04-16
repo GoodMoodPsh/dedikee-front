@@ -7,6 +7,6 @@ OUTPUT_PATH="apps/front/src/app/models/api"
 
 rm -rf $GENERATOR_OUTPUT_PATH
 rm -rf $OUTPUT_PATH
-yarn openapi-generator-cli generate -g typescript-angular -i $SWAGGER_SPEC_INPUT -o $GENERATOR_OUTPUT_PATH --additional-properties=supportsES6=true,fileNaming=kebab-case,enumNameSuffix=,stringEnums=true
+yarn openapi-generator-cli generate -g typescript-angular -i $SWAGGER_SPEC_INPUT -o $GENERATOR_OUTPUT_PATH --additional-properties=supportsES6=true,fileNaming=kebab-case,enumNameSuffix=,stringEnums=true,enumPropertyNaming=camelCase
 cp -R $MODELS_PATH $OUTPUT_PATH
 mv "$OUTPUT_PATH/models.ts" "$OUTPUT_PATH/index.ts"

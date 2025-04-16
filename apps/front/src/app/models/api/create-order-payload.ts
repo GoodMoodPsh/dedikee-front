@@ -7,7 +7,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { CreateOrderPayloadItemsInner } from './create-order-payload-items-inner';
 
-export interface PostSubscribeToNewsletterHandlerRequest {
-  email: string;
+export interface CreateOrderPayload {
+  items: Array<CreateOrderPayloadItemsInner>;
 }
