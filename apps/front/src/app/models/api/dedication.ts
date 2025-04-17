@@ -11,12 +11,12 @@
 export interface Dedication {
   id: string;
   type: DedicationType;
-  subType?: DedicationSubType;
+  subType?: DedicationSubType | null;
   recipient: DedicationRecipient;
-  from?: string;
+  from?: string | null;
   to: string;
-  complementaryInformation?: string;
-  age?: number;
+  complementaryInformation?: string | null;
+  age?: number | null;
   createdAt: string;
   price: DedicationPrice;
 }

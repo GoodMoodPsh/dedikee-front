@@ -11,6 +11,6 @@
     class="form-label-hint text-end character-count"
     [ngClass]="{ 'text-danger': control().hasError('maxlength') }"
   >
-    caractères ({{ control().value.length }} / {{ maxLength() }})
+    caractères ({{ control().value?.length || 0 }} / {{ maxLength() }})
   </div>
 }

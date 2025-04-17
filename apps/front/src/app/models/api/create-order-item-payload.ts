@@ -12,7 +12,7 @@ import { CreateDedicationPayload } from './create-dedication-payload';
 export interface CreateOrderItemPayload {
   type: CreateOrderItemPayloadType;
   quantity: number;
-  dedication: CreateDedicationPayload;
+  dedication?: CreateDedicationPayload;
 }
 export enum CreateOrderItemPayloadType {
   dedication = 'DEDICATION',

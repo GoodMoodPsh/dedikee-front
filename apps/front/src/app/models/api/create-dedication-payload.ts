@@ -10,12 +10,12 @@
 
 export interface CreateDedicationPayload {
   type: CreateDedicationPayloadType;
-  subType?: CreateDedicationPayloadSubType;
+  subType?: CreateDedicationPayloadSubType | null;
   recipient: CreateDedicationPayloadRecipient;
-  from?: string;
+  from?: string | null;
   to: string;
-  complementaryInformation?: string;
-  age?: number;
+  complementaryInformation?: string | null;
+  age?: number | null;
 }
 export enum CreateDedicationPayloadType {
   birthday = 'BIRTHDAY',

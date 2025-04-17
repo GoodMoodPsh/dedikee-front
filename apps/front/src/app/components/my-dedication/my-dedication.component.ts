@@ -51,16 +51,16 @@ import { BasketSvgComponent } from '../svg/basket-svg.component';
 import { TextareaComponent } from '../textarea/textarea.component';
 
 interface DedicationForm {
-  type: FormControl<DedicationType>;
-  subType: FormControl<DedicationSubType>;
-  recipient: FormControl<DedicationRecipient>;
-  from: FormControl<string>;
-  to: FormControl<string>;
-  complementaryInformation: FormControl<string>;
-  cgv: FormControl<boolean>;
-  convention: FormControl<boolean>;
-  customization: FormControl<boolean>;
-  age: FormControl<number>;
+  type: FormControl<DedicationType | null>;
+  subType: FormControl<DedicationSubType | null>;
+  recipient: FormControl<DedicationRecipient | null>;
+  from: FormControl<string | null>;
+  to: FormControl<string | null>;
+  complementaryInformation: FormControl<string | null>;
+  cgv: FormControl<boolean | null>;
+  convention: FormControl<boolean | null>;
+  customization: FormControl<boolean | null>;
+  age: FormControl<number | null>;
 }
 
 const GOOD_NEWS_SUB_TYPES_LABEL_VALUES: LabelValue[] = [
@@ -117,7 +117,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
 
   dedication: InputSignal<Dedication | undefined> = input();
 
-  form: FormGroup<DedicationForm> = this.fb.nonNullable.group({
+  form: FormGroup<DedicationForm> = this.fb.group({
     type: [null as unknown as DedicationType, Validators.required],
     subType: [null as unknown as DedicationSubType],
     recipient: [DedicationRecipient.relative, Validators.required],
@@ -277,7 +277,9 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     };
     this.basketService.putDedicationIntoBasket(dedication as Dedication);
 
-    this.form.reset();
+    this.form.reset({
+      recipient: DedicationRecipient.relative,
+    });
     this.router.navigate(['ma-dedikee']);
     this.toastrService.success(
       '',
