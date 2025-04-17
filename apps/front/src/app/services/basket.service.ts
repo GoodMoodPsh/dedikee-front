@@ -9,8 +9,7 @@ import {
 import { nanoid } from 'nanoid';
 import { DEDICATION_PRICES } from '../constants/dedications';
 import { groupById } from '../functions/object';
-import { Dedication } from '../models/api';
-import { BasketItem, BasketItemType } from '../models/basket';
+import { Dedication, OrderItem, OrderItemType } from '../models/api';
 import { DedicationService } from './dedication.service';
 
 @Injectable({
@@ -18,13 +17,13 @@ import { DedicationService } from './dedication.service';
 })
 export class BasketService {
   private dedicationService = inject(DedicationService);
-  private writableItems: WritableSignal<BasketItem[]> = signal([]);
+  private writableItems: WritableSignal<OrderItem[]> = signal([]);
 
   isBasketFilled: Signal<boolean> = computed(
     () => !!this.writableItems().length
   );
 
-  items: Signal<BasketItem[]> = computed(() => {
+  items: Signal<OrderItem[]> = computed(() => {
     const items = this.writableItems();
     const dedications = this.dedicationService.dedications();
     const dedicationsById = groupById(dedications);
@@ -44,7 +43,7 @@ export class BasketService {
     });
   });
 
-  add(item: BasketItem): void {
+  add(item: OrderItem): void {
     this.writableItems.set([...this.writableItems(), item]);
   }
 
@@ -60,14 +59,14 @@ export class BasketService {
     const dedicationId = nanoid();
     const item = {
       id: nanoid(),
-      type: BasketItemType.dedication,
+      type: OrderItemType.dedication,
       quantity: 1,
       dedication: { id: dedicationId },
       unitPrice: DEDICATION_PRICES[dedication.price],
     };
 
     this.dedicationService.addDedication({ ...dedication, id: dedicationId });
-    this.add(item);
+    this.add(item as OrderItem);
   }
 
   private updateDedicationInBasket(dedication: Dedication): void {

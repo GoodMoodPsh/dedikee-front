@@ -7,14 +7,14 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { OrderItemDedication } from './order-item-dedication';
+import { Dedication } from './dedication';
 
 export interface OrderItem {
   id: string;
   type: OrderItemType;
   quantity: number;
-  price: number;
-  dedication?: OrderItemDedication;
+  unitPrice: number;
+  dedication?: Dedication;
   createdAt: string;
 }
 export enum OrderItemType {

@@ -14,7 +14,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { debounceTime, fromEvent, map, startWith } from 'rxjs';
 import { EXPAND_COLLAPSE_ANIMATION } from '../../constants/animations';
-import { BasketItem } from '../../models/basket';
+import { OrderItem } from '../../models/api';
 import { PricePipe } from '../../pipes/price.pipe';
 import { BasketService } from '../../services/basket.service';
 import { BasketDedikeeContentComponent } from '../basket-dedikee-content/basket-dedikee-content.component';
@@ -63,7 +63,7 @@ export class BasketRecapComponent {
   totalPriceExcludingTaxes: Signal<number> = computed(
     () => this.totalPrice() / 1.2
   );
-  items: Signal<BasketItem[]> = this.basketService.items;
+  items: Signal<OrderItem[]> = this.basketService.items;
 
   private windowWidth: Signal<number | undefined> = toSignal(
     fromEvent(window, 'resize').pipe(

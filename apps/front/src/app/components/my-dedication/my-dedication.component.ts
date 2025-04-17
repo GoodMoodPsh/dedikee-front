@@ -144,7 +144,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   price = computed(() => DEDICATION_PRICES[this.dedicationPrice()]);
   customizationPrice: Signal<number> = signal(
     DEDICATION_PRICES[DedicationPrice.withOptions] -
-      DEDICATION_PRICES[DedicationPrice.withOptions]
+      DEDICATION_PRICES[DedicationPrice.standard]
   );
   subTypeOptions: WritableSignal<LabelValue[]> = signal([]);
 

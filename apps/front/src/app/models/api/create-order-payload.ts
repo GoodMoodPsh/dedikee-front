@@ -7,8 +7,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { CreateOrderPayloadItemsInner } from './create-order-payload-items-inner';
+import { CreateOrderItemPayload } from './create-order-item-payload';
 
 export interface CreateOrderPayload {
-  items: Array<CreateOrderPayloadItemsInner>;
+  items: Array<CreateOrderItemPayload>;
 }

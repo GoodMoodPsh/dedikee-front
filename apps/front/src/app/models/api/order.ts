@@ -7,13 +7,13 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { OrderItemsInner } from './order-items-inner';
+import { OrderItem } from './order-item';
 
 export interface Order {
   id: string;
   createdAt: string;
   status: OrderStatus;
-  items: Array<OrderItemsInner>;
+  items: Array<OrderItem>;
 }
 export enum OrderStatus {
   created = 'CREATED',

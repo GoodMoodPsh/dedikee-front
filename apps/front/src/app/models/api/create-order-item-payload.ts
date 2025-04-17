@@ -7,12 +7,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { CreateOrderItemPayloadDedication } from './create-order-item-payload-dedication';
+import { CreateDedicationPayload } from './create-dedication-payload';
 
 export interface CreateOrderItemPayload {
   type: CreateOrderItemPayloadType;
   quantity: number;
-  dedication: CreateOrderItemPayloadDedication;
+  dedication: CreateDedicationPayload;
 }
 export enum CreateOrderItemPayloadType {
   dedication = 'DEDICATION',
