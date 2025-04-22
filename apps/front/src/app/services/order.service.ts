@@ -16,12 +16,18 @@ export class OrderService {
   private readonly basketService = inject(BasketService);
   private readonly orderApiService = inject(OrderApiService);
 
+  private orderId = '';
+
   fetchPaymentKey(): Promise<string> {
-    // TODO: fetch payment key
-    // next key pi_3RDfJvE9qlmL6Zbj1uZWhoOz_secret_U15ncBY6wQ7YCDjtKLiiiW3LH
-    return Promise.resolve(
-      'pi_3RDXoxE9qlmL6Zbj1kGlqjAN_secret_DSL4C1m8eTXdKpbT8kJVOJxD5'
-    );
+    if (!this.orderId) {
+      throw new Error('Order id must be provided');
+    }
+
+    return this.orderApiService.fetchPaymentKey(this.orderId);
+  }
+
+  get hasOrderId(): boolean {
+    return !!this.orderId;
   }
 
   async createOrder() {
@@ -36,6 +42,7 @@ export class OrderService {
 
     const createdOrder = await this.orderApiService.createOrder(payload);
 
+    this.orderId = createdOrder.id;
     console.log('createdOrder', createdOrder);
   }
 }

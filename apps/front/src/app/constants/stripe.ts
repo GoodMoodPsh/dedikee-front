@@ -56,10 +56,11 @@ export const STRIPE_APPEARANCE: Appearance = {
       fill: 'white',
     },
     '.RadioIconOuter--checked': {
-      stroke: colorPrimary,
+      stroke: '#171717',
+      strokeWidth: '8px',
     },
     '.RadioIconInner': {
-      r: '20',
+      r: '25',
       fill: colorPrimary,
     },
   },

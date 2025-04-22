@@ -16,4 +16,12 @@ export class OrderApiService {
       this.httpClient.post<Order>(`${this.baseUrl}`, payload)
     );
   }
+
+  fetchPaymentKey(orderId: string): Promise<string> {
+    return lastValueFrom(
+      this.httpClient.get(`${this.baseUrl}/${orderId}/payment-key`, {
+        responseType: 'text',
+      })
+    );
+  }
 }

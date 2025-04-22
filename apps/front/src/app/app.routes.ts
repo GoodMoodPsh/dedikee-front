@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Route, Router } from '@angular/router';
 import { loadStripe } from '@stripe/stripe-js/pure/index';
 import { environment } from '../environments/environment';
+import { paymentGuard } from './guards/payment.guard';
 import { DedicationService } from './services/dedication.service';
 import { OrderService } from './services/order.service';
 
@@ -68,6 +69,7 @@ export const appRoutes: Route[] = [
       },
       {
         path: 'paiement',
+        canActivate: [paymentGuard],
         loadComponent: () =>
           import('./components/tunnel-payment/tunnel-payment.component').then(
             (m) => m.TunnelPaymentComponent
