@@ -32,4 +32,10 @@ export class DedicationService {
       )
     );
   }
+
+  delete(id: string): void {
+    this.writableDedications.set(
+      this.writableDedications().filter((dedication) => dedication.id !== id)
+    );
+  }
 }

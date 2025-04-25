@@ -1,0 +1,35 @@
+<div class="modal-header d-flex justify-content-end">
+  <button type="button" class="btn btn-dark btn-rounded" (click)="close()">
+    <app-close-svg />
+  </button>
+</div>
+
+<div class="modal-body">
+  <h3 class="surtitle-medium text-grey">Panier</h3>
+  <h2 class="h2">êtes vous sûr de vouloir supprimer cet article ?</h2>
+
+  @if (item()?.dedication) {
+    <div class="flat-card p-1_5 my-2_5">
+      <div class="h5_6 mb-1">Ma Dedikee</div>
+      <app-basket-dedikee-content [dedication]="$any(item()?.dedication)" />
+      <div class="h6 mt-1 mb-0">{{ $any(item()?.unitPrice) | appPrice }}</div>
+    </div>
+  }
+
+  <div class="d-flex flex-column flex-md-row justify-content-md-end">
+    <button
+      class="btn btn-primary text-uppercase d-flex align-items-center justify-content-center order-md-1"
+      (click)="delete()"
+    >
+      <span class="me-0_75">Supprimer</span>
+      <app-trash-svg color="#171717" />
+    </button>
+
+    <button
+      class="btn btn-outline-dark text-uppercase mt-1 mt-md-0 me-md-1 order-md-0"
+      (click)="close()"
+    >
+      Annuler
+    </button>
+  </div>
+</div>

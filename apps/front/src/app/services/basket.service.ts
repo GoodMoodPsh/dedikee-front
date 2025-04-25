@@ -55,6 +55,20 @@ export class BasketService {
     }
   }
 
+  deleteItem(id: string): void {
+    const item = this.writableItems().find(
+      (item) => item.id === id
+    ) as OrderItem;
+
+    if (item.dedication) {
+      this.dedicationService.delete(item.dedication.id);
+    }
+
+    this.writableItems.set(
+      this.writableItems().filter((item) => item.id !== id)
+    );
+  }
+
   private addDedicationIntoBasket(dedication: Dedication): void {
     const dedicationId = nanoid();
     const item = {

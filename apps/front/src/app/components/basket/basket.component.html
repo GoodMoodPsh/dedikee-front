@@ -31,11 +31,16 @@
               <a
                 class="bold-link mx-lg-2_5"
                 [routerLink]="['/', 'ma-dedikee', basketItem.dedication.id]"
-                >Modifier</a
               >
+                Modifier
+              </a>
 
-              <button type="button" class="btn btn-dark btn-rounded">
-                <img src="/images/svg/trash.svg" alt="delete" />
+              <button
+                type="button"
+                class="btn btn-dark btn-rounded"
+                (click)="deleteItem(basketItem)"
+              >
+                <app-trash-svg />
               </button>
             </div>
           </div>

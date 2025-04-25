@@ -12,6 +12,7 @@ import {
   withComponentInputBinding,
   withInMemoryScrolling,
 } from '@angular/router';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { provideToastr } from 'ngx-toastr';
 import { appRoutes } from './app.routes';
 import { ToastComponent } from './components/toast/toast.component';
@@ -34,5 +35,6 @@ export const appConfig: ApplicationConfig = {
     }),
     { provide: LOCALE_ID, useValue: 'fr' },
     CurrencyPipe,
+    NgbActiveModal,
   ],
 };
