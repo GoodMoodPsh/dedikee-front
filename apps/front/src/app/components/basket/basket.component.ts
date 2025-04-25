@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 import { OrderItem } from '../../models/api';
 import { PricePipe } from '../../pipes/price.pipe';
 import { BasketService } from '../../services/basket.service';
@@ -46,6 +47,7 @@ export class BasketComponent implements OnInit, OnDestroy {
   private headerService: HeaderService = inject(HeaderService);
   private basketService: BasketService = inject(BasketService);
   private modalService = inject(ModalService);
+  private readonly toastrService = inject(ToastrService);
 
   basketItems = this.basketService.items;
 
@@ -73,6 +75,7 @@ export class BasketComponent implements OnInit, OnDestroy {
     modalRef.componentInstance.onDelete.subscribe(() => {
       this.basketService.deleteItem(item.id);
       modalRef.close();
+      this.toastrService.success('', 'Cet article a bien été supprimé');
     });
   }
 }
