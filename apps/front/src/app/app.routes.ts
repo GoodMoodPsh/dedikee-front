@@ -3,7 +3,7 @@ import { ActivatedRouteSnapshot, Route, Router } from '@angular/router';
 import { loadStripe } from '@stripe/stripe-js/pure/index';
 import { environment } from '../environments/environment';
 import { paymentGuard } from './guards/payment.guard';
-import { DedicationService } from './services/dedication.service';
+import { BasketService } from './services/basket.service';
 import { OrderService } from './services/order.service';
 
 export const appRoutes: Route[] = [
@@ -27,12 +27,12 @@ export const appRoutes: Route[] = [
       {
         path: ':id',
         resolve: {
-          dedication: (route: ActivatedRouteSnapshot) => {
-            const dedicationService = inject(DedicationService);
+          orderItem: (route: ActivatedRouteSnapshot) => {
+            const basketService = inject(BasketService);
             const router = inject(Router);
 
             try {
-              return dedicationService.get(route.params['id']);
+              return basketService.getOrderItemByDedication(route.params['id']);
             } catch {
               router.navigate(['/ma-dedikee']);
               return null;

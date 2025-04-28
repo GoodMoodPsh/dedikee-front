@@ -2,7 +2,26 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { CreateOrderPayload, Order } from '../models/api';
+import {
+  CreateOrderItemPayload,
+  CreateOrderPayload,
+  Order,
+  OrderItem,
+} from '../models/api';
+
+interface CreateOrderItemParams {
+  orderId: string;
+  orderItem: CreateOrderItemPayload;
+}
+
+interface UpdateOrderItemParams extends CreateOrderItemParams {
+  itemId: string;
+}
+
+interface DeleteOrderItemParams {
+  orderId: string;
+  itemId: string;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +33,37 @@ export class OrderApiService {
   createOrder(payload: CreateOrderPayload): Promise<Order> {
     return lastValueFrom(
       this.httpClient.post<Order>(`${this.baseUrl}`, payload)
+    );
+  }
+
+  createOrderItem({
+    orderId,
+    orderItem,
+  }: CreateOrderItemParams): Promise<OrderItem> {
+    return lastValueFrom(
+      this.httpClient.post<OrderItem>(
+        `${this.baseUrl}/${orderId}/items`,
+        orderItem
+      )
+    );
+  }
+
+  updateOrderItem({
+    orderId,
+    orderItem,
+    itemId,
+  }: UpdateOrderItemParams): Promise<OrderItem> {
+    return lastValueFrom(
+      this.httpClient.put<OrderItem>(
+        `${this.baseUrl}/${orderId}/items/${itemId}`,
+        orderItem
+      )
+    );
+  }
+
+  deleteOrderItem({ orderId, itemId }: DeleteOrderItemParams): Promise<void> {
+    return lastValueFrom(
+      this.httpClient.delete<void>(`${this.baseUrl}/${orderId}/items/${itemId}`)
     );
   }
 

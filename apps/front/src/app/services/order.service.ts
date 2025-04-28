@@ -1,15 +1,13 @@
 import { inject, Injectable } from '@angular/core';
 import {
-  CreateDedicationPayload,
-  CreateDedicationPayloadRecipient,
-  CreateDedicationPayloadSubType,
-  CreateDedicationPayloadType,
+  CreateOrderItemPayload,
   CreateOrderItemPayloadType,
   CreateOrderPayload,
-  Dedication,
 } from '../models/api';
 import { BasketService } from './basket.service';
 import { OrderApiService } from './order-api.service';
+
+type PutOrderItemPayload = CreateOrderItemPayload & { id?: string };
 
 @Injectable({ providedIn: 'root' })
 export class OrderService {
@@ -30,44 +28,67 @@ export class OrderService {
     return !!this.orderId;
   }
 
-  async createOrder() {
-    const basketItems = this.basketService.items();
+  private async createOrder(orderItem: PutOrderItemPayload): Promise<void> {
+    const { type, quantity, dedication } = orderItem;
     const payload: CreateOrderPayload = {
-      items: basketItems.map(({ type, quantity, dedication }) => ({
-        type: type as unknown as CreateOrderItemPayloadType,
-        quantity,
-        dedication: dedicationToCreateDedication(dedication),
-      })),
+      items: [
+        {
+          type: type as unknown as CreateOrderItemPayloadType,
+          quantity,
+          dedication,
+        },
+      ],
     };
 
     const createdOrder = await this.orderApiService.createOrder(payload);
+    const { items } = createdOrder;
+
+    this.basketService.add(items[0]);
 
     this.orderId = createdOrder.id;
-    console.log('createdOrder', createdOrder);
-  }
-}
-
-function dedicationToCreateDedication(
-  dedication?: Dedication
-): CreateDedicationPayload | undefined {
-  if (!dedication) {
-    return undefined;
   }
 
-  const {
-    id,
-    createdAt,
-    price,
-    type,
-    subType,
-    recipient,
-    ...remainingDedication
-  } = dedication;
+  private async updateOrderItem(
+    putOrderItemPayload: PutOrderItemPayload
+  ): Promise<void> {
+    const { id, ...orderItem } = putOrderItemPayload;
+    const updatedItem = await this.orderApiService.updateOrderItem({
+      orderId: this.orderId,
+      itemId: id as string,
+      orderItem,
+    });
 
-  return {
-    type: type as unknown as CreateDedicationPayloadType,
-    subType: subType as unknown as CreateDedicationPayloadSubType,
-    recipient: recipient as unknown as CreateDedicationPayloadRecipient,
-    ...remainingDedication,
-  };
+    this.basketService.update(updatedItem);
+  }
+
+  private async addOrderItem(
+    putOrderItemPayload: PutOrderItemPayload
+  ): Promise<void> {
+    const { id, ...orderItem } = putOrderItemPayload;
+    const addedItem = await this.orderApiService.createOrderItem({
+      orderId: this.orderId,
+      orderItem,
+    });
+    this.basketService.add(addedItem);
+  }
+
+  async putItemIntoOrder(
+    putOrderItemPayload: PutOrderItemPayload
+  ): Promise<void> {
+    if (!this.hasOrderId) {
+      await this.createOrder(putOrderItemPayload);
+    } else if (putOrderItemPayload.id) {
+      await this.updateOrderItem(putOrderItemPayload);
+    } else {
+      await this.addOrderItem(putOrderItemPayload);
+    }
+  }
+
+  async deleteOrderItem(itemId: string): Promise<void> {
+    await this.orderApiService.deleteOrderItem({
+      orderId: this.orderId,
+      itemId,
+    });
+    this.basketService.delete(itemId);
+  }
 }

@@ -35,14 +35,21 @@ import {
   valueChangesWithInitial,
 } from '../../functions/form';
 import {
+  CreateDedicationPayload,
+  CreateDedicationPayloadRecipient,
+  CreateDedicationPayloadSubType,
+  CreateDedicationPayloadType,
+  CreateOrderItemPayloadType,
   Dedication,
   DedicationPrice,
   DedicationRecipient,
   DedicationSubType,
   DedicationType,
+  OrderItem,
 } from '../../models/api';
 import { LabelValue } from '../../models/label-value';
 import { BasketService } from '../../services/basket.service';
+import { OrderService } from '../../services/order.service';
 import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
 import { DropdownComponent } from '../dropdown/dropdown.component';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
@@ -114,8 +121,9 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   private router: Router = inject(Router);
   private document = inject(DOCUMENT);
   private toastrService = inject(ToastrService);
+  private orderService: OrderService = inject(OrderService);
 
-  dedication: InputSignal<Dedication | undefined> = input();
+  orderItem: InputSignal<OrderItem | undefined> = input();
 
   form: FormGroup<DedicationForm> = this.fb.group({
     type: [null as unknown as DedicationType, Validators.required],
@@ -151,11 +159,11 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.document.body.classList.add('bg-smoke');
 
-    const dedication = this.dedication();
+    const orderItem = this.orderItem();
 
-    if (dedication) {
+    if (orderItem) {
       const { type, subType, from, to, complementaryInformation, price, age } =
-        dedication;
+        orderItem.dedication as Dedication;
 
       this.isBirthday.set(type === DedicationType.birthday);
 
@@ -254,7 +262,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       });
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     const {
       type,
       recipient,
@@ -265,17 +273,24 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       subType,
     } = this.form.value;
     const dedication = {
-      id: this.dedication()?.id ?? '',
-      type,
-      subType,
-      recipient,
+      type: type as unknown as CreateDedicationPayloadType,
+      subType: subType as unknown as CreateDedicationPayloadSubType,
+      recipient: recipient as unknown as CreateDedicationPayloadRecipient,
       from,
       to,
       complementaryInformation,
       price: this.dedicationPrice(),
       age,
+    } as CreateDedicationPayload;
+
+    const orderItem = {
+      id: this.orderItem()?.id ?? '',
+      type: CreateOrderItemPayloadType.dedication,
+      quantity: 1,
+      dedication,
     };
-    this.basketService.putDedicationIntoBasket(dedication as Dedication);
+
+    await this.orderService.putItemIntoOrder(orderItem);
 
     this.form.reset({
       recipient: DedicationRecipient.relative,

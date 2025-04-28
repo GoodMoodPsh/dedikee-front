@@ -16,7 +16,6 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
-import { OrderService } from '../../services/order.service';
 import { FormLabelComponent } from '../form-label/form-label.component';
 
 interface InformationForm {
@@ -48,7 +47,6 @@ export class TunnelInformationComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
-  private readonly orderService = inject(OrderService);
 
   form: FormGroup<InformationForm> = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -92,7 +90,6 @@ export class TunnelInformationComponent implements OnInit {
   }
 
   async onSubmit(): Promise<void> {
-    await this.orderService.createOrder();
     console.log(this.form.getRawValue());
     this.router.navigate(['/ma-commande', 'paiement']);
   }

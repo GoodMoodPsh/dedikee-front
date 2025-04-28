@@ -14,6 +14,7 @@ import { PricePipe } from '../../pipes/price.pipe';
 import { BasketService } from '../../services/basket.service';
 import { HeaderService } from '../../services/header.service';
 import { ModalService } from '../../services/modal.service';
+import { OrderService } from '../../services/order.service';
 import { BasketDedikeeContentComponent } from '../basket-dedikee-content/basket-dedikee-content.component';
 import { BasketRecapComponent } from '../basket-recap/basket-recap.component';
 import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
@@ -48,6 +49,7 @@ export class BasketComponent implements OnInit, OnDestroy {
   private basketService: BasketService = inject(BasketService);
   private modalService = inject(ModalService);
   private readonly toastrService = inject(ToastrService);
+  private readonly orderService = inject(OrderService);
 
   basketItems = this.basketService.items;
 
@@ -73,7 +75,7 @@ export class BasketComponent implements OnInit, OnDestroy {
     });
 
     modalRef.componentInstance.onDelete.subscribe(() => {
-      this.basketService.deleteItem(item.id);
+      this.orderService.deleteOrderItem(item.id);
       modalRef.close();
       this.toastrService.success('', 'Cet article a bien été supprimé');
     });
