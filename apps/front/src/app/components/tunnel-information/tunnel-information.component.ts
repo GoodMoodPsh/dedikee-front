@@ -16,6 +16,9 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
+import { valueChangesWithInitial } from '../../functions/form';
+import { BillingInformation } from '../../models/api';
+import { OrderService } from '../../services/order.service';
 import { FormLabelComponent } from '../form-label/form-label.component';
 
 interface InformationForm {
@@ -24,14 +27,14 @@ interface InformationForm {
   recipientEmail: FormControl<string | null>;
   firstName: FormControl<string | null>;
   lastName: FormControl<string | null>;
-  company: FormControl<string | null>;
-  address: FormControl<string | null>;
-  complementaryAddress: FormControl<string | null>;
-  zipCode: FormControl<string | null>;
+  companyName: FormControl<string | null>;
+  addressLine1: FormControl<string | null>;
+  addressLine2: FormControl<string | null>;
+  postalCode: FormControl<string | null>;
   city: FormControl<string | null>;
-  country: FormControl<string | null>;
+  countryCode: FormControl<string | null>;
   phoneNumber: FormControl<string | null>;
-  subscribeToMail: FormControl<boolean | null>;
+  subscribeToNewsletter: FormControl<boolean | null>;
   subscribeToSms: FormControl<boolean | null>;
 }
 
@@ -47,6 +50,7 @@ export class TunnelInformationComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
+  private readonly orderService = inject(OrderService);
 
   form: FormGroup<InformationForm> = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -54,19 +58,30 @@ export class TunnelInformationComponent implements OnInit {
     recipientEmail: ['', [Validators.required, Validators.email]],
     firstName: ['', [Validators.required]],
     lastName: ['', [Validators.required]],
-    company: [''],
-    address: ['', [Validators.required]],
-    complementaryAddress: [''],
-    zipCode: ['', [Validators.required]],
+    companyName: [''],
+    addressLine1: ['', [Validators.required]],
+    addressLine2: [''],
+    postalCode: ['', [Validators.required]],
     city: ['', [Validators.required]],
-    country: ['', [Validators.required]],
+    countryCode: ['', [Validators.required]],
     phoneNumber: [''],
-    subscribeToMail: [false],
+    subscribeToNewsletter: [false],
     subscribeToSms: [false],
   });
 
   ngOnInit(): void {
-    this.form.controls.sameEmailAddress.valueChanges
+    const currentBillingInformation = this.orderService.billingInformation;
+
+    if (currentBillingInformation) {
+      this.form.patchValue({
+        ...currentBillingInformation,
+        sameEmailAddress:
+          currentBillingInformation.email ===
+          currentBillingInformation.recipientEmail,
+      });
+    }
+
+    valueChangesWithInitial(this.form.controls.sameEmailAddress)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((sameEmailAddress) => {
         if (sameEmailAddress) {
@@ -90,7 +105,26 @@ export class TunnelInformationComponent implements OnInit {
   }
 
   async onSubmit(): Promise<void> {
-    console.log(this.form.getRawValue());
-    this.router.navigate(['/ma-commande', 'paiement']);
+    const { sameEmailAddress, ...createBillingInformationPayload } =
+      this.form.getRawValue();
+
+    const shouldSaveBillingInformation =
+      !this.orderService.billingInformation ||
+      Object.entries(createBillingInformationPayload).some(
+        ([key, value]) =>
+          value !==
+          this.orderService.billingInformation?.[
+            key as keyof BillingInformation
+          ]
+      );
+
+    if (shouldSaveBillingInformation) {
+      await this.orderService.saveBillingInformation({
+        id: this.orderService.billingInformation?.id as string,
+        ...createBillingInformationPayload,
+      } as BillingInformation);
+    }
+
+    await this.router.navigate(['/ma-commande', 'paiement']);
   }
 }

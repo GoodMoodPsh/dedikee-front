@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import {
+  BillingInformation,
   CreateOrderItemPayload,
   CreateOrderItemPayloadType,
   CreateOrderPayload,
@@ -15,6 +16,7 @@ export class OrderService {
   private readonly orderApiService = inject(OrderApiService);
 
   private orderId = '';
+  private savedBillingInformation?: BillingInformation;
 
   fetchPaymentKey(): Promise<string> {
     if (!this.orderId) {
@@ -26,6 +28,10 @@ export class OrderService {
 
   get hasOrderId(): boolean {
     return !!this.orderId;
+  }
+
+  get billingInformation(): BillingInformation | undefined {
+    return this.savedBillingInformation;
   }
 
   private async createOrder(orderItem: PutOrderItemPayload): Promise<void> {
@@ -90,5 +96,29 @@ export class OrderService {
       itemId,
     });
     this.basketService.delete(itemId);
+  }
+
+  async saveBillingInformation(
+    billingInformation: BillingInformation
+  ): Promise<void> {
+    let savedBillingInformation;
+    const { id, ...payload } = billingInformation;
+
+    if (id) {
+      savedBillingInformation =
+        await this.orderApiService.updateBillingInformation({
+          orderId: this.orderId,
+          id,
+          billingInformation: payload,
+        });
+    } else {
+      savedBillingInformation =
+        await this.orderApiService.createBillingInformation({
+          orderId: this.orderId,
+          billingInformation: payload,
+        });
+    }
+
+    this.savedBillingInformation = savedBillingInformation;
   }
 }

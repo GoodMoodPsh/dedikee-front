@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Route, Router } from '@angular/router';
 import { loadStripe } from '@stripe/stripe-js/pure/index';
 import { environment } from '../environments/environment';
-import { paymentGuard } from './guards/payment.guard';
+import { availableOrderGuard } from './guards/available-order.guard';
 import { BasketService } from './services/basket.service';
 import { OrderService } from './services/order.service';
 
@@ -62,6 +62,7 @@ export const appRoutes: Route[] = [
     children: [
       {
         path: 'mes-informations',
+        canActivate: [availableOrderGuard],
         loadComponent: () =>
           import(
             './components/tunnel-information/tunnel-information.component'
@@ -69,7 +70,7 @@ export const appRoutes: Route[] = [
       },
       {
         path: 'paiement',
-        canActivate: [paymentGuard],
+        canActivate: [availableOrderGuard],
         loadComponent: () =>
           import('./components/tunnel-payment/tunnel-payment.component').then(
             (m) => m.TunnelPaymentComponent

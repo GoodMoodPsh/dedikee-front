@@ -5,6 +5,7 @@
     <app-form-label label="adresse e-mail" />
     <input
       formControlName="email"
+      name="email"
       type="email"
       class="form-control"
       placeholder="mail@gmail.com"
@@ -27,6 +28,7 @@
     <app-form-label label="adresse e-mail du destinataire" />
     <input
       formControlName="recipientEmail"
+      name="recipientEmail"
       type="email"
       class="form-control"
       placeholder="mail@gmail.com"
@@ -39,6 +41,7 @@
     <app-form-label label="prénom(s)" />
     <input
       formControlName="firstName"
+      name="firstName"
       type="text"
       class="form-control"
       placeholder="Prénom"
@@ -49,6 +52,7 @@
     <app-form-label label="nom de famille" />
     <input
       formControlName="lastName"
+      name="lastName"
       type="text"
       class="form-control"
       placeholder="Nom"
@@ -58,7 +62,8 @@
   <div class="mb-1_5 mb-md-2_5">
     <app-form-label label="société" subLabel="Facultatif" />
     <input
-      formControlName="lastName"
+      formControlName="companyName"
+      name="companyName"
       type="text"
       class="form-control"
       placeholder="Nom de votre société"
@@ -68,7 +73,8 @@
   <div class="mb-1_5 mb-md-2_5">
     <app-form-label label="adresse postal" />
     <input
-      formControlName="address"
+      formControlName="addressLine1"
+      name="addressLine1"
       type="text"
       class="form-control"
       placeholder="Numéro et nom de la rue"
@@ -78,7 +84,8 @@
   <div class="mb-1_5 mb-md-2_5">
     <app-form-label label="informations complémentaires" />
     <input
-      formControlName="complementaryAddress"
+      formControlName="addressLine2"
+      name="addressLine2"
       type="text"
       class="form-control"
       placeholder="Appartement, suites, etc."
@@ -88,7 +95,8 @@
   <div class="mb-1_5 mb-md-2_5">
     <app-form-label label="code postal" />
     <input
-      formControlName="zipCode"
+      formControlName="postalCode"
+      name="postalCode"
       type="text"
       class="form-control"
       placeholder="NNNNN"
@@ -99,6 +107,7 @@
     <app-form-label label="Ville" />
     <input
       formControlName="city"
+      name="city"
       type="text"
       class="form-control"
       placeholder="Nom de la ville"
@@ -108,7 +117,8 @@
   <div class="mb-1_5 mb-md-2_5">
     <app-form-label label="pays / region" />
     <input
-      formControlName="country"
+      formControlName="countryCode"
+      name="countryCode"
       type="text"
       class="form-control"
       placeholder="Saisissez votre pays"
@@ -119,6 +129,7 @@
     <app-form-label label="téléphone" subLabel="Facultatif" />
     <input
       formControlName="phoneNumber"
+      name="phoneNumber"
       type="tel"
       class="form-control"
       placeholder="10 chiffres"
@@ -130,7 +141,7 @@
       type="checkbox"
       class="form-check-input me-1"
       id="sub-to-mail"
-      formControlName="subscribeToMail"
+      formControlName="subscribeToNewsletter"
     />
     <label class="form-check-label body-regular" for="sub-to-mail">
       Envoyez-moi des nouvelles et des offres par e-mail
@@ -156,6 +167,7 @@
       <button
         type="submit"
         class="btn btn-primary btn-sm text-uppercase w-100 mb-0_75"
+        [disabled]="form.invalid"
       >
         continuer vers le paiement
       </button>

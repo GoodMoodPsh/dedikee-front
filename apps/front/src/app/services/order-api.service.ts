@@ -3,6 +3,8 @@ import { inject, Injectable } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import {
+  BillingInformation,
+  CreateBillingInformationPayload,
   CreateOrderItemPayload,
   CreateOrderPayload,
   Order,
@@ -21,6 +23,16 @@ interface UpdateOrderItemParams extends CreateOrderItemParams {
 interface DeleteOrderItemParams {
   orderId: string;
   itemId: string;
+}
+
+interface CreateBillingInformationParams {
+  orderId: string;
+  billingInformation: CreateBillingInformationPayload;
+}
+
+interface UpdateBillingInformationParams
+  extends CreateBillingInformationParams {
+  id: string;
 }
 
 @Injectable({
@@ -64,6 +76,31 @@ export class OrderApiService {
   deleteOrderItem({ orderId, itemId }: DeleteOrderItemParams): Promise<void> {
     return lastValueFrom(
       this.httpClient.delete<void>(`${this.baseUrl}/${orderId}/items/${itemId}`)
+    );
+  }
+
+  createBillingInformation({
+    orderId,
+    billingInformation,
+  }: CreateBillingInformationParams): Promise<BillingInformation> {
+    return lastValueFrom(
+      this.httpClient.post<BillingInformation>(
+        `${this.baseUrl}/${orderId}/billing-information`,
+        billingInformation
+      )
+    );
+  }
+
+  updateBillingInformation({
+    id,
+    orderId,
+    billingInformation,
+  }: UpdateBillingInformationParams): Promise<BillingInformation> {
+    return lastValueFrom(
+      this.httpClient.put<BillingInformation>(
+        `${this.baseUrl}/${orderId}/billing-information/${id}`,
+        billingInformation
+      )
     );
   }
 
