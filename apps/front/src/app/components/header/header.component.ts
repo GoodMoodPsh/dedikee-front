@@ -16,7 +16,7 @@ import {
   signal,
   WritableSignal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
   NavigationSkipped,
   NavigationStart,
@@ -24,7 +24,9 @@ import {
   RouterLink,
   RouterLinkActive,
 } from '@angular/router';
-import { filter } from 'rxjs';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { distinctUntilChanged, filter, map } from 'rxjs';
+import { BLACK_COLOR, WHITE_COLOR } from '../../constants/colors';
 import { ThemeType } from '../../models/theme';
 import { BasketService } from '../../services/basket.service';
 import { NewsletterInputComponent } from '../newsletter-input/newsletter-input.component';
@@ -78,6 +80,7 @@ export class HeaderComponent implements OnInit {
   private readonly colorBlack: Signal<string>;
   private readonly colorWhite: Signal<string>;
   private readonly basketService: BasketService = inject(BasketService);
+  private readonly ngxUiLoaderService = inject(NgxUiLoaderService);
 
   svgColor: Signal<string> = computed(() => {
     return this.type() === 'dark' ? this.colorWhite() : this.colorBlack();
@@ -88,6 +91,12 @@ export class HeaderComponent implements OnInit {
     { label: 'Mon panier', path: 'mon-panier' },
   ]);
   isBasketFilled: Signal<boolean> = this.basketService.isBasketFilled;
+  isLoaderVisible: Signal<boolean | undefined> = toSignal(
+    this.ngxUiLoaderService.showForeground$.pipe(
+      map(({ isShow }) => isShow),
+      distinctUntilChanged()
+    )
+  );
 
   constructor(
     @Inject(DOCUMENT) private document: Document,
@@ -95,16 +104,14 @@ export class HeaderComponent implements OnInit {
     private router: Router,
     private destroyRef: DestroyRef
   ) {
-    this.colorBlack = signal(
-      getComputedStyle(this.document.body).getPropertyValue('--bs-black')
-    );
-    this.colorWhite = signal(
-      getComputedStyle(this.document.body).getPropertyValue('--bs-white')
-    );
+    this.colorBlack = signal(BLACK_COLOR);
+    this.colorWhite = signal(WHITE_COLOR);
 
     effect(() => {
       const isOpen = this.isMenuOpen();
-      this.document.body.style.overflow = isOpen ? 'hidden' : 'auto';
+      const isLoaderVisible = this.isLoaderVisible();
+      this.document.body.style.overflow =
+        isOpen || isLoaderVisible ? 'hidden' : 'auto';
     });
 
     effect(

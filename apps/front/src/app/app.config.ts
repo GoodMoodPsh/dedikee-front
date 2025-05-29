@@ -1,8 +1,12 @@
 import { CurrencyPipe, registerLocaleData } from '@angular/common';
-import { provideHttpClient } from '@angular/common/http';
+import {
+  provideHttpClient,
+  withInterceptorsFromDi,
+} from '@angular/common/http';
 import localeFr from '@angular/common/locales/fr';
 import {
   ApplicationConfig,
+  importProvidersFrom,
   LOCALE_ID,
   provideZoneChangeDetection,
 } from '@angular/core';
@@ -14,8 +18,15 @@ import {
 } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { provideToastr } from 'ngx-toastr';
+import {
+  NgxUiLoaderHttpModule,
+  NgxUiLoaderModule,
+  NgxUiLoaderRouterModule,
+  SPINNER,
+} from 'ngx-ui-loader';
 import { appRoutes } from './app.routes';
 import { ToastComponent } from './components/toast/toast.component';
+import { PRIMARY_COLOR } from './constants/colors';
 
 registerLocaleData(localeFr, 'fr');
 
@@ -27,7 +38,7 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       withComponentInputBinding()
     ),
-    provideHttpClient(),
+    provideHttpClient(withInterceptorsFromDi()),
     provideAnimations(),
     provideToastr({
       positionClass: 'toast-bottom-center',
@@ -36,5 +47,19 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useValue: 'fr' },
     CurrencyPipe,
     NgbActiveModal,
+    importProvidersFrom(
+      NgxUiLoaderModule.forRoot({
+        hasProgressBar: false,
+        fgsType: SPINNER.squareJellyBox,
+        fgsColor: PRIMARY_COLOR,
+        fastFadeOut: true,
+        delay: 300,
+      }),
+      NgxUiLoaderRouterModule,
+      NgxUiLoaderHttpModule.forRoot({
+        delay: 300,
+        showForeground: true,
+      })
+    ),
   ],
 };

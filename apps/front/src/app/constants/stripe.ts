@@ -1,14 +1,11 @@
 import { Appearance, CssFontSource, CustomFontSource } from '@stripe/stripe-js';
 import { StripePaymentElementOptions } from '@stripe/stripe-js/dist/stripe-js/elements/index';
-
-const colorPrimary = getComputedStyle(window.document.body).getPropertyValue(
-  '--bs-primary'
-);
+import { PRIMARY_COLOR } from './colors';
 
 export const STRIPE_APPEARANCE: Appearance = {
   theme: 'stripe',
   variables: {
-    colorPrimary,
+    colorPrimary: PRIMARY_COLOR,
     fontFamily: 'Sinkin Sans',
     fontSizeBase: '1rem',
     borderRadius: '0.5rem',
@@ -61,7 +58,7 @@ export const STRIPE_APPEARANCE: Appearance = {
     },
     '.RadioIconInner': {
       r: '25',
-      fill: colorPrimary,
+      fill: PRIMARY_COLOR,
     },
   },
 };

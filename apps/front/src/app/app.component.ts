@@ -8,6 +8,7 @@ import {
 import { RouterModule } from '@angular/router';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay';
+import { NgxUiLoaderModule } from 'ngx-ui-loader';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
 import { ThemeType } from './models/theme';
@@ -15,7 +16,7 @@ import { HeaderService } from './services/header.service';
 
 @Component({
   standalone: true,
-  imports: [RouterModule, FooterComponent, HeaderComponent],
+  imports: [RouterModule, FooterComponent, HeaderComponent, NgxUiLoaderModule],
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',

@@ -19,6 +19,7 @@ import {
   StripePaymentElementChangeEvent,
 } from '@stripe/stripe-js';
 import { ToastrService } from 'ngx-toastr';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { debounceTime, distinctUntilChanged, fromEvent, map } from 'rxjs';
 import {
   STRIPE_APPEARANCE,
@@ -36,6 +37,7 @@ import {
 export class TunnelPaymentComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly toastrService = inject(ToastrService);
+  private readonly ngxUiLoaderService = inject(NgxUiLoaderService);
 
   stripe: InputSignal<Stripe> = input.required();
   stripeClientSecret: InputSignal<string> = input.required();
@@ -77,7 +79,7 @@ export class TunnelPaymentComponent implements OnInit {
 
   async onSubmit(event: SubmitEvent): Promise<void> {
     event.preventDefault();
-    // todo: start loader
+    this.ngxUiLoaderService.start();
 
     const { error } = await this.stripe().confirmPayment({
       elements: this.elements,
@@ -89,6 +91,7 @@ export class TunnelPaymentComponent implements OnInit {
     });
 
     if (error) {
+      this.ngxUiLoaderService.stop();
       this.toastrService.error(error.message);
       console.log(error);
     }
