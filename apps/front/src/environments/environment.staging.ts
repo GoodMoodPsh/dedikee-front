@@ -1,6 +1,6 @@
 export const environment = {
   apiUrl: 'https://dedikee-back-staging.paola-501.workers.dev/api',
   stripe: {
-    key: '',
+    key: 'pk_test_51Ib7UVICodJYl6r548sN1lywdGdakZztopfKrjVNxFMD5z6OZiOiofjVhe0LkRAbHLQVW9mP85Kjo1sHi5KsM0cI00s9hsPIr0',
   },
 };
