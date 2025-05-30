@@ -52,6 +52,7 @@ export class TunnelPaymentComponent implements OnInit {
   }
 
   private initializeStripeForm() {
+    this.ngxUiLoaderService.start();
     this.elements = this.stripe().elements({
       appearance: STRIPE_APPEARANCE,
       fonts: STRIPE_FONTS,
@@ -64,6 +65,12 @@ export class TunnelPaymentComponent implements OnInit {
     );
 
     this.paymentElement.mount('#payment-element');
+
+    fromEvent(this.paymentElement, 'ready')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.ngxUiLoaderService.stop();
+      });
 
     fromEvent(this.paymentElement, 'change')
       .pipe(
