@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import {
   BillingInformation,
+  ConfirmationOrder,
   CreateOrderItemPayload,
   CreateOrderItemPayloadType,
   CreateOrderPayload,
@@ -32,6 +33,16 @@ export class OrderService {
 
   get billingInformation(): BillingInformation | undefined {
     return this.savedBillingInformation;
+  }
+
+  fetchConfirmationOrder(paymentId: string): Promise<ConfirmationOrder> {
+    return this.orderApiService.fetchConfirmationOrder(paymentId);
+  }
+
+  clear(): void {
+    this.orderId = '';
+    this.savedBillingInformation = undefined;
+    this.basketService.clear();
   }
 
   private async createOrder(orderItem: PutOrderItemPayload): Promise<void> {

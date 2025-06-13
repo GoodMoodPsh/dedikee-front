@@ -48,4 +48,8 @@ export class BasketService {
 
     return item;
   }
+
+  clear(): void {
+    this.writableItems.set([]);
+  }
 }

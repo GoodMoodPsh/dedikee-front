@@ -1,4 +1,6 @@
 export * from './billing-information';
+export * from './confirmation-order';
+export * from './confirmation-order-dedication';
 export * from './create-billing-information-payload';
 export * from './create-dedication-payload';
 export * from './create-order-item-payload';

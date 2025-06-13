@@ -1,1 +1,143 @@
-<p>payment-confirmed works!</p>
+<div class="congratulations-card-container mb-2_5">
+  <div class="card congratulations-card">
+    <img
+      class="congratulations-pp"
+      src="/images/webp/congratulations-pp.webp"
+      alt="Congratulations PP"
+    />
+
+    <div class="pt-3_75 px-1_5 pb-2_5 px-md-2_5">
+      <h2
+        class="h2 m-0 d-flex align-items-center flex-column gap-0_5 flex-md-row gap-md-1 justify-content-md-center"
+      >
+        <span>✨ 🥳</span>
+        <span>Félicitations !</span>
+        <span>✌️✨</span>
+      </h2>
+
+      <div class="h6 text-center mt-1 mb-0">
+        Je m’occupe de ta dedikee et je t’envoie ça dès que possible
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12 col-md-6 d-inline-flex">
+    <div
+      class="flat-card bg-black py-2_5 px-1_5 px-md-2_5 py-lg-3_75 text-center text-white flex-1 w-100"
+    >
+      <div class="mb-2">
+        <p class="h5 text-uppercase">Récap’</p>
+        <!--    TODO: add order number-->
+        <p class="body-small fw-semibold m-0">Commande n°(à configurer)</p>
+      </div>
+
+      <div class="mb-1_5">
+        <p class="h8 text-grey-1 mb-1 text-uppercase">Pour qui est la vidéo</p>
+
+        <div class="d-flex justify-content-center gap-1">
+          @for (dedication of firstDedications(); track $index) {
+            <div class="chip">
+              <app-emo-label
+                [name]="emoLabelByRecipient()[dedication.recipient]"
+              >
+                <span class="ms-0_75 h6 mb-0" #label
+                  >“{{ dedication.to }}”</span
+                >
+              </app-emo-label>
+            </div>
+          }
+
+          @if (additionalDedications().length) {
+            <div
+              class="h6 m-0 d-flex align-items-center justify-content-center bg-primary text-black additional-dedications"
+              [ngbTooltip]="additionalDedicationsTooltip"
+              placement="bottom"
+            >
+              +{{ additionalDedications().length }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="mb-1_5">
+        <p class="h8 text-grey-1 mb-1 text-uppercase">Elle sera envoyée à :</p>
+
+        <div class="d-flex justify-content-center">
+          <div class="chip">
+            <app-emo-label name="email">
+              <span class="ms-0_75 h6 mb-0" #label>{{
+                order().recipient
+              }}</span>
+            </app-emo-label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="h8 text-grey-1 mb-1 text-uppercase">Dans combien de temps</p>
+
+        <div class="d-flex justify-content-center">
+          <div class="chip">
+            <app-emo-label name="deliveryDelay">
+              <span class="ms-0_75 h6 mb-0" #label>d’ici 7 jours</span>
+            </app-emo-label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-6 d-inline-flex">
+    <div
+      class="flat-card pt-2_5 px-1_5 px-md-2_5 pt-lg-3_75 text-center mt-2_5 mt-md-0 bg-transparent flex-1 w-100"
+    >
+      <p class="h5 text-uppercase">Créer un compte</p>
+
+      <p class="body-regular mb-1_5">
+        Vous voulez commander d’autres Dedikee dans le futur ? Enregistrez vos
+        informations personnelles
+      </p>
+
+      <button class="btn btn-primary btn-sm text-uppercase mb-2_5" disabled>
+        Créer mon compte
+      </button>
+
+      <div>
+        <img
+          class="create-account-img"
+          src="/images/webp/create-my-account.webp"
+          alt="Create my account"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #additionalDedicationsTooltip>
+  <div>
+    @for (
+      additionalDedication of additionalDedications();
+      let last = $last;
+      track $index
+    ) {
+      <div>
+        <app-emo-label
+          [name]="emoLabelByRecipient()[additionalDedication.recipient]"
+        >
+          <span
+            class="ms-0_75 body-regular text-grey-3 mb-0 fw-semibold"
+            #label
+          >
+            Pour “{{ additionalDedication.to }}”
+          </span>
+        </app-emo-label>
+      </div>
+
+      @if (!last) {
+        <hr />
+      }
+    }
+  </div>
+</ng-template>

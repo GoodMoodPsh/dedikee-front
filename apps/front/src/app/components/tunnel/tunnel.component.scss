@@ -1,5 +1,12 @@
 @import '../../../styles/variables';
 
+.tunnel-container {
+  position: relative;
+  padding-bottom: 5rem;
+  margin-bottom: -5rem;
+  min-height: calc(100% + 5rem);
+}
+
 header {
   height: 7.5rem;
   position: relative;
@@ -16,11 +23,11 @@ header {
     background-repeat: no-repeat;
     background-size: cover;
     filter: brightness(50%);
-    z-index: -1;
   }
 
   a {
     height: 2.5rem;
+    z-index: 1;
   }
 }
 

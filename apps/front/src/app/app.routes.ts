@@ -86,6 +86,13 @@ export const appRoutes: Route[] = [
           import(
             './components/payment-confirmed/payment-confirmed.component'
           ).then((m) => m.PaymentConfirmedComponent),
+        resolve: {
+          order: (route: ActivatedRouteSnapshot) => {
+            const orderService = inject(OrderService);
+            const { payment_intent } = route.queryParams;
+            return orderService.fetchConfirmationOrder(payment_intent);
+          },
+        },
       },
     ],
   },

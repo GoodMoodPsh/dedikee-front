@@ -4,6 +4,7 @@ import { lastValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import {
   BillingInformation,
+  ConfirmationOrder,
   CreateBillingInformationPayload,
   CreateOrderItemPayload,
   CreateOrderPayload,
@@ -109,6 +110,17 @@ export class OrderApiService {
       this.httpClient.get(`${this.baseUrl}/${orderId}/payment-key`, {
         responseType: 'text',
       })
+    );
+  }
+
+  fetchConfirmationOrder(paymentId: string): Promise<ConfirmationOrder> {
+    return lastValueFrom(
+      this.httpClient.get<ConfirmationOrder>(
+        `${environment.apiUrl}/confirmation-order`,
+        {
+          params: { paymentId },
+        }
+      )
     );
   }
 }

@@ -32,6 +32,7 @@
 @import '../../../node_modules/bootstrap/scss/forms';
 @import '../../../node_modules/bootstrap/scss/card';
 @import '../../../node_modules/bootstrap/scss/modal';
+@import '../../../node_modules/bootstrap/scss/tooltip';
 
 // 7. Optionally include utilities API last to generate classes based on the Sass map in `_utilities.scss`
 @import '../../../node_modules/bootstrap/scss/utilities/api';
@@ -86,6 +87,10 @@
 
 .bg-smoke {
   background-color: $smoke;
+}
+
+.text-grey-1 {
+  color: $grey-1;
 }
 
 .text-grey-2 {
