@@ -10,6 +10,7 @@
 import { ConfirmationOrderDedication } from './confirmation-order-dedication';
 
 export interface ConfirmationOrder {
+  orderNumber: string;
   dedications: Array<ConfirmationOrderDedication>;
   recipient: string;
 }

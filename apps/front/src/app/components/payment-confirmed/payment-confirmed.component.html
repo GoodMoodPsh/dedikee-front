@@ -28,9 +28,13 @@
       class="flat-card bg-black py-2_5 px-1_5 px-md-2_5 py-lg-3_75 text-center text-white flex-1 w-100"
     >
       <div class="mb-2">
-        <p class="h5 text-uppercase">Récap’</p>
-        <!--    TODO: add order number-->
-        <p class="body-small fw-semibold m-0">Commande n°(à configurer)</p>
+        <p class="h5 text-uppercase m-0">Récap’</p>
+
+        @if (order().orderNumber) {
+          <p class="body-small fw-semibold mt-0_5 mb-0">
+            Commande n°{{ order().orderNumber }}
+          </p>
+        }
       </div>
 
       <div class="mb-1_5">
