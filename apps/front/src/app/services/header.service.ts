@@ -8,10 +8,12 @@ export class HeaderService {
   private type: WritableSignal<ThemeType> = signal('light');
   private scrollEffect: WritableSignal<boolean> = signal(false);
   private writableIsVisible: WritableSignal<boolean> = signal(true);
+  private writableIsMenuOpen: WritableSignal<boolean> = signal(false);
 
   headerType: Signal<ThemeType> = this.type.asReadonly();
   hasScrollEffect: Signal<boolean> = this.scrollEffect.asReadonly();
   isVisible: Signal<boolean> = this.writableIsVisible.asReadonly();
+  isMenuOpen: Signal<boolean> = this.writableIsMenuOpen.asReadonly();
 
   setHeaderType(headerType: ThemeType): void {
     this.type.set(headerType);
@@ -23,5 +25,9 @@ export class HeaderService {
 
   setIsVisible(isVisible: boolean): void {
     this.writableIsVisible.set(isVisible);
+  }
+
+  setIsMenuOpen(isMenuOpen: boolean): void {
+    this.writableIsMenuOpen.set(isMenuOpen);
   }
 }
