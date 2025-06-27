@@ -52,6 +52,7 @@ export const appConfig: ApplicationConfig = {
         hasProgressBar: false,
         fgsType: SPINNER.squareJellyBox,
         fgsColor: PRIMARY_COLOR,
+        fgsSize: 30,
         fastFadeOut: true,
         delay: 300,
       }),
