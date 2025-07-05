@@ -297,6 +297,15 @@ button[type='submit'] {
       color: $white;
       border-color: $white;
     }
+
+    &.hover-dark:hover {
+      background: $dark;
+      border-color: $dark;
+
+      svg {
+        fill: $white;
+      }
+    }
   }
 
   .btn-dark,
@@ -305,6 +314,10 @@ button[type='submit'] {
       background: $primary;
       border-color: $primary;
       color: $black;
+
+      svg {
+        fill: $dark;
+      }
     }
   }
 
