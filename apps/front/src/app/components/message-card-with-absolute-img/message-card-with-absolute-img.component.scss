@@ -1,0 +1,31 @@
+@import '../../../styles/variables';
+
+.abs-img-card-container {
+  padding-top: 1.5rem;
+
+  .abs-img-card {
+    position: relative;
+    padding-top: 3.5rem;
+
+    img {
+      position: absolute;
+      height: 5rem;
+      left: 50%;
+      transform: translate(-50%, 0);
+      top: -1.5rem;
+    }
+  }
+}
+
+@media (min-width: $lg-breakpoint) {
+  .abs-img-card-container {
+    padding-top: 2.5rem;
+
+    .abs-img-card {
+      img {
+        height: 7.5rem;
+        top: -2.5rem;
+      }
+    }
+  }
+}

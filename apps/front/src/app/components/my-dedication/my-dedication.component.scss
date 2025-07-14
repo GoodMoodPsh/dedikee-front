@@ -1,16 +1,6 @@
 @import '../../../styles/variables';
 
 .my-dedication-image-container {
-  background:
-    linear-gradient(0deg, #5f7281 0%, #5f7281 100%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%),
-    linear-gradient(
-      0deg,
-      rgba(241, 208, 32, 0.06) 0%,
-      rgba(241, 208, 32, 0.06) 100%
-    ),
-    url('/images/webp/dedicace-pattern.webp') lightgray 50% / cover no-repeat;
-  background-blend-mode: color, normal, normal, normal;
   height: 30rem;
   margin-bottom: 3.75rem;
 

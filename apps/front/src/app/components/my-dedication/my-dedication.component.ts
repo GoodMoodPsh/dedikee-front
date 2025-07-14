@@ -22,7 +22,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { filter, pairwise } from 'rxjs';
 import { DEDICATION_PRICES } from '../../constants/dedications';
@@ -109,6 +109,7 @@ const SUB_TYPES_LABEL_VALUES_BY_TYPE: Record<string, LabelValue[]> = {
     TextareaComponent,
     EmoLabelComponent,
     DedikeeWarningComponent,
+    RouterLink,
   ],
   templateUrl: './my-dedication.component.html',
   styleUrl: './my-dedication.component.scss',

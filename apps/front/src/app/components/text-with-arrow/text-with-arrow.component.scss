@@ -1,0 +1,13 @@
+@import '../../../styles/variables';
+
+.arrow-container {
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid $primary;
+
+  &::ng-deep svg {
+    width: 1rem;
+    height: 0.75rem;
+  }
+}

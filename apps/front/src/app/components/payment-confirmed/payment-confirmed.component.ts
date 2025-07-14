@@ -18,13 +18,19 @@ import {
 } from '../../models/api';
 import { OrderService } from '../../services/order.service';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
+import { MessageCardWithAbsoluteImgComponent } from '../message-card-with-absolute-img/message-card-with-absolute-img.component';
 
 const MAXIMUM_RECIPIENTS_TO_DISPLAY = 2;
 
 @Component({
   selector: 'app-payment-confirmed',
   standalone: true,
-  imports: [CommonModule, EmoLabelComponent, NgbTooltip],
+  imports: [
+    CommonModule,
+    EmoLabelComponent,
+    NgbTooltip,
+    MessageCardWithAbsoluteImgComponent,
+  ],
   templateUrl: './payment-confirmed.component.html',
   styleUrls: ['./payment-confirmed.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

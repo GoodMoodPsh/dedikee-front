@@ -97,6 +97,13 @@ export const appRoutes: Route[] = [
     ],
   },
   {
+    path: 'charte-ethique',
+    loadComponent: () =>
+      import('./components/ethical-charter/ethical-charter.component').then(
+        (m) => m.EthicalCharterComponent
+      ),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

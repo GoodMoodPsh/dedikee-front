@@ -1,0 +1,59 @@
+@import '../../../styles/variables';
+
+.ethical-charter-background {
+  height: 17.5rem;
+  background-image: url('/images/webp/ethical-charter-background.webp');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  margin-bottom: -2.5rem;
+}
+
+.warning-container {
+  background-image: url('/images/webp/footer-stage-3.webp');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.border-left-primary {
+  border-left: 0.125rem solid $primary;
+}
+
+.respect-and-ethic-img-container {
+  img {
+    height: 17.75rem;
+  }
+}
+
+@media (min-width: $md-breakpoint) {
+  .ethical-charter-background {
+    margin-bottom: -3.75rem;
+  }
+
+  .respect-and-ethic-img-container {
+    img {
+      height: 37.25rem;
+    }
+  }
+}
+
+@media (min-width: $lg-breakpoint) {
+  .ethical-charter-background {
+    height: 25rem;
+    margin-bottom: -5rem;
+  }
+
+  .warning-container {
+    > div {
+      max-width: 45.8125rem;
+    }
+  }
+
+  .respect-and-ethic-img-container {
+    img {
+      height: auto;
+      width: 100%;
+    }
+  }
+}

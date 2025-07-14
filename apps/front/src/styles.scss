@@ -214,6 +214,10 @@ button[type='submit'] {
   border-radius: 1.5rem;
 }
 
+.border-radius-1_5 {
+  border-radius: 1.5rem;
+}
+
 .bold-link {
   @extend .h6;
   color: $grey-3;
@@ -246,6 +250,19 @@ button[type='submit'] {
   &.ng-touched {
     @extend .is-invalid;
   }
+}
+
+.gradient-blue-background-img {
+  background:
+    linear-gradient(0deg, #5f7281 0%, #5f7281 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%),
+    linear-gradient(
+      0deg,
+      rgba(241, 208, 32, 0.06) 0%,
+      rgba(241, 208, 32, 0.06) 100%
+    ),
+    url('/images/webp/dedicace-pattern.webp') lightgray 50% / cover no-repeat;
+  background-blend-mode: color, normal, normal, normal;
 }
 
 @media (max-width: $md-breakpoint) {
