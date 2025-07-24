@@ -1,0 +1,29 @@
+@import '../../../styles/variables';
+
+.tag {
+  display: inline-flex;
+  padding: 0.8125rem 1rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3.75rem;
+  border: 1px solid $grey;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 0.0125rem;
+
+  &:hover {
+    color: $white;
+    background: $black;
+    border-color: $black;
+  }
+}
+
+@media (min-width: $md-breakpoint) {
+  .tag {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.015rem;
+  }
+}

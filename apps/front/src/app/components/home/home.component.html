@@ -47,16 +47,7 @@
     <div class="row">
       <div class="col-12 col-lg-6 mb-7_5 mb-lg-0 p-0">
         @defer (on viewport(newsletter)) {
-          <app-swiper [slides]="slides()">
-            <ng-template let-slide>
-              <img
-                class="home-slide-img"
-                [ngSrc]="slide"
-                alt="slide image"
-                fill
-              />
-            </ng-template>
-          </app-swiper>
+          <app-phone-slider />
         }
       </div>
 

@@ -1,0 +1,23 @@
+@import '../../../styles/variables';
+
+:host {
+  position: relative;
+
+  ::ng-deep {
+    .phone-slide-img {
+      position: relative !important;
+      width: auto !important;
+      height: 22.5rem !important;
+    }
+  }
+}
+
+@media (min-width: $md-breakpoint) {
+  :host {
+    ::ng-deep {
+      .phone-slide-img {
+        height: 30rem !important;
+      }
+    }
+  }
+}

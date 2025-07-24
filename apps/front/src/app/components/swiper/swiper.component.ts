@@ -32,6 +32,7 @@ export class SwiperComponent implements AfterViewInit {
   @ContentChild(TemplateRef) slideTemplate!: TemplateRef<any>;
 
   slides: InputSignal<unknown[]> = input.required();
+  swiperOptions: InputSignal<SwiperOptions> = input({});
 
   ngAfterViewInit(): void {
     const swiperElement = this.swiperContainer.nativeElement;
@@ -43,6 +44,7 @@ export class SwiperComponent implements AfterViewInit {
       autoplay: {
         delay: 3000,
       },
+      ...this.swiperOptions(),
     };
 
     Object.assign(swiperElement, swiperParams);

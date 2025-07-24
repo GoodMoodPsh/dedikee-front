@@ -1,0 +1,11 @@
+<div
+  class="d-flex justify-content-center justify-content-lg-start gap-1 flex-wrap"
+>
+  @for (tag of tags(); track $index) {
+    <div class="tag">
+      <app-emo-label [name]="tag"></app-emo-label>
+    </div>
+  }
+
+  <div class="tag">...</div>
+</div>

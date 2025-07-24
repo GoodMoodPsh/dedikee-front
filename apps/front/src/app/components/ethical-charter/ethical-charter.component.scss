@@ -1,5 +1,15 @@
 @import '../../../styles/variables';
 
+.service-goal-link {
+  position: absolute;
+  left: 50%;
+  bottom: -1.25rem;
+  transform: translate(-50%, 0) rotate(90deg);
+  height: 2.5rem;
+  width: 2.5rem;
+  padding: 0;
+}
+
 .ethical-charter-background {
   height: 17.5rem;
   background-image: url('/images/webp/ethical-charter-background.webp');
@@ -16,17 +26,76 @@
   background-size: cover;
 }
 
+.system-update-upgrade {
+  background-image: url('/images/webp/stage.webp');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 .border-left-primary {
   border-left: 0.125rem solid $primary;
 }
 
 .respect-and-ethic-img-container {
   img {
-    height: 17.75rem;
+    width: 100%;
+  }
+}
+
+.limited-rights-assignment-slides-container {
+  app-swiper {
+    ::ng-deep {
+      swiper-slide {
+        height: auto;
+      }
+    }
+  }
+}
+
+.limited-rights-assignment-slide-container {
+  width: 100vw;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+
+  .slide-img {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+
+.profile-picture {
+  width: 5rem;
+}
+
+.dedikee-team-img {
+  height: 1.5rem;
+}
+
+.word-from-tayc {
+  app-socials {
+    gap: 2rem;
+  }
+}
+
+.music-links {
+  gap: 1.5rem;
+
+  .music-link {
+    img {
+      height: 1.5rem !important;
+    }
   }
 }
 
 @media (min-width: $md-breakpoint) {
+  .service-goal-link {
+    bottom: -1.5rem;
+    height: 3rem;
+    width: 3rem;
+  }
+
   .ethical-charter-background {
     margin-bottom: -3.75rem;
   }
@@ -34,17 +103,45 @@
   .respect-and-ethic-img-container {
     img {
       height: 37.25rem;
+      width: auto;
+    }
+  }
+
+  .limited-rights-assignment-slide-container {
+    width: 75vw;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .profile-picture {
+    width: 7.5rem;
+  }
+
+  .dedikee-team-img {
+    height: 2rem;
+  }
+
+  .word-from-tayc {
+    app-socials {
+      gap: 1.5rem 2.5rem;
     }
   }
 }
 
 @media (min-width: $lg-breakpoint) {
+  .service-goal-link {
+    bottom: -2.5rem;
+    height: 5rem;
+    width: 5rem;
+  }
+
   .ethical-charter-background {
     height: 25rem;
     margin-bottom: -5rem;
   }
 
-  .warning-container {
+  .warning-container,
+  .system-update-upgrade {
     > div {
       max-width: 45.8125rem;
     }
@@ -54,6 +151,20 @@
     img {
       height: auto;
       width: 100%;
+    }
+  }
+
+  .dedikee-team-img {
+    height: 2.25rem;
+  }
+
+  .music-links {
+    gap: 1.5rem 2.5rem;
+
+    .music-link {
+      img {
+        height: 1.5rem !important;
+      }
     }
   }
 }

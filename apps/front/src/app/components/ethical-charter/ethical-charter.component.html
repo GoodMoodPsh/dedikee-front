@@ -1,21 +1,32 @@
-<section class="header-space bg-black">
+<section class="header-space bg-black position-relative">
   <div
     class="container-fluid px-2_5 py-3_75 py-md-5 py-lg-7_5 px-lg-7_5 container-lg text-white text-center"
   >
     <h1 class="h1 mb-1_5">Charte éthique</h1>
 
-    <div class="body-regular">
+    <div class="body-regular body-regular--big">
       Bienvenue sur DEDIKEE, le site officiel de la communauté de Tayc,
       permettant aux fans de commander des vidéos dédicacées personnalisées.
       Cette charte définit les règles d’utilisation du service afin de garantir
       une expérience respectueuse, sécurisée et éthique pour tous.
     </div>
   </div>
+
+  <a
+    class="btn btn-sm btn-primary service-goal-link align-content-center"
+    routerLink="/charte-ethique"
+    fragment="objet-du-service"
+  >
+    <app-arrow-right-svg [color]="colorBlack()" />
+  </a>
 </section>
 
 <div class="ethical-charter-background"></div>
 
-<div class="corner-top bg-white pt-2_5 pt-md-3_75 pt-lg-5">
+<div
+  class="corner-top bg-white pt-2_5 pt-md-3_75 pt-lg-5"
+  id="objet-du-service"
+>
   <section
     class="container-fluid px-1_5 pt-1_5 pb-3_75 px-md-2_5 pt-md-2_5 pb-5 container-lg pt-lg-3_75 pb-lg-7_5"
   >
@@ -24,7 +35,7 @@
         <h2 class="h2 mb-1_5">Objet du<br />service</h2>
       </div>
 
-      <div class="col-md-6 body-regular mb-0">
+      <div class="col-md-6 body-regular mb-0 body-regular--big">
         DEDIKEE permet aux fans de commander des messages vidéo personnalisés
         (30 secondes à 1 minute) de Tayc, en remplissant un formulaire de
         demande spécifique. Le contenu du message dépend du niveau de
@@ -43,9 +54,9 @@
     <div class="row g-2_5">
       <div class="col-md-6">
         <app-warning-card>
-          <div class="body-regular font-size-0_8">
+          <div class="body-regular body-regular--big">
             Les demandes doivent rester
-            <span class="body-regular fw-semibold"
+            <span class="body-regular fw-semibold body-regular--big"
               >personnelles, non commerciales</span
             >
             et respecter le cadre prévu par la plateforme.
@@ -55,9 +66,9 @@
 
       <div class="col-md-6">
         <app-warning-card>
-          <div class="body-regular font-size-0_8">
+          <div class="body-regular body-regular--big">
             Chaque vidéo est marquée par un
-            <span class="body-regular fw-semibold"
+            <span class="body-regular fw-semibold body-regular--big"
               >identifiant unique, visible et invisible,</span
             >
             permettant de relier son contenu à la commande initiale. Toute
@@ -68,22 +79,28 @@
 
       <div class="col-md-6">
         <app-warning-card>
-          <div class="body-regular font-size-0_8">
+          <div class="body-regular body-regular--big">
             Toute demande à
-            <span class="body-regular fw-semibold">caractère inapproprié,</span>
+            <span class="body-regular fw-semibold body-regular--big"
+              >caractère inapproprié,</span
+            >
             vulgaire, discriminatoire, sexuel, injurieux, politique, religieux
             ou promotionnel sera automatiquement
-            <span class="body-regular fw-semibold">refusée,</span> sans
-            obligation de justification et sans remboursement.
+            <span class="body-regular fw-semibold body-regular--big"
+              >refusée,</span
+            >
+            sans obligation de justification et sans remboursement.
           </div>
         </app-warning-card>
       </div>
 
       <div class="col-md-6">
         <app-warning-card>
-          <div class="body-regular font-size-0_8">
+          <div class="body-regular body-regular--big">
             DEDIKEE (l’équipe de modération comme Tayc lui-même) se réserve le
-            <span class="body-regular fw-semibold">droit de refuser</span>
+            <span class="body-regular fw-semibold body-regular--big"
+              >droit de refuser</span
+            >
             toute demande qui ne correspond pas à ses valeurs, à l’image de
             l’artiste, ou qui enfreint les présentes conditions.
           </div>
@@ -99,7 +116,7 @@
       <div class="text-white text-center p-2_5 pt-md-2_5 px-md-3_75 pb-md-3_75">
         <h2 class="h2 mb-2">Mise en garde</h2>
 
-        <div class="body-regular font-size-0_8">
+        <div class="body-regular body-regular--big">
           Toute infraction aux présentes conditions entraînera une
           <span class="text-primary"
             >suppression immédiate de l’accès au service,</span
@@ -118,9 +135,9 @@
       <div class="col-12 col-lg-6 text-center text-md-start">
         <h2 class="h2 mb-1_5">Respect et éthique</h2>
 
-        <div class="body-regular mb-2">
+        <div class="body-regular mb-2 body-regular--big">
           Nous attachons une importance particulière à l’<span
-            class="body-regular fw-semibold"
+            class="body-regular fw-semibold body-regular--big"
             >intégrité, au respect mutuel et à l'image humaine et artistique de
             Tayc.</span
           >
@@ -128,7 +145,7 @@
         </div>
 
         <div
-          class="border-left-primary body-regular fst-italic ps-2_5 text-start"
+          class="border-left-primary body-regular fst-italic ps-2_5 text-start body-regular--big"
         >
           Les vidéos ne doivent pas être utilisées pour porter atteinte à
           autrui, ni détournées à des fins commerciales ou malveillantes. Il est
@@ -158,23 +175,26 @@
       <div class="border-radius-1_5 bg-smoke ps-1_5 py-2 pe-2 h-100">
         <div class="d-flex flex-column gap-2">
           <app-text-with-arrow>
-            <div class="body-regular">
+            <div class="body-regular body-regular--big">
               DEDIKEE décline toute responsabilité en cas de diffusion publique
               inappropriée ou mal interprétée par des tiers.
-              <span class="body-regular fw-semibold"
+              <span class="body-regular fw-semibold body-regular--big"
                 >L’utilisateur reste seul responsable de ses partages.</span
               >
             </div>
           </app-text-with-arrow>
 
           <app-text-with-arrow>
-            <div class="body-regular">
+            <div class="body-regular body-regular--big">
               Leur
-              <span class="body-regular fw-semibold">diffusion publique</span>
+              <span class="body-regular fw-semibold body-regular--big"
+                >diffusion publique</span
+              >
               (réseaux sociaux, plateformes vidéo, etc.) est
-              <span class="body-regular fw-semibold">autorisée</span>, à
-              condition de respecter
-              <span class="body-regular fw-semibold"
+              <span class="body-regular fw-semibold body-regular--big"
+                >autorisée</span
+              >, à condition de respecter
+              <span class="body-regular fw-semibold body-regular--big"
                 >l’intégrité du contenu</span
               >
               (pas de montage ou de détournement) et de mentionner l’origine du
@@ -183,9 +203,9 @@
           </app-text-with-arrow>
 
           <app-text-with-arrow>
-            <div class="body-regular">
+            <div class="body-regular body-regular--big">
               Les vidéos commandées via DEDIKÉE sont destinées à un
-              <span class="body-regular fw-semibold"
+              <span class="body-regular fw-semibold body-regular--big"
                 >usage personnel et non commercial.</span
               >
             </div>
@@ -194,11 +214,11 @@
       </div>
     </div>
 
-    <div class="col-12 col-lg-6">
+    <div class="col-12 col-lg-6 align-content-center">
       <img
         ngSrc="/images/webp/selfie-with-public.webp"
         alt="selfie with public"
-        class="position-relative border-radius-1_5"
+        class="position-relative border-radius-1_5 h-auto"
         fill
       />
     </div>
@@ -207,21 +227,23 @@
       <div class="border-radius-1_5 bg-smoke ps-1_5 py-2 pe-2 h-100">
         <div class="d-flex flex-column gap-2">
           <app-text-with-arrow>
-            <div class="body-regular">
+            <div class="body-regular body-regular--big">
               Toute tentative de
-              <span class="body-regular fw-semibold">monétisation</span> directe
-              ou indirecte (vente, sponsoring, promotion de produits ou
+              <span class="body-regular fw-semibold body-regular--big"
+                >monétisation</span
+              >
+              directe ou indirecte (vente, sponsoring, promotion de produits ou
               services) est
-              <span class="body-regular fw-semibold"
+              <span class="body-regular fw-semibold body-regular--big"
                 >strictement interdite.</span
               >
             </div>
           </app-text-with-arrow>
 
           <app-text-with-arrow>
-            <div class="body-regular">
+            <div class="body-regular body-regular--big">
               Les vidéos dédicacées restent la
-              <span class="body-regular fw-semibold"
+              <span class="body-regular fw-semibold body-regular--big"
                 >propriété intellectuelle de DEDIKEE et de Tayc.</span
               >
               L’utilisateur obtient une licence personnelle, non exclusive, non
@@ -231,25 +253,215 @@
           </app-text-with-arrow>
 
           <app-text-with-arrow>
-            <div class="body-regular">
+            <div class="body-regular body-regular--big">
               L’utilisateur est seul responsable de toute diffusion qu’il
               effectue. Nous encourageons chacun à faire preuve de
-              <span class="body-regular fw-semibold">prudence,</span> pour
-              préserver le caractère personnel de la vidéo et éviter tout usage
-              détourné ou mal interprété.
+              <span class="body-regular fw-semibold body-regular--big"
+                >prudence,</span
+              >
+              pour préserver le caractère personnel de la vidéo et éviter tout
+              usage détourné ou mal interprété.
             </div>
           </app-text-with-arrow>
         </div>
       </div>
     </div>
 
-    <div class="col-12 col-lg-6">
+    <div class="col-12 col-lg-6 align-content-center">
       <img
         ngSrc="/images/webp/contact-with-public.webp"
         alt="contact with public"
-        class="position-relative border-radius-1_5"
+        class="position-relative border-radius-1_5 h-auto"
         fill
       />
+    </div>
+  </div>
+</section>
+
+<section class="system-update-upgrade" #systemUpdateUpgrade>
+  <div class="container-fluid px-1_5 py-2_5 px-md-2_5 py-md-3_75 py-lg-5">
+    <div
+      class="bg-black card text-white text-center p-2_5 pt-md-2_5 px-md-3_75 pb-md-3_75"
+    >
+      <h2 class="h2 mb-2">Modification et évolution du service</h2>
+
+      <div class="body-regular body-regular--big">
+        DEDIKEE se réserve le droit de modifier les modalités du service à tout
+        moment, notamment en cas d’abus ou pour garantir la qualité et l’éthique
+        de l’expérience proposée.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="py-3_75 py-md-5 py-lg-7_5 limited-rights-assignment-slides-container"
+>
+  @defer (on viewport(systemUpdateUpgrade)) {
+    <app-swiper
+      [slides]="limitedRightsAssignmentSlides()"
+      [swiperOptions]="limitedRightsAssignmentsSwiperOptions()"
+    >
+      <ng-template let-slide>
+        <div class="limited-rights-assignment-slide-container h-100">
+          @if (slide.url) {
+            <div
+              [ngStyle]="{ backgroundImage: 'url(\'' + slide.url + '\')' }"
+              class="h-100 slide-img border-radius-1_5 overflow-hidden"
+            ></div>
+          } @else {
+            <div class="card flat-card p-2_5 p-md-3_75 p-lg-5 text-center">
+              <h2 class="h2">Cession limitée de droit</h2>
+
+              <div
+                class="body-regular body-regular--big mt-1_5 mt-md-2 mt-lg-2_5"
+              >
+                En utilisant DEDIKEE, vous acceptez cette charte dans son
+                intégralité.
+              </div>
+            </div>
+          }
+        </div>
+      </ng-template>
+    </app-swiper>
+  }
+</section>
+
+<section class="gradient-black-background-img text-white">
+  <div
+    class="container-fluid px-1_5 py-3_75 px-md-2_5 py-md-5 container-lg text-center"
+  >
+    <img
+      src="/images/webp/congratulations-pp.webp"
+      alt="Profile picture"
+      class="profile-picture"
+    />
+
+    <h2 class="h2 my-1_5 my-md-2 my-lg-2_5">
+      Merci de contribuer à faire de chaque dédicace un moment sincère, positif
+      et unique.
+    </h2>
+
+    <img
+      src="/images/webp/l-equipe-dedikee.webp"
+      alt="l'équipe Dedikee"
+      class="dedikee-team-img"
+    />
+  </div>
+</section>
+
+<section class="bg-primary px-1_5 py-2 p-md-2_5 p-lg-3_75">
+  <div class="text-center container">
+    <div class="h5_6-h4 d-md-inline-flex mb-1_5 m-md-0">100% Respect</div>
+    <div class="h5_6-h4 mx-2_5 mx-lg-5 d-none d-md-inline-flex">·</div>
+    <div class="h5_6-h4 d-md-inline-flex mb-1_5 m-md-0">100% good vibes</div>
+    <div class="h5_6-h4 mx-2_5 mx-lg-5 d-none d-md-inline-flex">·</div>
+    <div class="h5_6-h4 d-md-inline-flex">0% haine</div>
+  </div>
+</section>
+
+<section id="video-speciale" class="bg-black text-white py-5">
+  <div class="px-1_5 px-md-2_5 mb-3_75 text-center d-lg-none">
+    <h3 class="text-primary surtitle mb-1">une vidéo spéciale</h3>
+
+    <h2 class="h2 mb-1">une Dedikee rien que pour vous</h2>
+
+    <div class="body-regular body-regular--big">
+      Lorem ipsum dolor sit amet consectetur. Mauris pellentesque bibendum
+      egestas varius tortor lobortis mauris ut massa. Vitae faucibus et
+      scelerisque at nulla...
+    </div>
+  </div>
+
+  <div class="row w-100">
+    <div class="col-12 col-lg-6 mb-2_5 mb-lg-0">
+      <app-phone-slider />
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="px-1_5 px-md-2_5 ps-lg-2_5 pe-lg-5">
+        <div class="d-none d-lg-block mb-2_5">
+          <h3 class="text-primary surtitle mb-1">une vidéo spéciale</h3>
+
+          <h2 class="h2 mb-1">une Dedikee rien que pour vous</h2>
+
+          <div class="body-regular body-regular--big">
+            Lorem ipsum dolor sit amet consectetur. Mauris pellentesque bibendum
+            egestas varius tortor lobortis mauris ut massa. Vitae faucibus et
+            scelerisque at nulla...
+          </div>
+        </div>
+
+        <app-dedikee-types-example />
+
+        <div class="mt-2_5 text-center text-lg-start">
+          <a
+            routerLink="ma-dedikee"
+            class="btn btn-primary btn-sm text-uppercase d-block d-md-inline"
+          >
+            commander ma dedikee
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="container-fluid px-1_5 py-2_5 px-md-2_5 py-md-5 container-lg"
+  id="pre-footer"
+>
+  <div class="row g-1 g-md-2_5 g-lg-5">
+    <div class="col-12 col-md-6">
+      <div
+        class="card bg-black text-white p-2_5 text-center word-from-tayc h-100"
+      >
+        <img
+          src="/images/webp/congratulations-pp.webp"
+          alt="Profile picture"
+          class="profile-picture align-self-center mb-2_5"
+        />
+
+        <div class="h5_6-h4 mb-1 text-primary">Un mot de Tayc</div>
+
+        <div class="body-regular body-regular--big mb-2_5">
+          Lorem ipsum dolor sit amet consectetur. Mauris pellentesque bibendum
+          egestas varius tortor lobortis mauris ut massa. Vitae faucibus et
+          scelerisque at nulla...
+        </div>
+
+        <app-socials />
+      </div>
+    </div>
+    <div class="col-12 col-md-6">
+      <div class="card bg-primary text-center p-2_5 h-100">
+        <img
+          src="/images/webp/headphones-pp.webp"
+          alt="Headphones"
+          class="profile-picture align-self-center mb-2_5"
+        />
+
+        <div class="h5_6-h4 mb-1">Restez dans l’ambiance</div>
+
+        <div class="body-regular body-regular--big mb-1_5 mb-md-2_5">
+          Ecouter TAYC sur toutes les plateformes audio
+        </div>
+
+        <div
+          class="d-flex flex-column flex-lg-row flex-lg-wrap justify-content-lg-center music-links"
+        >
+          @for (musicLink of musicLinks(); track $index) {
+            <a target="_blank" [href]="musicLink.href" class="music-link">
+              <img
+                [ngSrc]="musicLink.src"
+                [alt]="musicLink.href"
+                fill
+                class="position-relative"
+              />
+            </a>
+          }
+        </div>
+      </div>
     </div>
   </div>
 </section>

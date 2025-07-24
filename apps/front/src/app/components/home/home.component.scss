@@ -28,16 +28,6 @@
   padding: 11.25rem 0rem 5rem 0rem;
 }
 
-:host {
-  ::ng-deep {
-    .home-slide-img {
-      position: relative !important;
-      width: auto !important;
-      height: 22.5rem !important;
-    }
-  }
-}
-
 .description {
   .key {
     font-size: 0.625rem;
@@ -94,14 +84,6 @@
 @media (min-width: $md-breakpoint) {
   .newsletter {
     padding: 15rem 0rem 7.5rem 0rem;
-  }
-
-  :host {
-    ::ng-deep {
-      .home-slide-img {
-        height: 30rem !important;
-      }
-    }
   }
 
   .phone-stage {
