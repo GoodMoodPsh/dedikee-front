@@ -1,0 +1,7 @@
+@import './bootstrap-variables-override';
+
+@each $name, $space in $spacers {
+  .app-gap-#{$name} {
+    gap: $space !important;
+  }
+}

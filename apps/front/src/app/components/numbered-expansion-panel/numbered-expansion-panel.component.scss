@@ -1,0 +1,30 @@
+@import '../../../styles/variables';
+
+.number {
+  width: 2.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid $black;
+}
+
+hr {
+  border-color: $black;
+  opacity: 1;
+}
+
+@media (min-width: $md-breakpoint) {
+  .number {
+    width: 3rem;
+    min-width: 3rem;
+    height: 3rem;
+  }
+}
+
+@media (min-width: $lg-breakpoint) {
+  .number {
+    width: 3.5rem;
+    min-width: 3.5rem;
+    height: 3.5rem;
+  }
+}

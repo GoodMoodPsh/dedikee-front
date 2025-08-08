@@ -33,6 +33,7 @@
 @import '../../../node_modules/bootstrap/scss/card';
 @import '../../../node_modules/bootstrap/scss/modal';
 @import '../../../node_modules/bootstrap/scss/tooltip';
+@import '../../../node_modules/bootstrap/scss/transitions';
 
 // 7. Optionally include utilities API last to generate classes based on the Sass map in `_utilities.scss`
 @import '../../../node_modules/bootstrap/scss/utilities/api';
@@ -45,6 +46,7 @@
 @import './styles/ngx-toastr';
 @import './styles/flatpickr';
 @import './styles/ng-bootstrap';
+@import './styles/spacing';
 
 //@font-face {
 //  font-family: 'Unbounded';
@@ -99,6 +101,10 @@
 
 .text-grey-3 {
   color: $grey-3;
+}
+
+.text-dark-yellow {
+  color: $dark-yellow;
 }
 
 $corner: 2.5rem;

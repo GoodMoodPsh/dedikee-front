@@ -1,10 +1,11 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   signal,
   Signal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { imageNameToWebpPath } from '../../functions/image';
 import { NewsletterInputComponent } from '../newsletter-input/newsletter-input.component';
 import { SocialsComponent } from '../socials/socials.component';
@@ -18,6 +19,7 @@ import { SwiperComponent } from '../swiper/swiper.component';
     SwiperComponent,
     SocialsComponent,
     NewsletterInputComponent,
+    RouterLink,
   ],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',

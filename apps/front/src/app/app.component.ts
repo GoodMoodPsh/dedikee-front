@@ -11,7 +11,9 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
+import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus';
 import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay';
+import { faPlus } from '@fortawesome/free-solid-svg-icons/faPlus';
 import { NgxUiLoaderModule, NgxUiLoaderService } from 'ngx-ui-loader';
 import { distinctUntilChanged, map } from 'rxjs';
 import { FooterComponent } from './components/footer/footer.component';
@@ -57,5 +59,7 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     this.faIconLibrary.addIcons(faPlay);
+    this.faIconLibrary.addIcons(faPlus);
+    this.faIconLibrary.addIcons(faMinus);
   }
 }

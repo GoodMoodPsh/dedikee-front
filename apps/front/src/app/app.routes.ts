@@ -104,6 +104,11 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: 'cgv',
+    loadComponent: () =>
+      import('./components/cgv/cgv.component').then((m) => m.CgvComponent),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

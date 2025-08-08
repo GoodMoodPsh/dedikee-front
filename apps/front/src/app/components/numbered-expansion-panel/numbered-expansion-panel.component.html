@@ -1,0 +1,24 @@
+<button
+  class="border-0 bg-transparent w-100 p-0 d-flex align-items-center gap-1 text-start"
+  (click)="collapse.toggle()"
+>
+  <div
+    class="number bg-primary d-flex justify-content-center align-items-center surtitle-medium"
+  >
+    {{ numberToDisplay() }}
+  </div>
+  <h3 class="flex-grow-1 h3 mb-0">{{ title() }}</h3>
+  <fa-icon [icon]="isCollapsed() ? 'plus' : 'minus'" />
+</button>
+
+<div
+  #collapse="ngbCollapse"
+  [ngbCollapse]="isCollapsed()"
+  (ngbCollapseChange)="isCollapsed.set($event)"
+>
+  <div class="pt-1_5 pt-lg-2_5">
+    <ng-content />
+  </div>
+</div>
+
+<hr class="mt-2_5 mt-lg-3_75" />

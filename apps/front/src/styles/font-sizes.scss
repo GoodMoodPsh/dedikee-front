@@ -18,6 +18,15 @@
   text-transform: uppercase;
 }
 
+.surtitle-xsmall {
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.025rem;
+  text-transform: uppercase;
+}
+
 .h1 {
   font-size: 1.5rem;
   font-style: normal;
@@ -33,6 +42,14 @@
   font-weight: 800;
   line-height: normal;
   letter-spacing: 0.05rem;
+  text-transform: uppercase;
+}
+
+.h3 {
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
   text-transform: uppercase;
 }
 
@@ -76,21 +93,24 @@
   letter-spacing: 0.1rem;
 }
 
-.body-regular {
+.body-regular,
+.body-regular-all * {
   font-family: 'Sinkin Sans';
   font-size: 0.75rem;
   font-style: normal;
   font-weight: 300;
   line-height: 1.25rem;
   letter-spacing: 0.06rem;
-
-  &--big {
-    line-height: 1.375rem;
-    letter-spacing: 0.03rem;
-  }
 }
 
-.body-small {
+.body-regular--big,
+.body-regular-all--big * {
+  line-height: 1.375rem;
+  letter-spacing: 0.03rem;
+}
+
+.body-small,
+.body-small-all * {
   font-family: 'Sinkin Sans';
   font-size: 0.625rem;
   font-style: normal;
@@ -110,6 +130,11 @@
     letter-spacing: 0.04rem;
   }
 
+  .surtitle-xsmall {
+    font-size: 0.6875rem;
+    letter-spacing: 0.0275rem;
+  }
+
   .h1 {
     font-size: 2rem;
     letter-spacing: 0.08rem;
@@ -120,17 +145,22 @@
     letter-spacing: 0.06rem;
   }
 
+  .h3 {
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: 0.055rem;
+  }
+
   .h5_6-h4 {
     font-size: 1rem;
     letter-spacing: 0.04rem;
   }
 
-  .body-regular {
-    &--big {
-      font-size: 0.875rem;
-      line-height: 1.5rem;
-      letter-spacing: 0.035rem;
-    }
+  .body-regular--big,
+  .body-regular-all--big * {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    letter-spacing: 0.035rem;
   }
 }
 
@@ -138,6 +168,11 @@
   .surtitle {
     font-size: 1.5rem;
     letter-spacing: 0.06rem;
+  }
+
+  .surtitle-xsmall {
+    font-size: 0.75rem;
+    letter-spacing: 0.03rem;
   }
 
   .h1 {
@@ -150,16 +185,21 @@
     letter-spacing: 0.08rem;
   }
 
+  .h3 {
+    font-size: 1.625rem;
+    font-weight: 800;
+    letter-spacing: 0.065rem;
+  }
+
   .h5_6-h4 {
     font-size: 1.25rem;
     letter-spacing: 0.05rem;
   }
 
-  .body-regular {
-    &--big {
-      font-size: 1rem;
-      line-height: 1.75rem;
-      letter-spacing: 0.04rem;
-    }
+  .body-regular--big,
+  .body-regular-all--big * {
+    font-size: 1rem;
+    line-height: 1.75rem;
+    letter-spacing: 0.04rem;
   }
 }
