@@ -1,10 +1,10 @@
 import { CommonModule, DOCUMENT, NgOptimizedImage } from '@angular/common';
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   inject,
   OnDestroy,
-  OnInit,
   Signal,
   signal,
 } from '@angular/core';
@@ -51,7 +51,7 @@ interface ImageLink {
   styleUrl: './ethical-charter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class EthicalCharterComponent implements OnInit, OnDestroy {
+export class EthicalCharterComponent implements AfterViewInit, OnDestroy {
   private readonly document = inject(DOCUMENT);
 
   limitedRightsAssignmentSlides: Signal<Slide[]> = signal([
@@ -98,8 +98,10 @@ export class EthicalCharterComponent implements OnInit, OnDestroy {
     },
   ]);
 
-  ngOnInit() {
-    this.document.documentElement.classList.add('smooth-scroll');
+  ngAfterViewInit() {
+    setTimeout(() => {
+      this.document.documentElement.classList.add('smooth-scroll');
+    });
   }
 
   ngOnDestroy() {
