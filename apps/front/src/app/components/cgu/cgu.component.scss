@@ -1,0 +1,9 @@
+h4 {
+  app-chevron-svg {
+    transform: rotate(-90deg);
+
+    ::ng-deep svg {
+      height: 0.5rem;
+    }
+  }
+}
