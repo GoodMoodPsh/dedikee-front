@@ -1,3 +1,4 @@
+export * from './availability';
 export * from './billing-information';
 export * from './confirmation-order';
 export * from './confirmation-order-dedication';

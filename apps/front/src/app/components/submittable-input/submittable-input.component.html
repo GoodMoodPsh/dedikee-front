@@ -4,7 +4,7 @@
   [ngClass]="{ focused: isFocused(), dark: backgroundType() === 'light' }"
 >
   <input
-    [formControl]="formControl"
+    [formControl]="control"
     class="form-control"
     [placeholder]="placeholder()"
     (focus)="toggleFocus()"
@@ -18,7 +18,7 @@
       <button
         type="submit"
         class="btn btn-sm text-uppercase"
-        [disabled]="formControl.invalid || isLoading()"
+        [disabled]="control.invalid || isLoading()"
         [ngClass]="{
           loading: isLoading(),
           'btn-light': backgroundType() === 'dark',

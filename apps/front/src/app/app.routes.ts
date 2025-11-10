@@ -3,6 +3,7 @@ import { ActivatedRouteSnapshot, Route, Router } from '@angular/router';
 import { loadStripe } from '@stripe/stripe-js/pure/index';
 import { environment } from '../environments/environment';
 import { availableOrderGuard } from './guards/available-order.guard';
+import { AvailabilityService } from './services/availability.service';
 import { BasketService } from './services/basket.service';
 import { OrderService } from './services/order.service';
 
@@ -23,6 +24,11 @@ export const appRoutes: Route[] = [
           import('./components/my-dedication/my-dedication.component').then(
             (m) => m.MyDedicationComponent
           ),
+        resolve: {
+          canAddDedication: () =>
+            inject(AvailabilityService).fetchDedicationsAvailability(),
+        },
+        runGuardsAndResolvers: 'always',
       },
       {
         path: ':id',

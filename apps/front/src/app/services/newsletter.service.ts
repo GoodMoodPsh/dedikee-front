@@ -8,4 +8,8 @@ export class NewsletterService {
   subscribe(email: string): Promise<void> {
     return this.newsletterApiService.subscribe({ email });
   }
+
+  subscribeToDedikeeStock(email: string): Promise<void> {
+    return this.newsletterApiService.subscribeToDedikeeStock({ email });
+  }
 }

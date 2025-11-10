@@ -29,7 +29,7 @@ export class SubmittableInputComponent implements AfterContentInit {
   @ContentChild('button') projectedButton?: ElementRef<HTMLButtonElement>;
 
   @Input()
-  formControl: FormControl = new FormControl('', [Validators.required]);
+  control: FormControl = new FormControl('', [Validators.required]);
   placeholder: InputSignal<string> = input('');
   backgroundType: InputSignal<ThemeType> = input('dark' as ThemeType);
   isLoading: InputSignal<boolean> = input(false);
@@ -41,9 +41,9 @@ export class SubmittableInputComponent implements AfterContentInit {
       const isLoading = this.isLoading();
 
       if (isLoading) {
-        this.formControl.disable();
+        this.control.disable();
       } else {
-        this.formControl.enable();
+        this.control.enable();
       }
     });
   }

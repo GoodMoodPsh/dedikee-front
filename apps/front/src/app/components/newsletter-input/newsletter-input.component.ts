@@ -48,12 +48,12 @@ export class NewsletterInputComponent {
       let message = 'Une erreur est survenue !';
 
       if (e instanceof HttpErrorResponse) {
-        title = 'Désolé, vous ne pouvez pas souscrire à la newsletter';
+        title = 'Désolé, tu ne peux pas souscrire à la newsletter';
 
         if (e.status === HttpStatusCode.Conflict) {
-          message = 'Vous avez déjà souscrit !';
+          message = 'Tu as déjà souscrit !';
         } else if (e.status === HttpStatusCode.BadRequest) {
-          message = 'Veuillez entrer une adresse mail valide !';
+          message = 'Entre une adresse mail valide !';
         }
       }
 

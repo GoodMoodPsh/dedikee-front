@@ -1,4 +1,5 @@
 import { CommonModule, DOCUMENT } from '@angular/common';
+import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -48,12 +49,13 @@ import {
   OrderItem,
 } from '../../models/api';
 import { LabelValue } from '../../models/label-value';
-import { BasketService } from '../../services/basket.service';
+import { NewsletterService } from '../../services/newsletter.service';
 import { OrderService } from '../../services/order.service';
 import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
 import { DropdownComponent } from '../dropdown/dropdown.component';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
 import { FormLabelComponent } from '../form-label/form-label.component';
+import { SubmittableInputComponent } from '../submittable-input/submittable-input.component';
 import { BasketSvgComponent } from '../svg/basket-svg.component';
 import { TextareaComponent } from '../textarea/textarea.component';
 
@@ -110,21 +112,23 @@ const SUB_TYPES_LABEL_VALUES_BY_TYPE: Record<string, LabelValue[]> = {
     EmoLabelComponent,
     DedikeeWarningComponent,
     RouterLink,
+    SubmittableInputComponent,
   ],
   templateUrl: './my-dedication.component.html',
   styleUrl: './my-dedication.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MyDedicationComponent implements OnInit, OnDestroy {
-  private fb: FormBuilder = inject(FormBuilder);
+  private fb = inject(FormBuilder);
   private destroyRef = inject(DestroyRef);
-  private basketService: BasketService = inject(BasketService);
-  private router: Router = inject(Router);
+  private router = inject(Router);
   private document = inject(DOCUMENT);
   private toastrService = inject(ToastrService);
-  private orderService: OrderService = inject(OrderService);
+  private orderService = inject(OrderService);
+  private newsletterService = inject(NewsletterService);
 
   orderItem: InputSignal<OrderItem | undefined> = input();
+  canAddDedication: InputSignal<boolean> = input(true);
 
   form: FormGroup<DedicationForm> = this.fb.group({
     type: [null as unknown as DedicationType, Validators.required],
@@ -138,9 +142,14 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     convention: [false, Validators.requiredTrue],
     customization: [false],
   });
+  notifyMeFormControl = this.fb.control('', [
+    Validators.required,
+    Validators.email,
+  ]);
 
   isForRelative: WritableSignal<boolean | undefined> = signal(false);
   isBirthday: WritableSignal<boolean | undefined> = signal(false);
+  isSubmittingNotifyMe: WritableSignal<boolean> = signal(false);
 
   typeOptions: Signal<LabelValue[]> = signal(DEDICATION_TYPE_LABEL_VALUES);
   recipientOptions: Signal<LabelValue<DedicationRecipient>[]> = signal(
@@ -301,6 +310,36 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       '',
       'Votre dedikee a bien été ajoutée au panier'
     );
+  }
+
+  async notifyMe(): Promise<void> {
+    this.isSubmittingNotifyMe.set(true);
+    try {
+      await this.newsletterService.subscribeToDedikeeStock(
+        this.notifyMeFormControl.value as string
+      );
+      this.notifyMeFormControl.reset();
+      this.toastrService.show(
+        'Tu seras informé(e) dès que les DEDIKEE seront à nouveau disponibles ',
+        'À BIENTÔT !'
+      );
+    } catch (e) {
+      let title = 'Impossible de te prévenir';
+      let message = 'Une erreur est survenue !';
+
+      if (e instanceof HttpErrorResponse) {
+        if (e.status === HttpStatusCode.Conflict) {
+          title = `Impossible de t'enregistrer`;
+          message = 'Tu as déjà demandé à être prévenu(e) !';
+        } else if (e.status === HttpStatusCode.BadRequest) {
+          message = 'Entre une adresse mail valide !';
+        }
+      }
+
+      this.toastrService.error(message, title);
+    } finally {
+      this.isSubmittingNotifyMe.set(false);
+    }
   }
 
   ngOnDestroy() {

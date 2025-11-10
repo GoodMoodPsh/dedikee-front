@@ -15,6 +15,7 @@ import {
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
+  withRouterConfig,
 } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { provideToastr } from 'ngx-toastr';
@@ -39,7 +40,10 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',
       }),
-      withComponentInputBinding()
+      withComponentInputBinding(),
+      withRouterConfig({
+        onSameUrlNavigation: 'reload',
+      })
     ),
     provideHttpClient(withInterceptorsFromDi()),
     provideAnimations(),

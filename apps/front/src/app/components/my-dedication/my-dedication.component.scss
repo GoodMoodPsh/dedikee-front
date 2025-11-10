@@ -48,6 +48,10 @@
   background-repeat: no-repeat;
 }
 
+.notify-me-container {
+  margin-left: -0.5rem;
+}
+
 @media (min-width: $md-breakpoint) {
   .my-dedication-image-container {
     position: sticky;

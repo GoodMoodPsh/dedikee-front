@@ -22,167 +22,197 @@
         </div>
       </div>
 
-      <div class="mb-2_5">
-        <app-dropdown
-          label="type de message"
-          placeholder="Choisir l’occasion de votre Dedikee"
-          [control]="form.controls.type"
-          [options]="typeOptions()"
-        />
-      </div>
-
-      @if (subTypeOptions().length) {
+      @if (canAddDedication()) {
         <div class="mb-2_5">
           <app-dropdown
-            label="Sous-thématique"
-            placeholder="Choisir la sous-thématique de votre Dedikee"
-            [control]="form.controls.subType"
-            [options]="subTypeOptions()"
+            label="type de message"
+            placeholder="Choisir l’occasion de votre Dedikee"
+            [control]="form.controls.type"
+            [options]="typeOptions()"
           />
         </div>
-      }
 
-      <div class="mb-1_5">
-        <label class="form-label" for="recipient">pour qui est la vidéo</label>
-        <div id="recipient">
-          @for (option of recipientOptions(); track $index) {
-            <input
-              type="radio"
-              formControlName="recipient"
-              [id]="option.value"
-              [value]="option.value"
-              class="btn-check"
+        @if (subTypeOptions().length) {
+          <div class="mb-2_5">
+            <app-dropdown
+              label="Sous-thématique"
+              placeholder="Choisir la sous-thématique de votre Dedikee"
+              [control]="form.controls.subType"
+              [options]="subTypeOptions()"
             />
-            <label [for]="option.value" class="btn mb-1 me-1">
-              <app-emo-label [name]="option.emoLabel" />
-            </label>
-          }
-        </div>
-      </div>
+          </div>
+        }
 
-      <div class="row">
-        @if (isForRelative()) {
-          <div class="mb-2_5 col-12 col-md-6">
-            <app-form-label label="de la part de" />
+        <div class="mb-1_5">
+          <label class="form-label" for="recipient"
+            >pour qui est la vidéo</label
+          >
+          <div id="recipient">
+            @for (option of recipientOptions(); track $index) {
+              <input
+                type="radio"
+                formControlName="recipient"
+                [id]="option.value"
+                [value]="option.value"
+                class="btn-check"
+              />
+              <label [for]="option.value" class="btn mb-1 me-1">
+                <app-emo-label [name]="option.emoLabel" />
+              </label>
+            }
+          </div>
+        </div>
+
+        <div class="row">
+          @if (isForRelative()) {
+            <div class="mb-2_5 col-12 col-md-6">
+              <app-form-label label="de la part de" />
+              <input
+                id="from"
+                formControlName="from"
+                type="text"
+                class="form-control"
+                placeholder="Nom ou pseudo"
+              />
+            </div>
+          }
+
+          <div
+            class="mb-2_5 col-12"
+            [ngClass]="{ 'col-md-6': isForRelative() }"
+          >
+            <app-form-label label="pour qui" />
             <input
-              id="from"
-              formControlName="from"
+              id="to"
+              formControlName="to"
               type="text"
               class="form-control"
               placeholder="Nom ou pseudo"
             />
           </div>
+        </div>
+
+        @if (isBirthday()) {
+          <div class="row">
+            <div class="col-12 col-md-6 mb-2_5">
+              <label class="form-label" for="age">âge à célébrer</label>
+
+              <input
+                id="age"
+                formControlName="age"
+                type="number"
+                class="form-control"
+                placeholder="Âge en chiffre"
+              />
+            </div>
+          </div>
         }
 
-        <div class="mb-2_5 col-12" [ngClass]="{ 'col-md-6': isForRelative() }">
-          <app-form-label label="pour qui" />
-          <input
-            id="to"
-            formControlName="to"
-            type="text"
-            class="form-control"
-            placeholder="Nom ou pseudo"
-          />
-        </div>
-      </div>
-
-      @if (isBirthday()) {
-        <div class="row">
-          <div class="col-12 col-md-6 mb-2_5">
-            <label class="form-label" for="age">âge à célébrer</label>
-
-            <input
-              id="age"
-              formControlName="age"
-              type="number"
-              class="form-control"
-              placeholder="Âge en chiffre"
+        @if (subTypeOptions().length) {
+          <div class="mb-2_5">
+            <app-textarea
+              label="Informations complémentaires"
+              subLabel="Vous voulez que Tayc dise quelque chose de spécial ?"
+              [noSubLabelTransform]="true"
+              [control]="form.controls.complementaryInformation"
+              [maxLength]="150"
             />
           </div>
-        </div>
-      }
+        } @else {
+          <div class="customization-container p-1_5 mb-2_5">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="h5 customization-label">Personnalisation</span>
+                <span class="bg-primary h6 chip"
+                  >+&nbsp;{{ customizationPrice() }}€</span
+                >
+              </div>
+              <div class="form-check form-switch">
+                <input
+                  class="form-check-input cursor-pointer"
+                  type="checkbox"
+                  role="switch"
+                  formControlName="customization"
+                />
+              </div>
+            </div>
 
-      @if (subTypeOptions().length) {
-        <div class="mb-2_5">
-          <app-textarea
-            label="Informations complémentaires"
-            subLabel="Vous voulez que Tayc dise quelque chose de spécial ?"
-            [noSubLabelTransform]="true"
-            [control]="form.controls.complementaryInformation"
-            [maxLength]="150"
+            @if (form.controls.customization.value) {
+              <div class="mt-1_5">
+                <app-textarea
+                  label="Informations complémentaires"
+                  subLabel="Vous voulez que Tayc dise quelque chose de spécial ?"
+                  [noSubLabelTransform]="true"
+                  [control]="form.controls.complementaryInformation"
+                  [maxLength]="150"
+                />
+              </div>
+            }
+          </div>
+        }
+
+        <div class="mb-0_75 form-check d-flex align-items-center">
+          <input
+            type="checkbox"
+            class="form-check-input me-1"
+            id="cgv"
+            formControlName="cgv"
           />
+          <label class="form-check-label fw-light" for="cgv"
+            >Je confirme avoir lu et être en accord avec les
+            <a
+              class="fw-bold link-dark link-decoration"
+              routerLink="/cgv"
+              target="_blank"
+              >CGV</a
+            ></label
+          >
+        </div>
+
+        <div class="mb-2_5 form-check d-flex align-items-center">
+          <input
+            type="checkbox"
+            class="form-check-input me-1"
+            id="convention"
+            formControlName="convention"
+          />
+          <label class="form-check-label fw-light" for="convention">
+            Je confirme avoir lu et être en accord avec la
+            <a
+              class="fw-bold link-dark link-decoration"
+              routerLink="/charte-ethique"
+              >Charte Dedikee</a
+            >
+          </label>
+        </div>
+
+        <div class="mb-2_5">
+          <app-dedikee-warning [isCollapsible]="true" />
         </div>
       } @else {
-        <div class="customization-container p-1_5 mb-2_5">
-          <div class="d-flex justify-content-between align-items-center">
-            <div>
-              <span class="h5 customization-label">Personnalisation</span>
-              <span class="bg-primary h6 chip"
-                >+&nbsp;{{ customizationPrice() }}€</span
-              >
+        <div
+          class="mb-2_5 flat-card border-radius-1_5 p-1_5 d-flex flex-row app-gap-1"
+        >
+          <div>🔴</div>
+          <div>
+            <div class="h6 text-uppercase">out of stock</div>
+            <div class="body-small">
+              Malheureusement, Tayc ne peut plus prendre de nouvelles DEDIKEE.
+              Mais nous t'enverrons un e-mail dès que les DEDIKEE seront de
+              nouveau disponible.
             </div>
-            <div class="form-check form-switch">
-              <input
-                class="form-check-input cursor-pointer"
-                type="checkbox"
-                role="switch"
-                formControlName="customization"
+            <div class="mt-1_5 notify-me-container">
+              <app-submittable-input
+                placeholder="Adresse e-mail"
+                backgroundType="light"
+                [control]="notifyMeFormControl"
+                [isLoading]="isSubmittingNotifyMe()"
+                (submit)="notifyMe()"
               />
             </div>
           </div>
-
-          @if (form.controls.customization.value) {
-            <div class="mt-1_5">
-              <app-textarea
-                label="Informations complémentaires"
-                subLabel="Vous voulez que Tayc dise quelque chose de spécial ?"
-                [noSubLabelTransform]="true"
-                [control]="form.controls.complementaryInformation"
-                [maxLength]="150"
-              />
-            </div>
-          }
         </div>
       }
-
-      <div class="mb-0_75 form-check d-flex align-items-center">
-        <input
-          type="checkbox"
-          class="form-check-input me-1"
-          id="cgv"
-          formControlName="cgv"
-        />
-        <label class="form-check-label fw-light" for="cgv"
-          >Je confirme avoir lu et être en accord avec les
-          <a
-            class="fw-bold link-dark link-decoration"
-            routerLink="/cgv"
-            target="_blank"
-            >CGV</a
-          ></label
-        >
-      </div>
-
-      <div class="mb-2_5 form-check d-flex align-items-center">
-        <input
-          type="checkbox"
-          class="form-check-input me-1"
-          id="convention"
-          formControlName="convention"
-        />
-        <label class="form-check-label fw-light" for="convention">
-          Je confirme avoir lu et être en accord avec la
-          <a
-            class="fw-bold link-dark link-decoration"
-            routerLink="/charte-ethique"
-            >Charte Dedikee</a
-          >
-        </label>
-      </div>
-
-      <div class="mb-2_5">
-        <app-dedikee-warning [isCollapsible]="true" />
-      </div>
 
       <button
         type="submit"
