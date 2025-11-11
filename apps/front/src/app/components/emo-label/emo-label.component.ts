@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,7 +13,7 @@ import { EmoLabel, EmoLabelType } from '../../models/emo-label';
 @Component({
   selector: 'app-emo-label',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './emo-label.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [':host { display: flex; align-items: center; }'],

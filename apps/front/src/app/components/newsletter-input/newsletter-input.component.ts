@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
@@ -14,12 +13,11 @@ import { ToastrService } from 'ngx-toastr';
 import { ThemeType } from '../../models/theme';
 import { NewsletterService } from '../../services/newsletter.service';
 import { SubmittableInputComponent } from '../submittable-input/submittable-input.component';
-import { ArrowRightSvgComponent } from '../svg/arrow-right-svg.component';
 
 @Component({
   selector: 'app-newsletter-input',
   standalone: true,
-  imports: [CommonModule, SubmittableInputComponent, ArrowRightSvgComponent],
+  imports: [SubmittableInputComponent],
   templateUrl: './newsletter-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +10,7 @@ import { EmoLabelComponent } from '../emo-label/emo-label.component';
 @Component({
   selector: 'app-dedikee-types-example',
   standalone: true,
-  imports: [CommonModule, EmoLabelComponent],
+  imports: [EmoLabelComponent],
   templateUrl: './dedikee-types-example.component.html',
   styleUrl: './dedikee-types-example.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

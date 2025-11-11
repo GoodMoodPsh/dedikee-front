@@ -21,7 +21,6 @@ import { BasketDedikeeContentComponent } from '../basket-dedikee-content/basket-
 import { ExpandButtonComponent } from '../expand-button/expand-button.component';
 import { SubmittableInputComponent } from '../submittable-input/submittable-input.component';
 import { AttachMailSvgComponent } from '../svg/attach-mail-svg.component';
-import { ChevronSvgComponent } from '../svg/chevron-svg.component';
 
 const MD_BREAKPOINT = 768;
 
@@ -34,12 +33,12 @@ const MD_BREAKPOINT = 768;
     PricePipe,
     SubmittableInputComponent,
     RouterLink,
-    ChevronSvgComponent,
     BasketDedikeeContentComponent,
     ExpandButtonComponent,
   ],
   templateUrl: './basket-recap.component.html',
   styleUrl: './basket-recap.component.scss',
+  // TODO: fix animation
   animations: [EXPAND_COLLAPSE_ANIMATION],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

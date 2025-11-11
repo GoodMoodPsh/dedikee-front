@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -13,7 +12,7 @@ import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 @Component({
   selector: 'app-numbered-expansion-panel',
   standalone: true,
-  imports: [CommonModule, NgbCollapse, FaIconComponent],
+  imports: [NgbCollapse, FaIconComponent],
   templateUrl: './numbered-expansion-panel.component.html',
   styleUrl: './numbered-expansion-panel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,4 +1,4 @@
-import { CommonModule, DOCUMENT, NgOptimizedImage } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -7,6 +7,7 @@ import {
   OnDestroy,
   Signal,
   signal,
+  DOCUMENT,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SwiperOptions } from 'swiper/types';

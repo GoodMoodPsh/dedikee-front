@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,7 +13,7 @@ import { ExpandButtonComponent } from '../expand-button/expand-button.component'
 @Component({
   selector: 'app-dedikee-warning',
   standalone: true,
-  imports: [CommonModule, ExpandButtonComponent, RouterLink],
+  imports: [ExpandButtonComponent, RouterLink],
   templateUrl: './dedikee-warning.component.html',
   styleUrl: './dedikee-warning.component.scss',
   animations: [EXPAND_COLLAPSE_ANIMATION],

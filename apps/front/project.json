@@ -28,6 +28,16 @@
           }
         ],
         "styles": ["apps/front/src/styles.scss"],
+        "stylePreprocessorOptions": {
+          "sass": {
+            "silenceDeprecations": [
+              "color-functions",
+              "global-builtin",
+              "import",
+              "mixed-decls"
+            ]
+          }
+        },
         "scripts": []
       },
       "configurations": {
@@ -73,7 +83,8 @@
           "buildTarget": "front:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "defaultConfiguration": "development",
+      "continuous": true
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
@@ -91,7 +102,8 @@
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/{projectName}"],
       "options": {
-        "jestConfig": "apps/front/jest.config.ts"
+        "jestConfig": "apps/front/jest.config.ts",
+        "tsConfig": "apps/front/tsconfig.spec.json"
       }
     },
     "serve-static": {

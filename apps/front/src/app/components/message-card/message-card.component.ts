@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +10,7 @@ import { ArrowRightSvgComponent } from '../svg/arrow-right-svg.component';
 @Component({
   selector: 'app-message-card',
   standalone: true,
-  imports: [CommonModule, ArrowRightSvgComponent, RouterLink],
+  imports: [ArrowRightSvgComponent, RouterLink],
   templateUrl: './message-card.component.html',
   styleUrl: './message-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

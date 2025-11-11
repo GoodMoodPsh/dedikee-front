@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -16,7 +15,6 @@ import { FormLabelComponent } from '../form-label/form-label.component';
   selector: 'app-dropdown',
   standalone: true,
   imports: [
-    CommonModule,
     EmoLabelComponent,
     NgOptionComponent,
     NgSelectComponent,

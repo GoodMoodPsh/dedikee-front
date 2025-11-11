@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -41,7 +40,7 @@ interface InformationForm {
 @Component({
   selector: 'app-tunnel-information',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormLabelComponent, RouterLink],
+  imports: [ReactiveFormsModule, FormLabelComponent, RouterLink],
   templateUrl: './tunnel-information.component.html',
   styleUrl: './tunnel-information.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

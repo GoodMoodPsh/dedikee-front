@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -30,7 +29,7 @@ import {
 @Component({
   selector: 'app-tunnel-payment',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './tunnel-payment.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

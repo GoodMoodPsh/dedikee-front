@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,7 +17,6 @@ import { TrashSvgComponent } from '../svg/trash-svg.component';
   selector: 'app-delete-basket-item-modal',
   standalone: true,
   imports: [
-    CommonModule,
     CloseSvgComponent,
     BasketDedikeeContentComponent,
     PricePipe,

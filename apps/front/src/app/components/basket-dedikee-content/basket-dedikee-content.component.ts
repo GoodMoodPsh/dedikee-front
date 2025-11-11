@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,7 +17,7 @@ import { EmoLabelComponent } from '../emo-label/emo-label.component';
 @Component({
   selector: 'app-basket-dedikee-content',
   standalone: true,
-  imports: [CommonModule, EmoLabelComponent],
+  imports: [EmoLabelComponent],
   templateUrl: './basket-dedikee-content.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

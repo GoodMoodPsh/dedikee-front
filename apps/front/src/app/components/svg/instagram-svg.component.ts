@@ -4,12 +4,11 @@ import {
   input,
   InputSignal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-instagram-svg',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `
     <svg
       width="41"

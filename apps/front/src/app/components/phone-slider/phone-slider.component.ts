@@ -1,4 +1,4 @@
-import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +11,7 @@ import { SwiperComponent } from '../swiper/swiper.component';
 @Component({
   selector: 'app-phone-slider',
   standalone: true,
-  imports: [CommonModule, SwiperComponent, NgOptimizedImage],
+  imports: [SwiperComponent, NgOptimizedImage],
   templateUrl: './phone-slider.component.html',
   styleUrl: './phone-slider.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

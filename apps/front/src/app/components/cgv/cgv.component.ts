@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,7 +14,6 @@ import { TextWithArrowComponent } from '../text-with-arrow/text-with-arrow.compo
   selector: 'app-cgv',
   standalone: true,
   imports: [
-    CommonModule,
     ChevronSvgComponent,
     NumberedExpansionPanelComponent,
     ArrowRightSvgComponent,

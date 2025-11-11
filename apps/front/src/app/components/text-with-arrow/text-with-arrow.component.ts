@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +10,7 @@ import { ArrowRightSvgComponent } from '../svg/arrow-right-svg.component';
 @Component({
   selector: 'app-text-with-arrow',
   standalone: true,
-  imports: [CommonModule, ArrowRightSvgComponent],
+  imports: [ArrowRightSvgComponent],
   templateUrl: './text-with-arrow.component.html',
   styleUrl: './text-with-arrow.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

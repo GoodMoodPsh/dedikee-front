@@ -5,7 +5,7 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import { CommonModule } from '@angular/common';
+
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,7 +21,7 @@ import { ChevronSvgComponent } from '../svg/chevron-svg.component';
 @Component({
   selector: 'app-expand-button',
   standalone: true,
-  imports: [CommonModule, ChevronSvgComponent],
+  imports: [ChevronSvgComponent],
   templateUrl: './expand-button.component.html',
   styleUrls: ['./expand-button.component.scss'],
   animations: [

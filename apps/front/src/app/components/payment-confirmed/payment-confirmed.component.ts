@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,12 +24,7 @@ const MAXIMUM_RECIPIENTS_TO_DISPLAY = 2;
 @Component({
   selector: 'app-payment-confirmed',
   standalone: true,
-  imports: [
-    CommonModule,
-    EmoLabelComponent,
-    NgbTooltip,
-    MessageCardWithAbsoluteImgComponent,
-  ],
+  imports: [EmoLabelComponent, NgbTooltip, MessageCardWithAbsoluteImgComponent],
   templateUrl: './payment-confirmed.component.html',
   styleUrls: ['./payment-confirmed.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

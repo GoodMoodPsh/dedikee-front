@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, input, InputSignal } from '@angular/core';
 import { FacebookSvgComponent } from '../svg/facebook-svg.component';
 import { InstagramSvgComponent } from '../svg/instagram-svg.component';
@@ -10,7 +9,6 @@ import { YoutubeSvgComponent } from '../svg/youtube-svg.component';
   selector: 'app-socials',
   standalone: true,
   imports: [
-    CommonModule,
     XSvgComponent,
     YoutubeSvgComponent,
     InstagramSvgComponent,

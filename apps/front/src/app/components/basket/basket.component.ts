@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,23 +17,16 @@ import { OrderService } from '../../services/order.service';
 import { BasketDedikeeContentComponent } from '../basket-dedikee-content/basket-dedikee-content.component';
 import { BasketRecapComponent } from '../basket-recap/basket-recap.component';
 import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
-import { EmoLabelComponent } from '../emo-label/emo-label.component';
 import { MessageCardComponent } from '../message-card/message-card.component';
-import { SubmittableInputComponent } from '../submittable-input/submittable-input.component';
-import { AttachMailSvgComponent } from '../svg/attach-mail-svg.component';
 import { TrashSvgComponent } from '../svg/trash-svg.component';
 
 @Component({
   selector: 'app-basket',
   standalone: true,
   imports: [
-    CommonModule,
     PricePipe,
-    EmoLabelComponent,
     RouterLink,
     MessageCardComponent,
-    SubmittableInputComponent,
-    AttachMailSvgComponent,
     BasketRecapComponent,
     BasketDedikeeContentComponent,
     DedikeeWarningComponent,

@@ -4,12 +4,11 @@ import {
   input,
   InputSignal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-x-svg',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `
     <svg
       xmlns="http://www.w3.org/2000/svg"

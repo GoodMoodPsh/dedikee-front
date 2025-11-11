@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,7 +8,7 @@ import {
 @Component({
   selector: 'app-logo-svg',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `
     <svg
       width="62"

@@ -1,5 +1,5 @@
 import { animate, style, transition, trigger } from '@angular/animations';
-import { CommonModule, DOCUMENT, ViewportScroller } from '@angular/common';
+import { CommonModule, ViewportScroller } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,7 +8,6 @@ import {
   effect,
   HostListener,
   inject,
-  Inject,
   input,
   InputSignal,
   OnInit,
@@ -74,14 +73,17 @@ interface MenuLink {
 export class HeaderComponent implements OnInit {
   private readonly basketService: BasketService = inject(BasketService);
   private readonly headerService = inject(HeaderService);
+  private readonly viewportScroller = inject(ViewportScroller);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   isMenuOpen: Signal<boolean> = this.headerService.isMenuOpen;
   type: InputSignal<ThemeType> = input('dark' as ThemeType);
   scrollEffect: InputSignal<boolean> = input(false);
   headerStyle: WritableSignal<Record<string, string>> = signal({});
 
-  private readonly colorBlack: Signal<string>;
-  private readonly colorWhite: Signal<string>;
+  private readonly colorBlack: Signal<string> = signal(BLACK_COLOR);
+  private readonly colorWhite: Signal<string> = signal(WHITE_COLOR);
 
   svgColor: Signal<string> = computed(() => {
     return this.type() === 'dark' ? this.colorWhite() : this.colorBlack();
@@ -93,32 +95,21 @@ export class HeaderComponent implements OnInit {
   ]);
   isBasketFilled: Signal<boolean> = this.basketService.isBasketFilled;
 
-  constructor(
-    @Inject(DOCUMENT) private document: Document,
-    private viewportScroller: ViewportScroller,
-    private router: Router,
-    private destroyRef: DestroyRef
-  ) {
-    this.colorBlack = signal(BLACK_COLOR);
-    this.colorWhite = signal(WHITE_COLOR);
+  constructor() {
+    effect(() => {
+      const scrollEffect = this.scrollEffect();
+      const type = this.type();
+      const headerColor =
+        type === 'dark' ? this.colorBlack() : this.colorWhite();
 
-    effect(
-      () => {
-        const scrollEffect = this.scrollEffect();
-        const type = this.type();
-        const headerColor =
-          type === 'dark' ? this.colorBlack() : this.colorWhite();
-
-        if (!scrollEffect) {
-          this.headerStyle.set({
-            background: headerColor,
-          });
-        } else {
-          this.computeHeaderColor();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+      if (!scrollEffect) {
+        this.headerStyle.set({
+          background: headerColor,
+        });
+      } else {
+        this.computeHeaderColor();
+      }
+    });
   }
 
   ngOnInit(): void {
