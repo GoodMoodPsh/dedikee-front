@@ -25,7 +25,7 @@ export const appRoutes: Route[] = [
             (m) => m.MyDedicationComponent
           ),
         resolve: {
-          canAddDedication: () =>
+          areDedicationsAvailable: () =>
             inject(AvailabilityService).fetchDedicationsAvailability(),
         },
         runGuardsAndResolvers: 'always',

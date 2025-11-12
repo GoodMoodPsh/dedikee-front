@@ -5,15 +5,16 @@ import {
   Component,
   computed,
   DestroyRef,
+  DOCUMENT,
   inject,
   input,
   InputSignal,
+  linkedSignal,
   OnDestroy,
   OnInit,
   signal,
   Signal,
   WritableSignal,
-  DOCUMENT,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -129,7 +130,8 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   private newsletterService = inject(NewsletterService);
 
   orderItem: InputSignal<OrderItem | undefined> = input();
-  canAddDedication: InputSignal<boolean> = input(true);
+  areDedicationsAvailable: InputSignal<boolean> = input(true);
+  canAddDedication = linkedSignal(() => this.areDedicationsAvailable());
 
   form: FormGroup<DedicationForm> = this.fb.group({
     type: [null as unknown as DedicationType, Validators.required],
@@ -301,16 +303,27 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       dedication,
     };
 
-    await this.orderService.putItemIntoOrder(orderItem);
+    try {
+      await this.orderService.putItemIntoOrder(orderItem);
 
-    this.form.reset({
-      recipient: DedicationRecipient.relative,
-    });
-    this.router.navigate(['ma-dedikee']);
-    this.toastrService.success(
-      '',
-      'Votre dedikee a bien été ajoutée au panier'
-    );
+      this.form.reset({
+        recipient: DedicationRecipient.relative,
+      });
+      this.router.navigate(['ma-dedikee']);
+      this.toastrService.success(
+        '',
+        'Votre dedikee a bien été ajoutée au panier'
+      );
+    } catch (e) {
+      if (e instanceof HttpErrorResponse && e.status === 409) {
+        this.canAddDedication.set(false);
+      }
+
+      this.toastrService.error(
+        '',
+        'Désolé nous ne pouvons pas ajouter de dedikee à votre panier pour le moment, veuillez réessayer ultérieurement'
+      );
+    }
   }
 
   async notifyMe(): Promise<void> {
