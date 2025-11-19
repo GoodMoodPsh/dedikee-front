@@ -1,5 +1,10 @@
 <app-swiper [slides]="slides()">
   <ng-template let-slide>
-    <img class="phone-slide-img" [ngSrc]="slide" alt="slide image" fill />
+    <img
+      class="phone-slide-img object-fit-contain"
+      [ngSrc]="slide"
+      alt="slide image"
+      fill
+    />
   </ng-template>
 </app-swiper>
