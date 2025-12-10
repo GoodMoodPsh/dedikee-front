@@ -8,6 +8,7 @@
 
     <form
       class="col-12 col-md-8 col-lg-6 px-lg-5 px-md-2_5 pt-3_75 mb-3_75"
+      id="my-dedication-form"
       [formGroup]="form"
       (submit)="onSubmit()"
     >
@@ -189,9 +190,36 @@
         <div class="mb-2_5">
           <app-dedikee-warning [isCollapsible]="true" />
         </div>
+
+        <button
+          type="submit"
+          class="btn btn-dark w-100 submit-btn text-uppercase align-items-center d-flex justify-content-center mb-2_5"
+          [disabled]="form.invalid"
+        >
+          <app-basket-svg class="me-0_75" />
+          <span>ajouter au panier</span>
+          <span class="mx-1">&bull;</span>
+          <span>{{ price() }}€</span>
+        </button>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex flex-row align-items-center">
+              <img src="/images/svg/attach-mail.svg" alt="attach mail" />
+              <p class="ms-1 h6 mb-0 text-uppercase">
+                Livraison sous 15 jours max
+              </p>
+            </div>
+
+            <p class="ms-2_5 mb-0 body-regular">
+              Tayc et nos équipes font leur possible pour te livrer ta dedikee
+              au plus vite !
+            </p>
+          </div>
+        </div>
       } @else {
         <div
-          class="mb-2_5 flat-card border-radius-1_5 p-1_5 d-flex flex-row app-gap-1"
+          class="mb-2_5 card border-radius-1_5 p-1_5 d-flex flex-row app-gap-1"
         >
           <div>🔴</div>
           <div>
@@ -201,6 +229,14 @@
               Mais nous t'enverrons un e-mail dès que les DEDIKEE seront de
               nouveau disponible.
             </div>
+
+            <div class="body-small-all mt-1_5">
+              Si tu étais en train de personnaliser ta Dedikee,
+              <span class="fw-semibold">pas de panique</span> ! <br />
+              Nous avons sauvegardé tes infos et tu les retrouvera une fois le
+              stock de retour.
+            </div>
+
             <div class="mt-1_5 notify-me-container">
               <app-submittable-input
                 placeholder="Adresse e-mail"
@@ -213,33 +249,6 @@
           </div>
         </div>
       }
-
-      <button
-        type="submit"
-        class="btn btn-dark w-100 submit-btn text-uppercase align-items-center d-flex justify-content-center mb-2_5"
-        [disabled]="form.invalid"
-      >
-        <app-basket-svg class="me-0_75" />
-        <span>ajouter au panier</span>
-        <span class="mx-1">&bull;</span>
-        <span>{{ price() }}€</span>
-      </button>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="d-flex flex-row align-items-center">
-            <img src="/images/svg/attach-mail.svg" alt="attach mail" />
-            <p class="ms-1 h6 mb-0 text-uppercase">
-              Livraison sous 15 jours max
-            </p>
-          </div>
-
-          <p class="ms-2_5 mb-0 body-regular">
-            Tayc et nos équipes font leur possible pour te livrer ta dedikee au
-            plus vite !
-          </p>
-        </div>
-      </div>
     </form>
   </div>
 </section>

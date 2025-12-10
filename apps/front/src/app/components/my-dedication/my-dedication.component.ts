@@ -317,11 +317,15 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     } catch (e) {
       if (e instanceof HttpErrorResponse && e.status === 409) {
         this.canAddDedication.set(false);
+        this.document.querySelector('#my-dedication-form')?.scrollIntoView();
+        // this.router.navigate(['ma-dedikee']);
+        // TODO: fix scroll issue
       }
 
       this.toastrService.error(
-        '',
-        'Désolé nous ne pouvons pas ajouter de dedikee à votre panier pour le moment, veuillez réessayer ultérieurement'
+        'Désolé, nous ne pouvons pas ajouter de Dedikee à votre panier. Veuillez réessayer ultérieurement ou demandez une alerte.',
+        'IL SEMBLERAIT QU’IL N’Y AI PLUS DE STOCK DE DEDIKEE ENTRE TEMPS.',
+        { timeOut: 10_000 }
       );
     }
   }
