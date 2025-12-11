@@ -5,6 +5,7 @@ import { environment } from '../environments/environment';
 import { availableOrderGuard } from './guards/available-order.guard';
 import { AvailabilityService } from './services/availability.service';
 import { BasketService } from './services/basket.service';
+import { DedicationService } from './services/dedication.service';
 import { OrderService } from './services/order.service';
 
 export const appRoutes: Route[] = [
@@ -49,6 +50,21 @@ export const appRoutes: Route[] = [
           import('./components/my-dedication/my-dedication.component').then(
             (m) => m.MyDedicationComponent
           ),
+      },
+      {
+        path: ':dedicationId/telechargement',
+        loadComponent: () =>
+          import(
+            './components/dedikee-download/dedikee-download.component'
+          ).then((m) => m.DedikeeDownloadComponent),
+        resolve: {
+          dedication: (route: ActivatedRouteSnapshot) => {
+            const dedicationService = inject(DedicationService);
+            return dedicationService.getFinalizedDedication(
+              route.params['dedicationId']
+            );
+          },
+        },
       },
     ],
   },

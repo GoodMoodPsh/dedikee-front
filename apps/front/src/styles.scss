@@ -290,6 +290,30 @@ button[type='submit'] {
   }
 }
 
+a.btn {
+  @extend button, .btn;
+
+  &.btn-sm {
+    @extend .btn-sm;
+  }
+
+  &.btn-primary {
+    @extend .btn-primary;
+  }
+
+  &.btn-outline-light {
+    @extend .btn-outline-light;
+  }
+
+  &.btn-dark {
+    @extend .btn-dark;
+  }
+
+  &.hover-dark {
+    @extend .hover-dark;
+  }
+}
+
 @media (max-width: $md-breakpoint) {
   button.btn {
     padding: $btn-padding-y-sm $btn-padding-x-sm;
@@ -345,11 +369,11 @@ button[type='submit'] {
     }
 
     &.hover-dark:hover {
-      background: $dark;
-      border-color: $dark;
+      background: $dark !important;
+      border-color: $dark !important;
 
       svg {
-        fill: $white;
+        fill: $white !important;
       }
     }
   }

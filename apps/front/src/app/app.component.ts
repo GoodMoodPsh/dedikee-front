@@ -1,16 +1,16 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
+  DOCUMENT,
   effect,
   inject,
   OnInit,
   Signal,
-  DOCUMENT,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
+import { faCircleArrowDown } from '@fortawesome/free-solid-svg-icons/faCircleArrowDown';
 import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus';
 import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay';
 import { faPlus } from '@fortawesome/free-solid-svg-icons/faPlus';
@@ -33,7 +33,6 @@ export class AppComponent implements OnInit {
   private readonly faIconLibrary = inject(FaIconLibrary);
   private readonly headerService: HeaderService = inject(HeaderService);
   private readonly ngxUiLoaderService = inject(NgxUiLoaderService);
-  private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
 
   headerType: Signal<ThemeType> = this.headerService.headerType;
@@ -61,5 +60,6 @@ export class AppComponent implements OnInit {
     this.faIconLibrary.addIcons(faPlay);
     this.faIconLibrary.addIcons(faPlus);
     this.faIconLibrary.addIcons(faMinus);
+    this.faIconLibrary.addIcons(faCircleArrowDown);
   }
 }

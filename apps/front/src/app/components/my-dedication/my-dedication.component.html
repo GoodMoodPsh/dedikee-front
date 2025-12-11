@@ -15,12 +15,14 @@
       <div class="mb-2_5">
         <h1 class="h1">Ma dédikee</h1>
 
-        <div class="h2 text-lowercase fw-normal">
-          @if (!form.dirty) {
-            <span>à partir de </span>
-          }
-          {{ price() }}€
-        </div>
+        @if (canAddDedication()) {
+          <div class="h2 text-lowercase fw-normal">
+            @if (!form.dirty) {
+              <span>à partir de </span>
+            }
+            {{ price() }}€
+          </div>
+        }
       </div>
 
       @if (canAddDedication()) {
@@ -233,7 +235,7 @@
             <div class="body-small-all mt-1_5">
               Si tu étais en train de personnaliser ta Dedikee,
               <span class="fw-semibold">pas de panique</span> ! <br />
-              Nous avons sauvegardé tes infos et tu les retrouvera une fois le
+              Nous avons sauvegardé tes infos et tu les retrouveras une fois le
               stock de retour.
             </div>
 

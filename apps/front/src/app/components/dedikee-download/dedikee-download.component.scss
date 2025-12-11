@@ -1,0 +1,48 @@
+@import '../../../styles/variables';
+
+.dedication-container {
+  margin-bottom: -1px;
+}
+
+.tag {
+  border-radius: 3.75rem;
+  padding: 0.88rem 1.5rem;
+  border: 1px solid $grey;
+}
+
+.my-dedikee-anchor-container {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.25rem;
+  border-radius: 50%;
+  top: -1.5rem;
+  left: calc(50% - 1.5rem);
+
+  a {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    padding: 0;
+    transform: rotate(90deg);
+  }
+}
+
+.buttons-container {
+  gap: 1rem 0;
+}
+
+@media (min-width: $md-breakpoint) {
+  .gradient-blue-background-img {
+    margin-bottom: -5rem;
+
+    > div {
+      padding-bottom: 10rem;
+    }
+  }
+
+  .dedication-container {
+    margin-bottom: 0;
+    border-radius: 1.5rem;
+  }
+}

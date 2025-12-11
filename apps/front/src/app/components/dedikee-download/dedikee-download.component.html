@@ -1,0 +1,97 @@
+<section class="header-space gradient-blue-background-img">
+  <div class="container-xxl g-0 mt-2_5 px-md-2_5 px-lg-5">
+    <div class="row g-0">
+      <div
+        class="col-12 d-flex align-items-center justify-content-center mb-7_5 col-md-6 mb-md-0"
+      >
+        <app-player
+          [src]="dedication().videoUrl"
+          (loadingFailed)="onLoadingFailed()"
+        />
+      </div>
+
+      <div class="col-12 col-md-6" id="ta-dedikee">
+        <div
+          class="bg-white corner-top pt-5 pb-2_5 dedication-container px-1_5 d-flex app-gap-2_5 flex-column position-relative"
+        >
+          <div class="my-dedikee-anchor-container bg-white d-md-none">
+            <a
+              class="btn btn-sm btn-dark align-content-center"
+              [routerLink]="['/ma-dedikee', dedication().id, 'telechargement']"
+              fragment="ta-dedikee"
+            >
+              <app-arrow-right-svg [color]="colorWhite()" />
+            </a>
+          </div>
+
+          <h1 class="h1 text-uppercase text-center">Ta dedikee</h1>
+
+          <div
+            class="d-flex justify-content-center align-items-center app-gap-1"
+          >
+            <span class="h8 text-uppercase">Pour</span>
+
+            <div class="tag">
+              <app-emo-label [name]="recipientEmoLabel()">
+                <span #label class="ms-0_75 h6 mb-0">
+                  {{ dedication().to }}
+                </span>
+              </app-emo-label>
+            </div>
+          </div>
+
+          <div class="row d-flex buttons-container">
+            <div class="col-12">
+              <a
+                class="btn btn-sm btn-primary hover-dark w-100 text-uppercase"
+                [href]="dedication().videoUrl"
+                target="_blank"
+                download
+                [class.disabled]="!isVideoValid()"
+              >
+                Télécharger ma dedikee
+                <fa-icon class="ms-0_75" icon="circle-arrow-down"></fa-icon>
+              </a>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <button
+                class="btn btn-sm btn-dark w-100 text-uppercase"
+                routerLink="/ma-dedikee"
+              >
+                une autre dedikee
+              </button>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <button
+                class="btn btn-sm btn-outline-dark w-100 text-uppercase"
+                disabled
+              >
+                créer un compte
+              </button>
+            </div>
+          </div>
+
+          <div class="flat-card border-radius-1_5 p-1_5">
+            <div class="d-flex flex-row app-gap-1">
+              <div>
+                <img src="/images/svg/warning-icon.svg" alt="warning icon" />
+              </div>
+              <div>
+                <p class="h6 text-uppercase">
+                  télécharge ta dedikee sous 1 mois !
+                </p>
+
+                <p class="body-small mb-0">
+                  Après ce délai, nous sommes contraints de supprimer ta Dedikee
+                  de nos archives.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
