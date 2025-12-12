@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -26,9 +27,10 @@ import { ArrowRightSvgComponent } from '../svg/arrow-right-svg.component';
   selector: 'app-dedikee-download',
   imports: [
     PlayerComponent,
-    EmoLabelComponent,
+    NgTemplateOutlet,
     RouterLink,
     ArrowRightSvgComponent,
+    EmoLabelComponent,
     FaIconComponent,
   ],
   templateUrl: './dedikee-download.component.html',

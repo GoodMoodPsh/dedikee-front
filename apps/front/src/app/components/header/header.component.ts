@@ -149,9 +149,13 @@ export class HeaderComponent implements OnInit {
       scrollY >= SCROLL_HEIGHT_THRESHOLD
         ? 1
         : scrollY / SCROLL_HEIGHT_THRESHOLD;
-    const style = {
+    const style: Record<string, string> = {
       background: `rgb(from ${headerColor} r g b / ${opacity.toFixed(1)})`,
     };
+
+    if (!scrollY) {
+      style['boxShadow'] = 'none';
+    }
     this.headerStyle.set(style);
   }
 }
