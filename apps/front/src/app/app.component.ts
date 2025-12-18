@@ -10,10 +10,13 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
-import { faCircleArrowDown } from '@fortawesome/free-solid-svg-icons/faCircleArrowDown';
-import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus';
-import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay';
-import { faPlus } from '@fortawesome/free-solid-svg-icons/faPlus';
+import {
+  faCircleArrowDown,
+  faMinus,
+  faPause,
+  faPlay,
+  faPlus,
+} from '@fortawesome/free-solid-svg-icons';
 import { NgxUiLoaderModule, NgxUiLoaderService } from 'ngx-ui-loader';
 import { distinctUntilChanged, map } from 'rxjs';
 import { FooterComponent } from './components/footer/footer.component';
@@ -61,5 +64,6 @@ export class AppComponent implements OnInit {
     this.faIconLibrary.addIcons(faPlus);
     this.faIconLibrary.addIcons(faMinus);
     this.faIconLibrary.addIcons(faCircleArrowDown);
+    this.faIconLibrary.addIcons(faPause);
   }
 }
