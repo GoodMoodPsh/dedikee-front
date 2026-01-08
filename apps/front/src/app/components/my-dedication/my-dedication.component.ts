@@ -130,7 +130,9 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   private newsletterService = inject(NewsletterService);
 
   orderItem: InputSignal<OrderItem | undefined> = input();
-  areDedicationsAvailable: InputSignal<boolean> = input(true);
+  areDedicationsAvailable: InputSignal<boolean> = input(true, {
+    transform: (v) => (v === undefined ? true : v),
+  });
   canAddDedication = linkedSignal(() => this.areDedicationsAvailable());
 
   form: FormGroup<DedicationForm> = this.fb.group({

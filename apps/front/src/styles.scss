@@ -305,6 +305,10 @@ a.btn {
     @extend .btn-outline-light;
   }
 
+  &.btn-outline-dark {
+    @extend .btn-outline-dark;
+  }
+
   &.btn-dark {
     @extend .btn-dark;
   }
