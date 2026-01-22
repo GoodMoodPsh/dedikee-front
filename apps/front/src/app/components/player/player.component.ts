@@ -16,6 +16,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { distinctUntilChanged, fromEvent, map, merge, startWith } from 'rxjs';
+import { BLACK_COLOR } from '../../constants/colors';
 import { FullScreenCollapseSvgComponent } from '../svg/full-screen-collapse-svg.component';
 import { FullScreenExpandSvgComponent } from '../svg/full-screen-expand-svg.component';
 import { SoundOffSvgComponent } from '../svg/sound-off-svg.component';
@@ -49,6 +50,7 @@ export class PlayerComponent implements OnInit {
   currentTime = signal(0);
   isFullScreen = signal(false);
   isMuted = signal(false);
+  canShowCentralButton = signal(true);
 
   videoNativeElement: Signal<HTMLVideoElement> = computed(
     () => this.video().nativeElement
@@ -63,6 +65,7 @@ export class PlayerComponent implements OnInit {
 
     return duration ? (currentTime / duration) * 100 : 0;
   });
+  colorBlack = signal(BLACK_COLOR);
 
   ngOnInit() {
     merge(
@@ -117,6 +120,7 @@ export class PlayerComponent implements OnInit {
   }
 
   playOrPause() {
+    this.canShowCentralButton.set(false);
     if (this.isPaused()) {
       this.videoNativeElement().play();
     } else {

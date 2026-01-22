@@ -59,6 +59,16 @@
       margin: 0 0.7rem;
     }
 
+    .central-button {
+      position: absolute;
+      width: 5rem;
+      height: 5rem;
+      padding: 0;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
     .player-controls {
       position: absolute;
       padding: 1rem;
@@ -90,9 +100,13 @@
 
     .progress-container {
       position: absolute;
-      bottom: 3.75rem;
+      top: 3.75rem;
       padding: 0 1.5rem 0 1.75rem;
       width: 100%;
+
+      &.full-screen {
+        top: 1.5rem;
+      }
 
       input[type='range'] {
         width: 100%;

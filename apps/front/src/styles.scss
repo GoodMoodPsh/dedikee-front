@@ -313,6 +313,10 @@ a.btn {
     @extend .btn-dark;
   }
 
+  &.btn-light {
+    @extend .btn-light;
+  }
+
   &.hover-dark {
     @extend .hover-dark;
   }
@@ -400,6 +404,10 @@ a.btn {
       background-color: $dark;
       border-color: $dark;
       color: $white;
+
+      svg {
+        fill: $white;
+      }
     }
   }
 

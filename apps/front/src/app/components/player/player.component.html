@@ -4,7 +4,14 @@
       <source [src]="src()" (error)="onError()" />
     </video>
 
-    @if (duration()) {
+    @if (canShowCentralButton()) {
+      <button
+        class="btn btn-primary hover-dark rounded-full central-button"
+        (click)="playOrPause()"
+      >
+        <fa-icon icon="play" size="xl" />
+      </button>
+    } @else if (duration()) {
       <div class="player-controls text-white w-100">
         <div class="d-flex justify-content-between align-items-center">
           <div class="d-flex align-items-center app-gap-1">
@@ -21,26 +28,62 @@
           </div>
 
           <div class="d-flex align-items-center app-gap-1">
-            <button class="btn btn-outline-light" (click)="toggleVolume()">
-              @if (isMuted()) {
-                <app-sound-off-svg />
-              } @else {
-                <app-sound-on-svg />
-              }
-            </button>
+            <div>
+              <button class="btn btn-outline-light" (click)="toggleVolume()">
+                @if (isMuted()) {
+                  <app-sound-off-svg />
+                } @else {
+                  <app-sound-on-svg />
+                }
+              </button>
+            </div>
 
-            <button class="btn btn-outline-light" (click)="toggleFullScreen()">
-              @if (isFullScreen()) {
-                <app-full-screen-collapse-svg />
-              } @else {
-                <app-full-screen-expand-svg />
-              }
-            </button>
+            <div>
+              <button
+                class="btn btn-outline-light"
+                (click)="toggleFullScreen()"
+              >
+                @if (isFullScreen()) {
+                  <app-full-screen-collapse-svg />
+                } @else {
+                  <app-full-screen-expand-svg />
+                }
+              </button>
+            </div>
+
+            @if (isFullScreen()) {
+              <a
+                class="d-none d-md-inline btn btn-sm btn-light w-100 text-uppercase"
+                [href]="src()"
+                target="_blank"
+                download
+              >
+                Télécharger la dedikee
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  [attr.fill]="colorBlack()"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="ms-0_75"
+                >
+                  <path
+                    d="M17.1582 12.0049L12.71 16.7217L12.0742 17.3955L12.002 17.4717L12.001 17.4727L11.9287 17.3955L11.293 16.7217L6.84375 12.0049L6.7793 11.9365L6.84375 11.8672L7.47949 11.1934L7.55176 11.1162L7.625 11.1934L11.4521 15.251L11.4521 1.04492L12.5508 1.04492L12.5508 15.25L16.3779 11.1934L16.4502 11.1162L16.5234 11.1934L17.1582 11.8672L17.2236 11.9365L17.1582 12.0049Z"
+                    stroke-width="0.2"
+                  />
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M0.813559 16.2754C1.26288 16.2754 1.62712 16.6395 1.62712 17.0886V22.3741H22.3729V17.0886C22.3729 16.6395 22.7371 16.2754 23.1864 16.2754C23.6358 16.2754 24 16.6395 24 17.0886V23.1872C24 23.6363 23.6358 24.0004 23.1864 24.0004H0.813559C0.364243 24.0004 0 23.6363 0 23.1872V17.0886C0 16.6395 0.364243 16.2754 0.813559 16.2754Z"
+                  />
+                </svg>
+              </a>
+            }
           </div>
         </div>
       </div>
 
-      <div class="progress-container">
+      <div class="progress-container" [class.full-screen]="isFullScreen()">
         <input
           type="range"
           min="0"
