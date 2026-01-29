@@ -28,6 +28,7 @@ export const appRoutes: Route[] = [
         resolve: {
           areDedicationsAvailable: () =>
             inject(AvailabilityService).fetchDedicationsAvailability(),
+          orderItem: () => inject(OrderService).retrieveTemporaryOrderItem(),
         },
         runGuardsAndResolvers: 'always',
       },

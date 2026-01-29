@@ -306,6 +306,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
     };
 
     try {
+      this.orderService.clearTemporaryOrderItem();
       await this.orderService.putItemIntoOrder(orderItem);
 
       this.form.reset({
@@ -318,6 +319,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       );
     } catch (e) {
       if (e instanceof HttpErrorResponse && e.status === 409) {
+        this.orderService.storeTemporaryOrderItem(orderItem);
         this.canAddDedication.set(false);
         this.document.querySelector('#my-dedication-form')?.scrollIntoView();
         // this.router.navigate(['ma-dedikee']);

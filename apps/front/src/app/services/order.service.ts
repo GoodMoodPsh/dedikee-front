@@ -5,11 +5,14 @@ import {
   CreateOrderItemPayload,
   CreateOrderItemPayloadType,
   CreateOrderPayload,
+  OrderItem,
 } from '../models/api';
 import { BasketService } from './basket.service';
 import { OrderApiService } from './order-api.service';
 
 type PutOrderItemPayload = CreateOrderItemPayload & { id?: string };
+
+const ORDER_ITEM_STORAGE_KEY = 'order-item';
 
 @Injectable({ providedIn: 'root' })
 export class OrderService {
@@ -99,6 +102,19 @@ export class OrderService {
     } else {
       await this.addOrderItem(putOrderItemPayload);
     }
+  }
+
+  storeTemporaryOrderItem(orderItem: PutOrderItemPayload) {
+    localStorage.setItem(ORDER_ITEM_STORAGE_KEY, JSON.stringify(orderItem));
+  }
+
+  retrieveTemporaryOrderItem(): OrderItem | undefined {
+    const stored = localStorage.getItem(ORDER_ITEM_STORAGE_KEY);
+    return stored ? (JSON.parse(stored) as OrderItem) : undefined;
+  }
+
+  clearTemporaryOrderItem(): void {
+    localStorage.removeItem(ORDER_ITEM_STORAGE_KEY);
   }
 
   async deleteOrderItem(itemId: string): Promise<void> {
