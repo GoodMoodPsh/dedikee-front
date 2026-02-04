@@ -9,8 +9,21 @@
         <span>✌️✨</span>
       </h2>
 
-      <div class="h6 text-center mt-1 mb-0">
+      <div class="h6 text-center mt-1 mb-2">
         Je m’occupe de ta dedikee et je t’envoie ça dès que possible
+      </div>
+
+      <div
+        class="d-flex gap-1 flex-column px-md-7_5 flex-lg-row justify-content-lg-center"
+      >
+        <a
+          class="btn btn-primary hover-dark btn-sm text-uppercase"
+          routerLink="/ma-dedikee"
+          >Faire une nouvelle commande</a
+        >
+        <a class="btn btn-dark btn-sm text-uppercase" routerLink="/"
+          >Retour à l'accueil</a
+        >
       </div>
     </div>
   </app-message-card-with-absolute-img>
@@ -108,6 +121,56 @@
           src="/images/webp/create-my-account.webp"
           alt="Create my account"
         />
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 mt-2_5 mt-lg-3_75">
+    <div class="card p-1 p-lg-2">
+      <div class="d-flex gap-1 align-items-center">
+        <img
+          ngSrc="/images/svg/gift.svg"
+          alt="gift"
+          width="64"
+          height="64"
+          class="d-none d-lg-block"
+        />
+
+        <div class="flex-grow-1">
+          <div class="d-flex align-items-center gap-1 mb-0_5">
+            <img
+              ngSrc="/images/svg/gift.svg"
+              alt="gift"
+              width="32"
+              height="32"
+              class="d-lg-none"
+            />
+            <div class="h5_6 text-uppercase message-title">
+              Ajouter une dedikee !
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 justify-content-between">
+            <div class="body-small">
+              Rendez un de vos proches heureux, ou faites vous un cadeau à vous
+              même.
+            </div>
+
+            <a
+              class="btn btn-dark btn-rounded btn-arrow d-lg-none"
+              routerLink="/ma-dedikee"
+            >
+              <app-arrow-right-svg color="white" />
+            </a>
+          </div>
+        </div>
+
+        <a
+          class="btn btn-dark btn-sm text-uppercase btn-arrow d-none d-lg-block"
+          routerLink="/ma-dedikee"
+        >
+          commander
+        </a>
       </div>
     </div>
   </div>
