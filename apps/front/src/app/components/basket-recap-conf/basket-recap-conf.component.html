@@ -1,0 +1,138 @@
+<div
+  class="bg-black recap text-white"
+  [ngClass]="{
+    collapsed: canToggle() && !isContentVisible(),
+    collapsible: canToggle()
+  }"
+>
+  @if (canToggle()) {
+    <button
+      type="button"
+      class="recap-mobile-header"
+      (click)="toggleRecap()"
+      [attr.aria-expanded]="isContentVisible()"
+    >
+      <span class="h5 text-uppercase recap-title m-0">Recap’</span>
+      <span class="recap-toggle-icon" [ngClass]="{ open: isContentVisible() }">
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+  >
+    <path
+      d="M6 9L12 15L18 9"
+      stroke="#BB33FF"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</span>
+    </button>
+  }
+
+  @if (!canToggle() || isContentVisible()) {
+    <div class="recap-content">
+      @if (!canToggle()) {
+        <div class="h5 text-uppercase recap-title m-0">
+          Recap’
+        </div>
+      }
+
+      @if (withItems() && items().length) {
+        <div
+          class="recap-items mt-1_5"
+          [ngClass]="{ 'has-scroll': items().length > 1 }"
+        >
+          @for (item of items(); track $index) {
+            <div class="recap-item">
+              <div class="d-flex justify-content-between align-items-start recap-item-header">
+                <div class="recap-item-title">Ma Dedikee</div>
+
+                @if (item.dedication) {
+                  <a
+                    class="recap-edit-link body-small"
+                    [routerLink]="['/', 'ma-dedikee', item.dedication.id]"
+                  >
+                    Modifier
+                  </a>
+                }
+              </div>
+
+              <div class="recap-item-lines">
+                @if (item.dedication?.type) {
+                  <div class="recap-line">
+                    <span class="emoji">🥳</span>
+                    <span class="body-small">
+                      {{ mapDedicationTypeLabel(item.dedication?.type) }}
+                    </span>
+                  </div>
+                }
+
+                @if (item.dedication?.to) {
+                  <div class="recap-line">
+                    <span class="emoji">💝</span>
+                    <span class="body-small">Pour “{{ item.dedication?.to }}”</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      <div class="mt-1_5">
+        <app-submittable-input-code
+          placeholder="Ajouter un code promo"
+        ></app-submittable-input-code>
+      </div>
+
+      <div class="my-2 recap-prices">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <div class="body-small text-grey">Sous-total</div>
+          <div class="price">{{ totalPriceExcludingTaxes() | appPrice }}</div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <div class="body-small text-grey d-flex align-items-center gap-1">
+            Taxes
+            <span class="tax-info">i</span>
+          </div>
+          <div class="price">
+            {{ (totalPrice() - totalPriceExcludingTaxes()) | appPrice }}
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center recap-total">
+          <div class="body-small">
+            <span class="fw-medium">Total</span> TVA incluse
+          </div>
+          <div class="total-price">{{ totalPrice() | appPrice }}</div>
+        </div>
+      </div>
+
+      <div class="delivery-banner d-flex align-items-center justify-content-center">
+        <app-attach-mail-svg color="#BB33FF" />
+        <span>Livraison sous 15 jours max</span>
+      </div>
+
+      @if (canValidate()) {
+        <button
+          class="btn btn-primary recap-button"
+          [disabled]="!totalPrice()"
+          routerLink="/ma-commande/mes-informations"
+        >
+          Valider mon panier
+        </button>
+      }
+    </div>
+
+    <div class="express-payment">
+      <div class="express-title">PAIEMENT EXPRESS</div>
+      <div class="paypal-button">
+        <img [src]="papypalUrl" alt="PayPal" />
+      </div>
+    </div>
+  }
+</div>

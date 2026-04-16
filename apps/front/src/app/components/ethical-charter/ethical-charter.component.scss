@@ -10,24 +10,28 @@
   padding: 0;
 }
 
+.bg {
+  background-color: #f6d9ff;
+}
+
 .ethical-charter-background {
   height: 17.5rem;
   background-image: url('/images/webp/ethical-charter-background.webp');
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: center center;
+  background-position: center;
   margin-bottom: -2.5rem;
 }
 
 .warning-container {
-  background-image: url('/images/webp/footer-stage-3.webp');
+  background-image: url('/images/jpg/charteetique.png');
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
 .system-update-upgrade {
-  background-image: url('/images/webp/stage.webp');
+  background-image: url('/images/jpg/charte3.png');
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -59,10 +63,18 @@
   padding-right: 1.5rem;
 
   .slide-img {
-    background-position: center;
+    background-position: center 30%;
     background-repeat: no-repeat;
     background-size: cover;
   }
+}
+
+.btn-primary {
+  color: $white;
+}
+
+.d-md-inline:hover {
+  border: none;
 }
 
 .profile-picture {
@@ -80,21 +92,40 @@
 }
 
 .music-links {
-  gap: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
 
-  .music-link {
-    img {
-      height: 1.5rem !important;
-    }
-  }
+.music-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.music-link img {
+  display: block;
+  height: 1.5rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .aspect-ratio-664-823 {
-  aspect-ratio: 664/823;
+  aspect-ratio: 664 / 823;
 }
 
 .aspect-ratio-1328-1645 {
-  aspect-ratio: 1328/1645;
+  aspect-ratio: 1328 / 1645;
+}
+
+.text {
+  padding-top: 2rem;
 }
 
 @media (min-width: $md-breakpoint) {
@@ -116,7 +147,7 @@
   }
 
   .limited-rights-assignment-slide-container {
-    width: 75vw;
+    width: 55vw;
     padding-left: 2.5rem;
     padding-right: 2.5rem;
   }
@@ -168,11 +199,37 @@
 
   .music-links {
     gap: 1.5rem 2.5rem;
-
-    .music-link {
-      img {
-        height: 1.5rem !important;
-      }
-    }
   }
+
+  .music-link img {
+    height: 1.75rem;
+  }
+}
+
+.bottom-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, 90rem);
+
+  background-color: #f6d9ff;
+  border-radius: 2.5rem 2.5rem 0 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.bottom-banner .arrow {
+  font-size: 1rem;
+  line-height: 1;
 }

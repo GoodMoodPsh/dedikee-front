@@ -1,87 +1,77 @@
-<header
-  [class]="
+<header [class]="
     'container-fluid d-flex align-items-center justify-content-between px-md-2_5 px-lg-5' +
     ' header-' +
     type()
   "
-  [ngStyle]="headerStyle()"
->
+  [ngStyle]="resolvedHeaderStyle()">
   <a routerLink="/" class="logo">
     <app-logo-svg [color]="svgColor()" />
   </a>
 
   <div class="d-inline-flex align-items-center">
-    <a
-      [class]="
-        'btn btn-sm text-uppercase me-2_5 d-none d-md-inline' +
-        ' btn-outline-' +
-        (type() === 'dark' ? 'light' : 'dark')
-      "
-      routerLink="ma-dedikee"
-    >
+    <a [class]="
+        'btn btn-sm text-uppercase me-2_5 d-none d-md-inline custom-outline-btn' +
+    ' btn-outline-' +
+    buttonOutlineTheme()
+  " routerLink="ma-dedikee">
       Commander ma dedikee
     </a>
 
-    <a
-      routerLink="mon-panier"
-      class="basket me-2_5 me-md-0"
-      [ngClass]="{ filled: isBasketFilled() }"
-    >
-      <app-basket-svg [color]="svgColor()" />
-    </a>
+ <a [routerLink]="accountLink()"  class="account me-2_5 d-md-inline-flex">
+  <app-account-svg [color]="svgColor()" />
+</a>
 
-    <button
-      type="button"
-      class="btn menu-btn border-0 p-0 d-md-none"
-      (click)="toggleMenu()"
-    >
+
+<a
+  routerLink="mon-panier"
+  class="basket me-2_5 me-md-0"
+  [ngClass]="{ filled: isBasketFilled() }"
+>
+  <app-basket-svg [color]="svgColor()" />
+</a>
+
+
+    <button type="button" class="btn menu-btn border-0 p-0 d-md-none" (click)="toggleMenu()">
       @if (isMenuOpen()) {
-        <app-close-svg [color]="svgColor()" />
+      <app-close-svg [color]="svgColor()" />
       } @else {
-        <app-burger-svg [color]="svgColor()" />
+      <app-burger-svg [color]="svgColor()" />
       }
     </button>
   </div>
 </header>
 
 @if (isMenuOpen()) {
-  <div
-    [class]="
+<div [class]="
       'menu d-md-none d-flex flex-column justify-content-between' +
       ' menu-' +
       type()
-    "
-    [@slideInOut]="isMenuOpen()"
-  >
-    <div class="container-fluid">
-      @for (menuLink of menuLinks(); track $index) {
-        <a
-          [routerLink]="menuLink.path"
-          [routerLinkActiveOptions]="{ exact: !!menuLink.exact }"
-          routerLinkActive="active"
-          class="h2 text-decoration-none hover-primary d-flex mb-2_5"
-        >
-          {{ menuLink.label }}
-        </a>
-      }
+    " [@slideInOut]="isMenuOpen()">
+  <div class="container-fluid">
+    @for (menuLink of menuLinks(); track $index) {
+    <a [routerLink]="menuLink.path" [routerLinkActiveOptions]="{ exact: !!menuLink.exact }" routerLinkActive="active"
+      class="h2 text-decoration-none hover-primary d-flex mb-2_5">
+      {{ menuLink.label }}
+    </a>
+    }
+  </div>
+
+  <div>
+    <div class="container-fluid mb-2_5">
+      <div class="h2 mb-1_5">Newsletter</div>
+
+      <div class="mb-2_5">
+        <app-newsletter-input [backgroundType]="type()" />
+      </div>
+
+      <div class="h2 mb-1_5">Social</div>
+
+      <app-socials [color]="svgColor()" />
     </div>
 
-    <div>
-      <div class="container-fluid mb-2_5">
-        <div class="h2 mb-1_5">Newsletter</div>
-
-        <div class="mb-2_5">
-          <app-newsletter-input [backgroundType]="type()" />
-        </div>
-
-        <div class="h2 mb-1_5">Social</div>
-
-        <app-socials [color]="svgColor()" />
-      </div>
-
-      <div class="bg-primary corner-top h2 text-center text-black py-1_5 mb-0">
-        100% Tayc
-      </div>
+    <div class="bg-primary corner-top h2 text-center text-black py-1_5 mb-0">
+      100% Tayc
     </div>
   </div>
+</div>
 }

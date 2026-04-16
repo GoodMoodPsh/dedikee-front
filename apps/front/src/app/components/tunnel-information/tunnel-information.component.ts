@@ -19,6 +19,7 @@ import { valueChangesWithInitial } from '../../functions/form';
 import { BillingInformation } from '../../models/api';
 import { OrderService } from '../../services/order.service';
 import { FormLabelComponent } from '../form-label/form-label.component';
+import { MessageCardComponent } from "../message-card/message-card.component";
 
 interface InformationForm {
   email: FormControl<string | null>;
@@ -40,7 +41,7 @@ interface InformationForm {
 @Component({
   selector: 'app-tunnel-information',
   standalone: true,
-  imports: [ReactiveFormsModule, FormLabelComponent, RouterLink],
+  imports: [ReactiveFormsModule, FormLabelComponent, RouterLink, MessageCardComponent],
   templateUrl: './tunnel-information.component.html',
   styleUrl: './tunnel-information.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -69,17 +70,88 @@ export class TunnelInformationComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.prefillFromConnectedUser();
+    this.prefillFromSavedBillingInformation();
+    this.setupSameEmailAddressSync();
+  }
+
+  private getConnectedUser(): any | null {
+    try {
+      const rawUser = localStorage.getItem('auth_user');
+      return rawUser ? JSON.parse(rawUser) : null;
+    } catch (error) {
+      console.error('Impossible de lire auth_user depuis le localStorage', error);
+      return null;
+    }
+  }
+
+private prefillFromConnectedUser(): void {
+  const connectedUser = this.getConnectedUser();
+
+  if (!connectedUser) {
+    return;
+  }
+
+  const profile = connectedUser.profile;
+  const address = profile?.address;
+
+  this.form.patchValue({
+    email: connectedUser.email ?? '',
+    sameEmailAddress: true,
+    recipientEmail: connectedUser.email ?? '',
+
+    firstName: profile?.firstName ?? '',
+    lastName: profile?.lastName ?? '',
+    companyName: '',
+
+    addressLine1: address?.line1 ?? '',
+    addressLine2: '',
+    postalCode: this.extractPostalCode(address?.postalCity) ?? '',
+    city: this.extractCity(address?.postalCity) ?? '',
+    countryCode: address?.country ?? '',
+    phoneNumber: profile?.phone ?? '',
+
+    subscribeToNewsletter:
+      profile?.preference === 'email' || profile?.preference === 'both',
+    subscribeToSms:
+      profile?.preference === 'sms' || profile?.preference === 'both',
+  });
+}
+
+private extractPostalCode(postalCity: string | null | undefined): string {
+  if (!postalCity) {
+    return '';
+  }
+
+  const match = postalCity.match(/^(\d{4,6})\s+(.*)$/);
+  return match ? match[1] : '';
+}
+
+private extractCity(postalCity: string | null | undefined): string {
+  if (!postalCity) {
+    return '';
+  }
+
+  const match = postalCity.match(/^(\d{4,6})\s+(.*)$/);
+  return match ? match[2] : postalCity;
+}
+
+  private prefillFromSavedBillingInformation(): void {
     const currentBillingInformation = this.orderService.billingInformation;
 
-    if (currentBillingInformation) {
-      this.form.patchValue({
-        ...currentBillingInformation,
-        sameEmailAddress:
-          currentBillingInformation.email ===
-          currentBillingInformation.recipientEmail,
-      });
+    if (!currentBillingInformation) {
+      return;
     }
 
+    this.form.patchValue({
+      ...currentBillingInformation,
+      sameEmailAddress:
+        currentBillingInformation.email ===
+        currentBillingInformation.recipientEmail,
+    });
+  }
+
+  private setupSameEmailAddressSync(): void {
     valueChangesWithInitial(this.form.controls.sameEmailAddress)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((sameEmailAddress) => {
@@ -99,7 +171,9 @@ export class TunnelInformationComponent implements OnInit {
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe((email) => {
-        this.form.patchValue({ recipientEmail: email });
+        this.form.patchValue({
+          recipientEmail: email,
+        });
       });
   }
 

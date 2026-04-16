@@ -1,6 +1,8 @@
-<form [formGroup]="form" (submit)="onSubmit()">
-  <h2 class="h2 mb-1_5 mb-md-2_5">Coordonnées de contact</h2>
 
+<form [formGroup]="form" (submit)="onSubmit()">
+<h2 class="h2 mb-1_5 mb-md-2_5 smaller-title">
+  Coordonnées de contact
+</h2>
   <div class="mb-1_5 mb-md-2_5">
     <app-form-label label="adresse e-mail" />
     <input
@@ -35,29 +37,29 @@
     />
   </div>
 
-  <h2 class="h2 mb-1_5 mb-md-2_5">Coordonnées de facturation</h2>
+  <h2 class="h2 mb-1_5 mb-md-2_5 smaller-title">Coordonnées de facturation</h2>
 
-  <div class="mb-1_5 mb-md-2_5">
+  <div class="form-row mb-1_5 mb-md-2_5">
+  <div class="form-col">
     <app-form-label label="prénom(s)" />
     <input
       formControlName="firstName"
-      name="firstName"
       type="text"
       class="form-control"
       placeholder="Prénom"
     />
   </div>
 
-  <div class="mb-1_5 mb-md-2_5">
+  <div class="form-col">
     <app-form-label label="nom de famille" />
     <input
       formControlName="lastName"
-      name="lastName"
       type="text"
       class="form-control"
       placeholder="Nom"
     />
   </div>
+</div>
 
   <div class="mb-1_5 mb-md-2_5">
     <app-form-label label="société" subLabel="Facultatif" />
@@ -92,27 +94,27 @@
     />
   </div>
 
-  <div class="mb-1_5 mb-md-2_5">
+ <div class="form-row mb-1_5 mb-md-2_5">
+  <div class="form-col small">
     <app-form-label label="code postal" />
     <input
       formControlName="postalCode"
-      name="postalCode"
       type="text"
       class="form-control"
       placeholder="NNNNN"
     />
   </div>
 
-  <div class="mb-1_5 mb-md-2_5">
+  <div class="form-col">
     <app-form-label label="Ville" />
     <input
       formControlName="city"
-      name="city"
       type="text"
       class="form-control"
       placeholder="Nom de la ville"
     />
   </div>
+</div>
 
   <div class="mb-1_5 mb-md-2_5">
     <app-form-label label="pays / region" />
@@ -166,7 +168,7 @@
     <div class="order-md-1">
       <button
         type="submit"
-        class="btn btn-primary hover-dark btn-sm text-uppercase w-100 mb-0_75"
+  class="btn btn-primary hover-dark btn-sm text-uppercase w-100 mb-0_75 text-white"
         [disabled]="form.invalid"
       >
         continuer vers le paiement

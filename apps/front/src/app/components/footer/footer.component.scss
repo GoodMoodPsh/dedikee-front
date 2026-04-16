@@ -7,6 +7,7 @@
 .footer-yellow-section-content {
   padding-top: 1.69rem;
   padding-bottom: 1.69rem;
+  color: #fff;
 }
 
 .newsletter {
@@ -51,7 +52,7 @@
       margin: 0 1.25rem;
       background-position: 50% 20%;
       background-repeat: no-repeat;
-      background-size: 175%;
+      background-size: 100%;
     }
 
     @media (min-width: $md-breakpoint) {

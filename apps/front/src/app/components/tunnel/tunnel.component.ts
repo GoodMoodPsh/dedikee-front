@@ -20,6 +20,8 @@ import { HeaderService } from '../../services/header.service';
 import { BasketRecapComponent } from '../basket-recap/basket-recap.component';
 import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
 import { LogoSvgComponent } from '../svg/logo-svg.component';
+import { MessageCardComponent } from "../message-card/message-card.component";
+import { BasketRecapConfComponent } from "../basket-recap-conf/basket-recap-conf.component";
 
 interface Step {
   label: string;
@@ -35,9 +37,11 @@ interface Step {
     RouterOutlet,
     RouterLink,
     LogoSvgComponent,
-    BasketRecapComponent,
+    BasketRecapConfComponent,
     DedikeeWarningComponent,
-  ],
+    MessageCardComponent,
+    BasketRecapConfComponent
+],
   templateUrl: './tunnel.component.html',
   styleUrl: './tunnel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,6 +57,9 @@ export class TunnelComponent implements OnInit, OnDestroy {
       startWith(this.router.url)
     )
   );
+  isInformationStep(): boolean {
+  return this.router.url.includes('/ma-commande/mes-informations');
+}
 
   steps: Signal<Step[]> = computed(() => {
     const url = this.url();

@@ -1,0 +1,310 @@
+@import '../../../styles/variables';
+
+.auth {
+  position: relative;
+  padding-top: $header-height;
+  overflow: visible; // ✅ important pour laisser le bg dépasser
+}
+
+/* ✅ le background déborde sous la section suivante (coin arrondi) */
+.auth__bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: -140px;
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  filter: saturate(0.95);
+  z-index: 0;
+}
+
+
+.auth__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    1200px 600px at 60% 40%,
+    rgba(0, 0, 0, 0.2),
+    rgba(0, 0, 0, 0.55)
+  );
+}
+
+/* ✅ ton contenu reste au-dessus */
+.auth__container {
+  position: relative;
+  z-index: 1;
+  padding: 3rem 1rem 6rem; // ⬅ augmente ici (était 4rem)
+
+}
+
+
+.auth__grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+/* ✅ taille commune des 2 blocs (desktop) */
+.left-card,
+.card {
+  width: min(460px, 100%);  /* même width */
+  height: 600px;            /* même height */
+  border-radius: 28px;      /* même radius */
+  box-sizing: border-box;
+}
+
+/* ✅ LEFT: l’image vient de [ngStyle] => on ne met PAS url() ici */
+.left-card {
+  /* ❌ retire aspect-ratio sinon ça contredit height */
+  /* aspect-ratio: 1 / 1; */
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* ✅ RIGHT: même dimensions + scroll si contenu dépasse */
+.card {
+  background: $white;
+  padding: 2.5rem 2.5rem 2rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.kicker {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 700;
+}
+
+.title {
+  margin: 0.4rem 0 0.8rem;
+  font-size: 1.8rem;
+  letter-spacing: 0.02em;
+  font-weight: 800;
+}
+
+.desc {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.55);
+  line-height: 1.5;
+  //max-width: 44ch;
+  font-weight: 400;
+  font-size: 8px;
+  font-family: 'Sinkin Sans', sans-serif;
+}
+
+.label {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  font-weight: 800;
+}
+
+.input {
+  width: 100%;
+  height: 54px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  outline: none;
+  font-size: 0.8rem;
+}
+
+.input:focus-visible {
+  border-color: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+.error {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #c0392b;
+  font-family: 'Sinkin Sans', sans-serif;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  height: 48px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;         // important
+  padding: 0 0.6rem;      
+}
+
+.btn--black {
+  background: $black;
+  color: $white;
+}
+
+.btn--yellow {
+  background: $primary;
+  color: $white;
+}
+
+.btn:disabled {
+  opacity: 0.9;
+  cursor: not-allowed;
+}
+
+.divider {
+  margin: 1.8rem 0 1rem;
+  position: relative;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.divider::before {
+  left: 0;
+}
+.divider::after {
+  right: 0;
+}
+
+.socials {
+  padding-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 2rem; /* un peu plus d'air comme Figma */
+}
+
+.social-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-btn svg {
+  width: 32px;   /* légèrement plus grand */
+  height: 32px;
+  display: block;
+}
+
+
+/* Hover élégant */
+.social-btn:hover {
+  background: #f5f5f5;
+  transform: translateY(-2px);
+}
+
+.mt-20 { margin-top: 20px; }
+
+.password-wrap {
+  position: relative;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.forgot {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #333;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn--full {
+  width: 100%;
+  margin-top: 22px;
+}
+
+
+/* Responsive */
+@media (max-width: 992px) {
+  .auth__grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+
+  }
+
+  .left-card,
+  .card {
+    width: min(560px, 92vw);
+    height: 600px; /* ✅ garde une hauteur => l’image ne peut pas “disparaître” */
+  }
+  .left-card{
+    display: none;
+  }
+
+  .card {
+    padding: 2rem 1.6rem 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+  .left-card,
+  .card {
+    width: min(460px, 92vw);
+    height: 600px; /* ✅ garde une hauteur => l’image ne peut pas “disparaître” */
+  }
+}
+/* ✅ si tu as une hauteur différente en desktop/tablette */
+@media (min-width: $md-breakpoint) {
+  .auth {
+    min-height: calc(100vh - #{$header-md-height});
+    padding-top: $header-md-height;
+  }
+}
+ 

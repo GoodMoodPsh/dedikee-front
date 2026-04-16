@@ -1,23 +1,24 @@
-<app-form-label
-  [label]="label()"
-  [subLabel]="subLabel()"
-  [noSubLabelTransform]="noSubLabelTransform()"
-></app-form-label>
+<div class="dropdown-wrapper">
+  <ng-select
+    id="type"
+    [searchable]="false"
+    [clearable]="false"
+    [placeholder]="placeholder() || ''"
+    [formControl]="control()"
+  >
+    @for (option of options(); track option.value) {
+      <ng-option [value]="option.value" [disabled]="option.disabled">
+        @if (option.emoLabel) {
+          <app-emo-label [name]="option.emoLabel"></app-emo-label>
+        } @else {
+          {{ option.label }}
+        }
+      </ng-option>
+    }
+  </ng-select>
 
-<ng-select
-  id="type"
-  [searchable]="false"
-  [clearable]="false"
-  [placeholder]="placeholder() || ''"
-  [formControl]="control()"
->
-  @for (option of options(); track option.value) {
-    <ng-option [value]="option.value" [disabled]="option.disabled">
-      @if (option.emoLabel) {
-        <app-emo-label [name]="option.emoLabel"></app-emo-label>
-      } @else {
-        {{ option.label }}
-      }
-    </ng-option>
-  }
-</ng-select>
+  <app-chevron-svg
+    class="custom-chevron"
+    [color]="'var(--bs-primary)'"
+  />
+</div>

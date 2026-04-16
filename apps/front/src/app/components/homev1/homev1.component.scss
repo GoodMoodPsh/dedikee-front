@@ -1,0 +1,158 @@
+.hero-dedikee {
+  position: relative;
+  min-height: 420px;
+ padding: 80px 80px 10px 120px;
+  border-bottom-left-radius: 60px;
+  border-bottom-right-radius: 60px;
+
+  overflow: hidden;
+
+  background-position: center;
+  background-size: cover;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items:center;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.hero-text {
+  max-width: 450px;
+}
+
+.hero-label {
+  color: #ffd600;
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.hero-text h1 {
+  color: white;
+  font-size: clamp(30px, 4vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.hero-cta {
+  margin-top: 16px;
+  font-size: 12px;
+  background: #ffd600;
+  border: none;
+  padding: 18px 36px;
+  border-radius: 40px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero-phone {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-phone img {
+  width: 260px;
+  transform: rotate(10deg) translate(30px, 20px);
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.4));
+  
+}
+@media (max-width: 1024px) {
+  .hero-dedikee {
+    min-height: 560px;
+    padding: 90px 32px 24px 48px;
+    border-bottom-left-radius: 42px;
+    border-bottom-right-radius: 42px;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-text {
+    max-width: 420px;
+  }
+
+  .hero-label {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(24px, 4.2vw, 36px);
+    line-height: 1.2;
+  }
+
+  .hero-cta {
+    margin-top: 18px;
+    font-size: 12px;
+    padding: 16px 28px;
+  }
+
+  .hero-phone {
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .hero-phone img {
+    width: 250px;
+    transform: rotate(9deg) translate(20px, 50px);
+  }
+}
+@media (max-width: 768px) {
+  .hero-dedikee {
+    min-height: 640px;
+    padding: 88px 20px 60px;
+    border-bottom-left-radius: 34px;
+    border-bottom-right-radius: 34px;
+    background-position: center;
+    overflow: visible;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .hero-text {
+    max-width: 320px;
+  }
+
+  .hero-label {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(16px, 5vw, 30px);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .hero-cta {
+    margin-top: 18px;
+    font-size: 12px;
+    padding: 15px 24px;
+    border-radius: 999px;
+    min-width: 245px;
+  }
+
+  .hero-phone {
+    width: 100%;
+    justify-content: center;
+    margin-top: -80px;
+    overflow: visible;
+  }
+
+  .hero-phone img {
+    width: 260px;
+    transform: rotate(0deg) translateY(160px);
+  }
+}

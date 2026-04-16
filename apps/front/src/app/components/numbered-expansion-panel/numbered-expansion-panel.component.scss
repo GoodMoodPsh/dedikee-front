@@ -5,9 +5,11 @@
   min-width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  border: 2px solid $black;
+  //border: 2px solid $black;
 }
-
+.bg{
+  background-color: #f6d9ff;
+}
 hr {
   border-color: $black;
   opacity: 1;

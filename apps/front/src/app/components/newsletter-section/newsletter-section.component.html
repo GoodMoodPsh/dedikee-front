@@ -1,0 +1,73 @@
+<section class="newsletter">
+
+  <div class="header">
+    <p class="label">NEWSLETTER</p>
+    <h2>RESTEZ AU COURANT</h2>
+  </div>
+
+  <div class="content">
+
+    <!-- Phones -->
+    <div class="phones">
+
+      @for (phone of phones; track $index) {
+
+        <div class="phone">
+
+          <img
+            [src]="phone"
+            alt="tayc phone"
+          />
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- Infos -->
+    <div class="infos">
+
+      <div class="info">
+        <span class="title">TAILLE VIDÉO :</span>
+        <span class="value">env. 3min</span>
+      </div>
+
+      <div class="info">
+        <span class="title">TEMPS D’ENVOI :</span>
+        <span class="value">1 semaine max.</span>
+      </div>
+
+      <div class="info">
+        <span class="title">TARIFS :</span>
+        <span class="value">à partir 10€</span>
+      </div>
+
+      <div class="occasions">
+
+        <span class="title">IDÉES D’OCCASIONS :</span>
+
+        <div class="chips">
+
+          @for (item of occasions; track item) {
+
+            <div class="chip">
+              {{ item }}
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+      <button class="cta">
+        COMMANDER MA DEDIKEE
+      </button>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,49 @@
+<div class="modal-backdrop" (click)="onClose()"></div>
+
+<div class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-profil-title">
+  <button
+    type="button"
+    class="close-btn"
+    (click)="onClose()"
+    aria-label="Fermer la fenêtre"
+  >
+    ×
+  </button>
+
+  <div class="subtitle">MON PROFIL</div>
+  <h2 id="edit-profil-title">MODIFIER TES<br />COORDONNÉES</h2>
+
+  <form [formGroup]="form" (ngSubmit)="confirm()">
+    <div class="field">
+      <label for="email">ADRESSE E-MAIL</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email" />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="firstName">PRÉNOM(S)</label>
+        <input id="firstName" type="text" formControlName="firstName" autocomplete="given-name" />
+      </div>
+
+      <div class="field">
+        <label for="lastName">NOM DE FAMILLE</label>
+        <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="phone">TÉLÉPHONE <span>Facultatif</span></label>
+      <input id="phone" type="tel" formControlName="phone" placeholder="10 chiffres" autocomplete="tel" />
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="onClose()">
+        ANNULER
+      </button>
+
+      <button type="submit" class="btn-primary" [disabled]="loading()">
+        {{ loading() ? 'ENVOI...' : 'CONFIRMER' }}
+      </button>
+    </div>
+  </form>
+</div>

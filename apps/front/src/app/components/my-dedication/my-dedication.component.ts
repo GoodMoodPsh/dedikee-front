@@ -287,7 +287,9 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       age,
       subType,
     } = this.form.value;
+      const userId = localStorage.getItem('userId');
     const dedication = {
+      appUserId: userId,
       type: type as unknown as CreateDedicationPayloadType,
       subType: subType as unknown as CreateDedicationPayloadSubType,
       recipient: recipient as unknown as CreateDedicationPayloadRecipient,

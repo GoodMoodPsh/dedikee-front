@@ -21,6 +21,7 @@ import { BasketDedikeeContentComponent } from '../basket-dedikee-content/basket-
 import { ExpandButtonComponent } from '../expand-button/expand-button.component';
 import { SubmittableInputComponent } from '../submittable-input/submittable-input.component';
 import { AttachMailSvgComponent } from '../svg/attach-mail-svg.component';
+import { SubmittableInputCodeComponent } from "../submittable-input-code/submittable-input-code.component";
 
 const MD_BREAKPOINT = 768;
 
@@ -31,11 +32,9 @@ const MD_BREAKPOINT = 768;
     CommonModule,
     AttachMailSvgComponent,
     PricePipe,
-    SubmittableInputComponent,
     RouterLink,
-    BasketDedikeeContentComponent,
-    ExpandButtonComponent,
-  ],
+    SubmittableInputCodeComponent
+],
   templateUrl: './basket-recap.component.html',
   styleUrl: './basket-recap.component.scss',
   // TODO: fix animation
@@ -44,6 +43,7 @@ const MD_BREAKPOINT = 768;
 })
 export class BasketRecapComponent {
   private readonly basketService = inject(BasketService);
+  readonly papypalUrl = '/images/jpg/PayPal.png';
 
   isCollapsible: InputSignal<boolean> = input(false);
   canValidate: InputSignal<boolean> = input(false);

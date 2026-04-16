@@ -45,6 +45,51 @@ header {
     }
   }
 }
+.account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 38px;
+
+  /* couleur par défaut de l’icône */
+  color: $white;
+
+  border-radius: 999px;
+  line-height: 0;
+
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* default color depending on header theme */
+.header-dark .account {
+  color: $white;
+}
+
+.header-light .account {
+  color: $black;
+}
+.header-transparent .account {
+  color: $white;
+}
+
+/* hover => jaune */
+.header-dark .account:hover,
+.header-light .account:hover, 
+.header-transparent .account:hover {
+  color: $primary;
+}
+
+/* focus clavier */
+.header-dark .account:focus-visible,
+.header-light .account:focus-visible,
+.header-transparent .account:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 3px;
+  color: $primary;
+}
+
 
 .menu {
   position: fixed;
@@ -82,6 +127,22 @@ header {
   background-color: $white;
 }
 
+/* nouveau thème transparent */
+.header-transparent {
+  background-color: transparent;
+  color: $white;
+  box-shadow: none;
+}
+
+.menu-transparent {
+  background-color: $black;
+  color: $white;
+}
+
+.custom-outline-btn:hover {
+  color: $white !important;
+}
+
 @media (min-width: $md-breakpoint) {
   header {
     height: $header-md-height;
@@ -99,3 +160,11 @@ header {
     }
   }
 }
+
+// ✅ uniquement l'account : espace avant le panier en desktop
+@media (min-width: $md-breakpoint) {
+  .account {
+    margin-right: 1.5rem; // équivalent visuel à ton me-2_5
+  }
+}
+

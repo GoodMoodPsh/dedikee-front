@@ -1,0 +1,331 @@
+.newsletter {
+  background: #f5f5f5;
+  padding: 160px 40px 110px;
+  margin-bottom: -120px;
+  margin-top: -80px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.label {
+  margin: 0 0 12px;
+  color: #f5cc00;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  color: #1f232b;
+  font-size: clamp(28px, 2vw, 36px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 50% 42%;
+  align-items: center;
+  gap: 12px;
+}
+
+.phones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.phone {
+  width: 240px;
+  flex: 0 0 auto;
+}
+.phone img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  //filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.2));
+}
+
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.title {
+  color: #9c9c9c;
+  letter-spacing: 0.14em;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.value {
+  color: #1f232b;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.occasions {
+  margin-top: 6px;
+}
+
+.occasions > .title {
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+}
+
+.chip {
+  border: 1.5px solid #d4d4d4;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  color: #1f232b;
+  background: transparent;
+}
+
+.cta {
+  margin-top: 10px;
+  width: 260px;
+  max-width: 100%;
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Desktop large */
+@media (min-width: 1600px) {
+  .phone {
+    width: 240px;
+  }
+
+  .content {
+    gap: 90px;
+  }
+}
+
+/* Tablette */
+@media (max-width: 1024px) {
+  .newsletter {
+    padding: 100px 0 140px;
+    overflow: hidden;
+  }
+
+  .header {
+    margin-bottom: 40px;
+    padding: 0 28px;
+  }
+
+  h2 {
+    font-size: clamp(24px, 3vw, 30px);
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .phones {
+    justify-content: center;
+    align-items: flex-end;
+    gap: 24px;
+    overflow: hidden;
+    width: 100%;
+    padding: 0;
+  }
+
+  .phone {
+    width: 360px;
+    flex: 0 0 auto;
+  }
+
+  .phone:first-child {
+    margin-left: -90px;
+  }
+
+  .phone:last-child {
+    margin-right: -90px;
+  }
+
+  .infos {
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+    padding: 0 28px;
+  }
+
+  .info {
+    justify-content: center;
+  }
+
+  .occasions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .chips {
+    justify-content: center;
+  }
+
+  .title {
+    font-size: 12px;
+  }
+
+  .value {
+    font-size: 12px;
+  }
+
+  .chip {
+    font-size: 14px;
+    padding: 12px 18px;
+  }
+
+  .cta {
+    width: 260px;
+    font-size: 12px;
+    padding: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .newsletter {
+    padding: 100px 20px 100px;
+  }
+
+  .header {
+    margin-bottom: 28px;
+  }
+
+  .label {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 32px;
+    line-height: 0.95;
+  }
+
+  .content {
+    gap: 28px;
+  }
+
+  .phones {
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .phone {
+    width: 220px;
+  }
+
+  .info {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .title {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  .value {
+    font-size: 12px;
+  }
+
+  .chips {
+    justify-content: center;
+    gap: 10px 12px;
+  }
+
+  .chip {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+
+  .cta {
+    width: 260px;
+    font-size: 12px;
+    padding: 16px 18px;
+  }
+}
+
+/* Petit mobile */
+@media (max-width: 480px) {
+  .newsletter {
+    padding: 160px 16px 150px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  .phones {
+    gap: 4px;
+  }
+
+  .phone {
+    width: 220px;
+  }
+
+  .infos {
+    gap: 18px;
+  }
+
+  .info {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .title {
+    font-size: 10px;
+  }
+
+  .value {
+    font-size: 12px;
+  }
+
+  .chip {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  .cta {
+    width: 260px;
+    font-size: 12px;
+    padding: 14px 16px;
+  }
+}

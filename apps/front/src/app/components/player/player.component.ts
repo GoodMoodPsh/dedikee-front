@@ -21,6 +21,7 @@ import { FullScreenCollapseSvgComponent } from '../svg/full-screen-collapse-svg.
 import { FullScreenExpandSvgComponent } from '../svg/full-screen-expand-svg.component';
 import { SoundOffSvgComponent } from '../svg/sound-off-svg.component';
 import { SoundOnSvgComponent } from '../svg/sound-on-svg.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-player',
@@ -30,6 +31,7 @@ import { SoundOnSvgComponent } from '../svg/sound-on-svg.component';
     FullScreenCollapseSvgComponent,
     SoundOffSvgComponent,
     SoundOnSvgComponent,
+    CommonModule
   ],
   templateUrl: './player.component.html',
   styleUrl: './player.component.scss',
@@ -66,6 +68,7 @@ export class PlayerComponent implements OnInit {
     return duration ? (currentTime / duration) * 100 : 0;
   });
   colorBlack = signal(BLACK_COLOR);
+
 
   ngOnInit() {
     merge(

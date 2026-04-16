@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { OrderItem } from '../../models/api';
+import { Dedication, DedicationPrice, OrderItem } from '../../models/api';
 import { PricePipe } from '../../pipes/price.pipe';
 import { BasketService } from '../../services/basket.service';
 import { HeaderService } from '../../services/header.service';
@@ -19,6 +19,8 @@ import { BasketRecapComponent } from '../basket-recap/basket-recap.component';
 import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
 import { MessageCardComponent } from '../message-card/message-card.component';
 import { TrashSvgComponent } from '../svg/trash-svg.component';
+import { CommonModule } from '@angular/common';
+import { BasketSvgComponent } from "../svg/basket-svg.component";
 
 @Component({
   selector: 'app-basket',
@@ -31,7 +33,9 @@ import { TrashSvgComponent } from '../svg/trash-svg.component';
     BasketDedikeeContentComponent,
     DedikeeWarningComponent,
     TrashSvgComponent,
-  ],
+    CommonModule,
+    BasketSvgComponent
+],
   templateUrl: './basket.component.html',
   styleUrl: './basket.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -72,4 +76,7 @@ export class BasketComponent implements OnInit, OnDestroy {
       this.toastrService.success('', 'Cet article a bien été supprimé');
     });
   }
+ isPersonalized(dedication: Dedication): boolean {
+  return dedication.price !== DedicationPrice.standard;
+}
 }

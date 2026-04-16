@@ -7,6 +7,11 @@ import { AvailabilityService } from './services/availability.service';
 import { BasketService } from './services/basket.service';
 import { DedicationService } from './services/dedication.service';
 import { OrderService } from './services/order.service';
+import { RegisterComponent } from './components/register/register.component';
+import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
+import { ForgetPasswoerdComponent } from './components/forget-passwoerd/forget-passwoerd.component';
+import { authGuard } from './guards/auth.guard';
+import { NewsletterSectionComponent } from './components/newsletter-section/newsletter-section.component';
 
 export const appRoutes: Route[] = [
   {
@@ -136,8 +141,53 @@ export const appRoutes: Route[] = [
     loadComponent: () =>
       import('./components/cgu/cgu.component').then((m) => m.CguComponent),
   },
+    {
+  path: 'register',
+    loadComponent: () =>
+      import('./components/register/register.component')
+        .then(m => m.RegisterComponent)
+  },
+     {
+  path: 'login',
+    loadComponent: () =>
+      import('./components/login/login.component')
+        .then(m => m.LoginComponent)
+  },
+  {
+  path: 'reset', // finaliser (nouveau mdp + token) 
+  loadComponent: () =>
+    import('./components/reset-password/reset-password.component')
+      .then(m => m.ResetPasswordComponent)
+},
+{
+  path: 'forget', // initier (saisir email)
+  loadComponent: () =>
+    import('./components/forget-passwoerd/forget-passwoerd.component')
+      .then(m => m.ForgetPasswoerdComponent)
+},
+{
+  path: 'auth/callback', 
+  loadComponent: () =>
+    import('./components/auth-callback/auth-callback.component')
+      .then(m => m.AuthCallbackComponent)
+},
+{
+  path: 'profil',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./components/profil/profil.component')
+      .then(m => m.ProfilComponent)
+},
+{
+  path: 'newsletter',
+  loadComponent: () =>
+    import('./components/newsletter-section/newsletter-section.component')
+      .then(m => m.NewsletterSectionComponent)
+},
+  
   {
     path: '**',
     redirectTo: '',
   },
+
 ];

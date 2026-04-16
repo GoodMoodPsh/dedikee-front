@@ -1,6 +1,16 @@
 @if (isHeaderVisible()) {
-  <app-header [type]="headerType()" [scrollEffect]="scrollEffect()" />
+  <app-header  [type]="headerType()"
+    [scrollEffect]="scrollEffect()"
+    [customStyle]="headerStyle()" />
 }
+
+<!-- ✅ Toast container global -->
+<ngx-sonner-toaster 
+  richColors 
+  position="top-right"
+  closeButton
+  expand
+></ngx-sonner-toaster>
 
 <ngx-ui-loader />
 

@@ -1,0 +1,90 @@
+<section class="auth">
+  <!-- background image -->
+<div
+  class="auth__bg gradient-blue-background-img"
+  aria-hidden="true"
+></div>
+  <div class="auth__container">
+    <div class="auth__grid">
+      <!-- Left image block -->
+      <div class="auth__left">
+  <div
+    class="left-card"
+    aria-hidden="true"
+    [ngStyle]="{ 'background-image': 'url(' + leftCardUrl + ')' }"
+  ></div>
+</div>
+
+      <!-- Right form card -->
+      <div class="auth__right">
+        <div class="card">
+          <div class="card__top">
+            <div class="kicker">ACCÉDER À VOTRE COMPTE</div>
+            <h1 class="title">MON PROFIL</h1>
+            <p class="desc">
+              Lorem ipsum dolor sit amet consectetur. Dolor facilisi non ipsum et quis.
+              Elit id consequat sit at nibh massa senectus mi integer.
+            </p>
+          </div>
+
+   <form [formGroup]="form" (ngSubmit)="onContinue()">
+  <label class="label">ADRESSE EMAIL</label>
+
+  <input
+    class="input"
+    type="email"
+    formControlName="email"
+    placeholder="mail@mail.com"
+    autocomplete="email"
+  />
+
+  <div class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+    <span *ngIf="form.get('email')?.errors?.['required']">Email obligatoire.</span>
+    <span *ngIf="form.get('email')?.errors?.['email']">Email invalide.</span>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn--black" (click)="onCreateAccount()">
+      CRÉER UN COMPTE
+    </button>
+
+    <button type="submit" class="btn btn--yellow" (click)="goToLogin()">
+      CONTINUER
+    </button>
+  </div>
+
+  <div class="divider">
+    <span>Ou continuer avec</span>
+  </div>
+
+            <div class="socials">
+              <!-- Facebook -->
+              <button type="button" class="social-btn" aria-label="Continuer avec Facebook" (click)="onSocial('facebook')">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="#1877F2">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 11.007 10.125 11.926v-8.437H7.078v-3.489h3.047V9.413c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.926-1.956 1.874v2.25h3.328l-.532 3.489h-2.796v8.437C19.612 23.08 24 18.092 24 12.073z"/>
+                </svg>
+              </button>
+
+              <!-- Google -->
+              <button type="button" class="social-btn" aria-label="Continuer avec Google" (click)="onSocial('google')">
+                <svg viewBox="0 0 48 48" width="22" height="22">
+                  <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.7 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 3l5.7-5.7C34.1 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c10 0 19-7.3 19-20 0-1.3-.1-2.3-.4-3.5z"/>
+                  <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 12 24 12c3 0 5.7 1.1 7.8 3l5.7-5.7C34.1 6.1 29.4 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/>
+                  <path fill="#4CAF50" d="M24 44c5.3 0 10.2-2 13.8-5.2l-6.4-5.4C29.2 35.5 26.7 36 24 36c-5.4 0-9.9-3.3-11.5-8l-6.6 5.1C9.6 39.5 16.2 44 24 44z"/>
+                  <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 3-3.6 5.2-6.6 6.4l6.4 5.4C38.7 36.6 43 31.2 43 24c0-1.3-.1-2.3-.4-3.5z"/>
+                </svg>
+              </button>
+
+              <!-- Apple -->
+              <button type="button" class="social-btn" aria-label="Continuer avec Apple" (click)="onSocial('apple')">
+                <svg viewBox="0 0 384 512" width="22" height="22" fill="#000">
+                  <path d="M318.7 268.7c-.2-37.4 16.7-65.7 50.8-86.7-19-27.8-47.7-43.2-85.6-46.3-35.9-2.9-75.3 20.8-89.7 20.8-15.2 0-50.1-19.8-82.3-19.2-42.4.6-81.3 24.7-102.9 62.3-44 75.9-11.2 188 31.6 249.8 20.9 30.2 45.9 64.2 78.7 63 31.4-1.2 43.3-20.3 81.4-20.3 37.9 0 48.5 20.3 82 19.7 33.8-.6 55.2-30.6 76-60.9 23.9-34.9 33.7-68.7 34-70.4-.8-.3-65.2-25-65.9-111.8zM259.3 65.5C276.4 44.7 287.9 15.4 284.7 0c-27.5 1.1-60.7 18.3-80.4 40.1-17.8 19.4-33.4 50.4-29.2 79.7 30.7 2.4 62.1-15.6 84.2-54.3z"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

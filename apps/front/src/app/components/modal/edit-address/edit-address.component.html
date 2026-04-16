@@ -1,0 +1,59 @@
+<div class="modal-backdrop" (click)="onClose()"></div>
+
+<div class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-address-title">
+  <button
+    type="button"
+    class="close-btn"
+    (click)="onClose()"
+    aria-label="Fermer la fenêtre"
+  >
+    ×
+  </button>
+
+  <div class="subtitle">MON PROFIL</div>
+  <h2 id="edit-address-title">MODIFIER TON<br />ADRESSE DE FACTURATION</h2>
+
+  <form [formGroup]="form" (ngSubmit)="confirm()">
+    <div class="field">
+      <label for="line1">ADRESSE</label>
+      <input
+        id="line1"
+        type="text"
+        formControlName="line1"
+        placeholder="12 rue des Fleurs"
+        autocomplete="street-address"
+      />
+    </div>
+
+    <div class="field">
+      <label for="postalCity">CODE POSTAL / VILLE</label>
+      <input
+        id="postalCity"
+        type="text"
+        formControlName="postalCity"
+        placeholder="75001 Paris"
+      />
+    </div>
+
+    <div class="field">
+      <label for="country">PAYS</label>
+      <input
+        id="country"
+        type="text"
+        formControlName="country"
+        placeholder="France"
+        autocomplete="country-name"
+      />
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" (click)="onClose()">
+        ANNULER
+      </button>
+
+      <button type="submit" class="btn-primary" [disabled]="loading()">
+        {{ loading() ? 'ENVOI...' : 'CONFIRMER' }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -18,3 +18,280 @@
     z-index: -1;
   }
 }
+
+.personalized-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f2cd18;
+  color: #111;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.basket-item-card {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+}
+
+.basket-item-card__top {
+  margin-bottom: 16px;
+}
+
+.basket-item-card__content {
+  flex: 1;
+}
+
+.basket-item-card__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 20px;
+}
+
+
+
+.personalized-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #F6D9FF;
+  color: #111;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.basket-item-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.personalized-badge {
+  flex-shrink: 0;
+}
+
+.basket-empty-state__icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+  color: #111;
+}
+
+.basket-empty-state {
+  max-width: 600px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.basket-empty-state__title {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.basket-empty-state__text {
+  margin: 0 auto;
+  max-width: 500px;
+  line-height: 1.6;
+  color: #6d6d6d;
+}
+:host ::ng-deep app-message-card .btn {
+  background-color: $primary !important;
+  color: white !important;
+}
+/* ===== FIX BOUTON FLÈCHE ===== */
+:host ::ng-deep app-message-card .btn-arrow {
+  background-color: $primary !important;
+  color: white !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 50%;
+}
+
+:host ::ng-deep app-message-card .btn-arrow:hover,
+:host ::ng-deep app-message-card .btn-arrow:focus,
+:host ::ng-deep app-message-card .btn-arrow:active {
+  background-color: $primary !important;
+  color: white !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* si l’icône est un svg */
+:host ::ng-deep app-message-card .btn-arrow svg,
+:host ::ng-deep app-message-card .btn-arrow:hover svg,
+:host ::ng-deep app-message-card .btn-arrow:focus svg,
+:host ::ng-deep app-message-card .btn-arrow:active svg {
+  fill: white !important;
+  stroke: white !important;
+  color: white !important;
+}
+
+/* si l’icône est portée par un path */
+:host ::ng-deep app-message-card .btn-arrow svg path,
+:host ::ng-deep app-message-card .btn-arrow:hover svg path,
+:host ::ng-deep app-message-card .btn-arrow:focus svg path,
+:host ::ng-deep app-message-card .btn-arrow:active svg path {
+  fill: white !important;
+  stroke: white !important;
+}
+
+/* si l’icône est un i, span, mat-icon, etc. */
+:host ::ng-deep app-message-card .btn-arrow i,
+:host ::ng-deep app-message-card .btn-arrow span,
+:host ::ng-deep app-message-card .btn-arrow mat-icon,
+:host ::ng-deep app-message-card .btn-arrow:hover i,
+:host ::ng-deep app-message-card .btn-arrow:hover span,
+:host ::ng-deep app-message-card .btn-arrow:hover mat-icon,
+:host ::ng-deep app-message-card .btn-arrow:focus i,
+:host ::ng-deep app-message-card .btn-arrow:focus span,
+:host ::ng-deep app-message-card .btn-arrow:focus mat-icon,
+:host ::ng-deep app-message-card .btn-arrow:active i,
+:host ::ng-deep app-message-card .btn-arrow:active span,
+:host ::ng-deep app-message-card .btn-arrow:active mat-icon {
+  color: white !important;
+}
+
+@media (max-width: 768px) {
+  :host ::ng-deep app-message-card .message-container {
+    min-width: 0;
+    width: 100%;
+  }
+
+  :host ::ng-deep app-message-card .body-small {
+    display: block;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: left !important;
+  }
+
+  :host ::ng-deep app-message-card .card,
+  :host ::ng-deep app-message-card .p-1.message-container {
+    min-width: 0;
+  }
+
+  :host ::ng-deep app-message-card .btn-arrow {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .basket-item-card {
+    padding: 20px 18px;
+  }
+
+  .basket-item-card__actions {
+    margin-top: 16px;
+  }
+
+  .basket-item-card__title-row {
+    display: block;
+  }
+
+  .basket-item-card__title-row .h5_6 {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .personalized-badge {
+    white-space: nowrap;
+    margin-top: 12px;
+    height: 30px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .basket-empty-state {
+    margin-bottom: 32px;
+  }
+
+  .basket-empty-state__title {
+    font-size: 28px;
+  }
+
+  .basket-empty-state__text {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :host ::ng-deep app-message-card .message-container {
+    min-width: 0;
+    width: 100%;
+  }
+
+  :host ::ng-deep app-message-card .body-small {
+    display: block;
+    max-width: 320px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: left !important;
+  }
+
+  :host ::ng-deep app-message-card .card,
+  :host ::ng-deep app-message-card .p-1.message-container {
+    min-width: 0;
+  }
+
+  :host ::ng-deep app-message-card .btn-arrow {
+    width: 60px;
+    height: 60px;
+    min-width: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .basket-item-card {
+    padding: 20px 18px;
+  }
+
+  .basket-item-card__actions {
+    margin-top: 16px;
+  }
+
+.personalized-badge {
+  white-space: nowrap; /* empêche de casser */
+  margin-top: 0;       /* 👈 important : enlève le décalage */
+  height: 24px;        /* ajuste si besoin */
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+  .basket-empty-state {
+    margin-bottom: 32px;
+  }
+
+  .basket-empty-state__title {
+    font-size: 28px;
+  }
+
+  .basket-empty-state__text {
+    max-width: 300px;
+  }
+}

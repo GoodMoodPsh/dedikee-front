@@ -12,12 +12,12 @@ import { FormControl, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { ThemeType } from '../../models/theme';
 import { NewsletterService } from '../../services/newsletter.service';
-import { SubmittableInputComponent } from '../submittable-input/submittable-input.component';
+import { SubmittableInputCodeComponent } from '../submittable-input-code/submittable-input-code.component';
 
 @Component({
   selector: 'app-newsletter-input',
   standalone: true,
-  imports: [SubmittableInputComponent],
+  imports: [SubmittableInputCodeComponent],
   templateUrl: './newsletter-input.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

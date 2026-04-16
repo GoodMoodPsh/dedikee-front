@@ -36,8 +36,10 @@
     "bootstrap": "^5.3.8",
     "flatpickr": "^4.6.13",
     "nanoid": "^5.0.9",
+    "ngx-sonner": "^3.1.0",
     "ngx-toastr": "^19.0.0",
     "ngx-ui-loader": "^13.0.0",
+    "pdf-lib": "^1.17.1",
     "rxjs": "~7.8.0",
     "swiper": "^11.1.15",
     "zone.js": "0.15.1"

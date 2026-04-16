@@ -50,4 +50,17 @@
   .button-container {
     margin-right: 0.5rem;
   }
+
+.mail-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+}
+
+.submittable-input .btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: white;
 }

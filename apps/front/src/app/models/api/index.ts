@@ -10,5 +10,7 @@ export * from './dedication';
 export * from './finalized-dedication';
 export * from './order';
 export * from './order-item';
+export * from './put-update-user-profile-handler-request';
+export * from './put-update-user-profile-handler-request-address';
 export * from './subscribe-to-newsletter-payload';
 export * from './update-billing-information-payload';

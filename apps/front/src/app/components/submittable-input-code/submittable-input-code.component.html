@@ -1,0 +1,32 @@
+<form
+  class="submittable-input d-flex align-items-center"
+  (submit)="onSubmit($event)"
+  [ngClass]="{ focused: isFocused(), dark: backgroundType() === 'light' }"
+>
+  <input
+    [formControl]="control"
+    class="form-control"
+    [placeholder]="placeholder()"
+    (focus)="toggleFocus()"
+    (blur)="toggleFocus()"
+  />
+
+  <div class="button-container">
+    <ng-content></ng-content>
+
+    @if (!hasContentButton()) {
+      <button
+        type="submit"
+        class="btn btn-sm text-uppercase"
+        [disabled]="control.invalid || isLoading()"
+        [ngClass]="{
+          loading: isLoading(),
+          'btn-light': backgroundType() === 'dark',
+          'btn-dark': backgroundType() === 'light',
+        }"
+      >
+        <span>ok</span>
+      </button>
+    }
+  </div>
+</form>

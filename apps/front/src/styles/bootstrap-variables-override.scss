@@ -1,5 +1,9 @@
 // colors
-$primary: #ffdb1f;
+//$primary: #ffdb1f;
+$primary: #BB33FF;
+$secondary: #AEA9B1;
+
+
 $black: #171717;
 $dark: $black;
 $light: #fff;
@@ -45,7 +49,8 @@ $input-padding-y: 1.25rem;
 $input-padding-x: 1.5rem;
 $input-font-size: 0.75rem;
 $input-border-radius: 0.5rem;
-$input-border-color: #ababac;
+//$input-border-color: #ababac;
+$input-border-color: #AEA9B1;
 
 // label
 $form-label-margin-bottom: 1rem;
@@ -70,7 +75,8 @@ $form-check-input-checked-color: $black;
 $form-check-input-checked-border-color: $black;
 
 // switches
-$form-switch-color: #ababac;
+//$form-switch-color: #ababac;
+$form-switch-color: #AEA9B1;
 $form-switch-width: 3rem;
 $form-switch-padding-start: $form-switch-width + 0.5rem;
 $form-switch-border-radius: 4.25rem;

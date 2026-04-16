@@ -1,0 +1,41 @@
+@import '../../../styles/variables';
+
+.smaller-title {
+  font-size: 1.5rem; // ajuste selon ton besoin (ex: 18px, 22px)
+}
+.form-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.form-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-col.small {
+  flex: 0.6; // code postal plus petit
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-col,
+  .form-col.small {
+    flex: 1;
+  }
+}
+.btn-primary {
+  color: #fff !important;
+}

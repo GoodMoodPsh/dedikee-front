@@ -19,7 +19,18 @@ import { PhoneSliderComponent } from '../phone-slider/phone-slider.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements OnInit, OnDestroy {
+    readonly heroBackgroundUrl = '/images/jpg/home.png';
+    readonly phoneHeaderUrl = '/images/jpg/phone.png';
+
+
   private headerService: HeaderService = inject(HeaderService);
+    readonly occasions = [
+    '🎂 Anniversaire',
+    '🥳 Bonne nouvelle',
+    '✍️ Dedikee',
+    '🙏 Conseil',
+    '💪 Encouragement'
+  ];
 
   ngOnInit(): void {
     this.headerService.setHeaderType('dark');

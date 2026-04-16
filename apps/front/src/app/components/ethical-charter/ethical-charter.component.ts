@@ -56,9 +56,9 @@ export class EthicalCharterComponent implements AfterViewInit, OnDestroy {
   private readonly document = inject(DOCUMENT);
 
   limitedRightsAssignmentSlides: Signal<Slide[]> = signal([
-    { url: '/images/webp/check-little-fan.webp', alt: 'Check petite fan' },
+    { url: '/images/jpg/charte4.jpg', alt: 'Check petite fan' },
     { isCard: true },
-    { url: '/images/webp/autograph.webp', alt: 'Autographe' },
+    { url: '/images/jpg/charte5.jpg', alt: 'Autographe' },
   ]);
   limitedRightsAssignmentsSwiperOptions: Signal<SwiperOptions> = signal({
     centeredSlides: true,
@@ -108,4 +108,7 @@ export class EthicalCharterComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy() {
     this.document.documentElement.classList.remove('smooth-scroll');
   }
+  goBack(): void {
+  window.history.back();
+}
 }

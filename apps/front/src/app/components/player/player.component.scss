@@ -69,6 +69,9 @@
       transform: translate(-50%, -50%);
     }
 
+    .btn-primary{
+      color: $white;
+    }
     .player-controls {
       position: absolute;
       padding: 1rem;
@@ -142,4 +145,15 @@
       }
     }
   }
+  a.btn-primary svg {
+  fill: white;
+}
+
+a.btn-primary:hover svg {
+  fill: white;
+}
+
+a.d-md-inline:hover {
+  border: none;
+}
 }

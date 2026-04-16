@@ -1,0 +1,52 @@
+
+
+<section class="auth auth--forgot">
+  <!-- background image -->
+  <div
+    class="auth__bg"
+    aria-hidden="true"
+    [ngStyle]="{ 'background-image': 'url(' + bgUrl + ')' }"
+  ></div>
+
+  <div class="auth__container">
+    <div class="auth__center">
+      <div class="card">
+        <button type="button" class="back" (click)="goBack()">
+          <span class="back__icon" aria-hidden="true">←</span>
+          <span class="back__text">RETOUR</span>
+        </button>
+
+        <div class="card__top">
+          <div class="kicker">ACCÉDER À VOTRE COMPTE</div>
+          <h1 class="title">MOT DE PASSE<br />OUBLIÉ</h1>
+
+          <p class="desc">
+            Lorem ipsum dolor sit amet consectetur. Dolor facilisi non ipsum et quis.
+            Elit id consequat sit at nibh massa senectus mi integer.
+          </p>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onContinue()" class="form">
+          <label class="label">ADRESSE EMAIL</label>
+
+          <input
+            class="input"
+            type="email"
+            formControlName="email"
+            placeholder="mail@mail.com"
+            autocomplete="email"
+          />
+
+          <div class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+            <span *ngIf="form.get('email')?.errors?.['required']">Email obligatoire.</span>
+            <span *ngIf="form.get('email')?.errors?.['email']">Email invalide.</span>
+          </div>
+
+          <button type="submit" class="btn btn--yellow" [disabled]="form.invalid">
+            RÉINITIALISER
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,31 +1,241 @@
 @import '../../../styles/variables';
 
-.stage {
+.hero-dedikee {
   position: relative;
+  min-height: 420px;
+ padding: 80px 80px 60px 120px;
+  border-bottom-left-radius: 60px;
+  border-bottom-right-radius: 60px;
+
   overflow: hidden;
 
-  &:before {
-    position: absolute;
-    content: '';
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('/images/webp/stage.webp');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    filter: brightness(50%);
-    z-index: -1;
+  background-position: center 35%;
+  background-size: cover;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items:center;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.hero-text {
+  max-width: 450px;
+}
+
+.hero-label {
+  color: #BB33FF;
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.hero-text h1 {
+  color: white;
+  font-size: clamp(30px, 4vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.hero-cta {
+  margin-top: 16px;
+  font-size: 12px;
+  background: #BB33FF;
+  color: #fff;
+  border: none;
+  padding: 18px 36px;
+  border-radius: 40px;
+  font-weight: 700;
+  cursor: pointer;
+    gap: 0.9rem;
+}
+.cta-icon {
+  font-size: 0.9rem;
+}
+
+.hero-phone {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-phone img {
+  width: 220px;
+  transform: rotate(5deg) translate(40px, 30px);
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.4));
+  
+}
+
+
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.title {
+  color: #9c9c9c;
+  letter-spacing: 0.14em;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.value {
+  color: #1f232b;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.occasions {
+  margin-top: 6px;
+}
+
+.occasions > .title {
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+}
+
+.chip {
+  border: 1.5px solid #d4d4d4;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  color: #1f232b;
+  background: transparent;
+}
+
+.cta {
+  margin-top: 10px;
+  width: 260px;
+  max-width: 100%;
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+@media (max-width: 1024px) {
+  .hero-dedikee {
+    min-height: 560px;
+    padding: 90px 80px 16px 80px;
+    border-bottom-left-radius: 42px;
+    border-bottom-right-radius: 42px;
   }
 
-  .stage-content {
-    padding-top: 5rem;
-    padding-bottom: 20rem;
+  .hero-content {
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-text {
+    max-width: 420px;
+  }
+
+  .hero-label {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(24px, 4.2vw, 36px);
+    line-height: 1.2;
+  }
+
+  .hero-cta {
+    margin-top: 18px;
+    font-size: 12px;
+    padding: 16px 28px;
+  }
+
+  .hero-phone {
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .hero-phone img {
+    width: 180px;
+    transform: rotate(9deg) translate(20px, 50px);
+  }
+}
+@media (max-width: 768px) {
+  .hero-dedikee {
+    min-height: 640px;
+    padding: 88px 20px 80px;
+    border-bottom-left-radius: 34px;
+    border-bottom-right-radius: 34px;
+    background-position: center;
+    overflow: visible;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .hero-text {
+    max-width: 320px;
+  }
+
+  .hero-label {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(16px, 5vw, 30px);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .hero-cta {
+    margin-top: 18px;
+    font-size: 12px;
+    padding: 15px 24px;
+    border-radius: 999px;
+    min-width: 245px;
+  }
+
+  .hero-phone {
+    width: 100%;
+    justify-content: center;
+    margin-top: -120px;
+    overflow: visible;
+  }
+
+  .hero-phone img {
+    width: 260px;
+    transform: rotate(0deg) translateY(260px);
   }
 }
 
 .newsletter {
-  padding: 11.25rem 0rem 5rem 0rem;
+  padding: 14rem 0rem 5rem 0rem;
 }
 
 .description {
@@ -83,7 +293,7 @@
 
 @media (min-width: $md-breakpoint) {
   .newsletter {
-    padding: 15rem 0rem 7.5rem 0rem;
+    padding: 5rem 0rem 7.5rem 0rem;
   }
 
   .phone-stage {
@@ -120,7 +330,7 @@
 
 @media (min-width: $lg-breakpoint) {
   .newsletter {
-    padding: 15rem 0rem 7.5rem 0rem;
+    padding: 5rem 0rem 7.5rem 0rem;
   }
 
   .tag {
@@ -138,5 +348,131 @@
         margin-left: 3.75rem;
       }
     }
+  }
+}
+
+/* Tablette */
+@media (max-width: 1024px) {
+  .infos {
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+    padding: 0 28px;
+  }
+
+  .info {
+    justify-content: center;
+  }
+
+  .occasions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .chips {
+    justify-content: center;
+  }
+
+  .title {
+    font-size: 12px;
+  }
+
+  .value {
+    font-size: 12px;
+  }
+
+  .chip {
+    font-size: 14px;
+    padding: 12px 18px;
+  }
+
+  .cta {
+    width: 260px;
+    font-size: 12px;
+    padding: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .hero-phone {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-cta {
+    position: relative;
+    z-index: 3;
+    pointer-events: auto;
+    color: #fff;
+  }
+  .info {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .title {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  .value {
+    font-size: 12px;
+  }
+
+  .chips {
+    justify-content: center;
+    gap: 10px 12px;
+  }
+
+  .chip {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+
+  .cta {
+    width: 260px;
+    font-size: 12px;
+    padding: 16px 18px;
+  }
+}
+
+/* Petit mobile */
+@media (max-width: 480px) {
+
+  .infos {
+    gap: 18px;
+  }
+
+  .info {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .title {
+    font-size: 10px;
+  }
+
+  .value {
+    font-size: 12px;
+  }
+
+  .chip {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  .cta {
+    width: 260px;
+    font-size: 12px;
+    padding: 14px 16px;
   }
 }

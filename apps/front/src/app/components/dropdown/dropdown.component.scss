@@ -1,0 +1,27 @@
+@import '../../../styles/variables';
+
+.dropdown-wrapper {
+  position: relative;
+}
+
+:host {
+  ::ng-deep .ng-select .ng-arrow-wrapper {
+    display: none;
+  }
+
+  ::ng-deep .ng-select .ng-select-container {
+    padding-right: 3.5rem;
+  }
+}
+
+.custom-chevron {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

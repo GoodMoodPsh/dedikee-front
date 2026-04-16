@@ -1,0 +1,242 @@
+<section class="profile-page">
+<div class="hero">
+  <img
+    [src]="profilUrl"
+    alt="Mon profil"
+    class="hero__image"
+  />
+
+  <div class="hero__overlay"></div>
+
+  <div class="hero__content">
+    <h1 class="hero__title h1">MON PROFIL</h1>
+
+    <div class="hero__actions">
+      <button
+        type="button"
+        class="logout-btn logout-btn--desktop"
+        (click)="logout()"
+        aria-label="Se déconnecter"
+      >
+        SE DÉCONNECTER
+      </button>
+
+      <button
+        type="button"
+        class="logout-btn logout-btn--mobile"
+        (click)="logout()"
+        aria-label="Se déconnecter"
+      >
+        <span class="logout-icon">↪</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+  <div class="profile-page__content">
+    <div class="info-grid">
+      <article class="profile-card">
+        <div class="profile-card__header">
+          <h2>COORDONNÉES</h2>
+          <button type="button" class="text-link" (click)="editCoordinates()">
+            Modifier
+          </button>
+        </div>
+        <div class="profile-card__body">
+          <p>{{ user().fullName }}</p>
+          <p>{{ user().email }}</p>
+          <p>{{ user().phone }}</p>
+        </div>
+        <!-- bouton tablette -->
+<button
+  type="button"
+  class="text-link bottom-link"
+  (click)="editCoordinates()"
+>
+  Modifier
+</button>
+      </article>
+
+      <article class="profile-card">
+        <div class="profile-card__header">
+          <h2>ADRESSE DE FACTURATION</h2>
+            <button
+    type="button"
+    class="text-link top-link"
+    (click)="editBillingAddress()"
+  >
+    Modifier
+  </button>
+        </div>
+
+        <div class="profile-card__body">
+          <p>{{ user().billingAddress.line1 }}</p>
+          <p>{{ user().billingAddress.postalCity }}</p>
+          <p>{{ user().billingAddress.country }}</p>
+        </div>
+
+<!-- bouton tablette -->
+<button
+  type="button"
+  class="text-link bottom-link"
+  (click)="editBillingAddress()"
+>
+  Modifier
+</button>
+      </article>
+
+      <article class="profile-card">
+        <div class="profile-card__header">
+          <h2>MOT DE PASSE</h2>
+        </div>
+
+        <div class="profile-card__body muted">
+          <p>
+            Vous pouvez modifier votre mot de passe à n’importe quel moment pour
+            assurer la sécurité de votre compte.
+          </p>
+
+           <button type="button" class="text-link reset" (click)="editPassword()">
+            Envoyer le lien de réinitialisation
+          </button>
+        </div>
+      </article>
+
+      <article class="profile-card">
+        <div class="profile-card__header no-action">
+          <h2>PRÉFÉRENCES SMS/MAIL</h2>
+        </div>
+
+        <div class="profile-card__body">
+          <p class="preferences-text">
+            Envoyez mes les nouvelles et les offres par e-mail
+          </p>
+
+          <div class="preferences">
+            <button
+              type="button"
+              class="chip"
+              [class.active]="user().preference === 'none'"
+              (click)="setPreference('none')"
+            >
+              🚫 Aucun
+            </button>
+
+            <button
+              type="button"
+              class="chip"
+              [class.active]="user().preference === 'email'"
+              (click)="setPreference('email')"
+            >
+              💌 E-mail
+            </button>
+
+            <button
+              type="button"
+              class="chip"
+              [class.active]="user().preference === 'sms'"
+              (click)="setPreference('sms')"
+            >
+              💬 SMS
+            </button>
+
+            <button
+              type="button"
+              class="chip"
+              [class.active]="user().preference === 'both'"
+              (click)="setPreference('both')"
+            >
+              ✌️ Les deux
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="orders-section">
+      <div class="orders-section__header">
+        <h2>HISTORIQUE DES COMMANDES</h2>
+        <span class="orders-badge">{{ orders().length }}</span>
+      </div>
+
+      <div class="orders-list">
+        <article class="order-card" *ngFor="let order of visibleOrders()">
+          <div class="order-card__main">
+            <div class="order-card__identity">
+              <div class="order-title-line">
+                <strong>{{ order.title }}</strong>
+                <span>n°{{ order.orderNumber }}</span>
+              </div>
+
+              <p>{{ order.occasion }}</p>
+              <p>{{ order.recipient }}</p>
+              <p *ngIf="order.deliveryInfo">
+                {{ order.deliveryInfo }}
+              <strong *ngIf="order.deliveryDate"> {{ order.deliveryDate }}</strong>
+              </p>
+            </div>
+
+            <div class="order-card__price">
+              {{ order.price }}€
+            </div>
+
+            <div class="order-card__date">
+              {{ order.date }}
+            </div>
+
+            <div class="order-card__status">
+              <span
+                class="status-pill"
+                [class.in-progress]="order.status === 'IN_PROGRESS'"
+                [class.done]="order.status === 'DONE'"
+              >
+                {{ order.status === 'IN_PROGRESS' ? '🚧 En cours' : '✅ Terminée' }}
+              </span>
+            </div>
+
+            <div class="order-card__actions">
+              <button
+                *ngIf="order.canDownloadVideo"
+                type="button"
+                class="text-link"
+                (click)="downloadVideo(order)"
+              >
+                Télécharger la vidéo
+              </button>
+
+              <button
+                *ngIf="order.canViewInvoice"
+                type="button"
+                class="text-link"
+                (click)="viewInvoice(order)"
+              >
+                Voir la facture
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="orders-section__footer" *ngIf="displayedOrdersCount() < orders().length">
+        <button type="button" class="outline-btn small" (click)="showMore()">
+          VOIR PLUS
+        </button>
+      </div>
+    </section>
+  </div>
+ @if (isEditCoordinatesModalOpen()) {
+  <app-edit-contact
+    [user]="user()"
+    (close)="closeEditCoordinatesModal()"
+    (saved)="onCoordinatesSaved($event)"
+  />
+}
+@if (isEditAddressModalOpen()) {
+  <app-edit-address
+    [user]="user()"
+    (close)="closeEditAddressModal()"
+    (saved)="onBillingAddressSaved($event)"
+  />
+}
+</section>
+

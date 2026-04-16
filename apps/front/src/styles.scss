@@ -79,6 +79,7 @@
   padding-top: 7rem;
 }
 
+
 .text-dark-grey {
   color: $dark-grey;
 }
@@ -204,6 +205,9 @@ button[type='submit'] {
     transform: translate(-50%, -50%);
   }
 }
+.btn.btn-rounded:hover {
+ color: white;
+}
 
 .cursor-pointer {
   cursor: pointer;
@@ -247,7 +251,7 @@ button[type='submit'] {
   border-bottom: 2px solid;
 
   &.link-dark {
-    border-bottom-color: $dark;
+    border-bottom-color: $primary;
   }
 }
 
@@ -260,15 +264,12 @@ button[type='submit'] {
 
 .gradient-blue-background-img {
   background:
-    linear-gradient(0deg, #5f7281 0%, #5f7281 100%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%),
-    linear-gradient(
-      0deg,
-      rgba(241, 208, 32, 0.06) 0%,
-      rgba(241, 208, 32, 0.06) 100%
-    ),
-    url('/images/webp/dedicace-pattern.webp') lightgray 50% / cover no-repeat;
-  background-blend-mode: color, normal, normal, normal;
+    linear-gradient(0deg, rgba(102, 51, 255, 0.08) 0%, rgba(102, 51, 255, 0.08) 100%),
+    linear-gradient(0deg, rgba(102, 51, 255, 0.08) 0%, rgba(102, 51, 255, 0.08) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%),
+    url('/images/jpg/background.png') lightgray 50% / cover no-repeat;
+
+  background-blend-mode: color-burn, color, normal, normal;
 }
 
 .gradient-black-background-img {
@@ -299,6 +300,7 @@ a.btn {
 
   &.btn-primary {
     @extend .btn-primary;
+    color: w
   }
 
   &.btn-outline-light {
@@ -371,7 +373,7 @@ a.btn {
 
   .btn-primary {
     &:hover {
-      background: transparent;
+     // background: transparent;
       color: $white;
       border-color: $white;
     }

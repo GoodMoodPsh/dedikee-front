@@ -10,6 +10,7 @@ import { Form } from '../../classes/form';
 import { LabelValue } from '../../models/label-value';
 import { EmoLabelComponent } from '../emo-label/emo-label.component';
 import { FormLabelComponent } from '../form-label/form-label.component';
+import { ChevronSvgComponent } from "../svg/chevron-svg.component";
 
 @Component({
   selector: 'app-dropdown',
@@ -20,8 +21,10 @@ import { FormLabelComponent } from '../form-label/form-label.component';
     NgSelectComponent,
     FormLabelComponent,
     ReactiveFormsModule,
-  ],
+    ChevronSvgComponent
+],
   templateUrl: './dropdown.component.html',
+  styleUrl: './dropdown.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DropdownComponent extends Form {

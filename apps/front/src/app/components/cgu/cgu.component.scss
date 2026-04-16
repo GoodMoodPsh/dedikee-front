@@ -1,3 +1,5 @@
+@import '../../../styles/variables';
+
 h4 {
   app-chevron-svg {
     transform: rotate(-90deg);
@@ -6,4 +8,7 @@ h4 {
       height: 0.5rem;
     }
   }
+}
+.text{
+  color: $primary;
 }

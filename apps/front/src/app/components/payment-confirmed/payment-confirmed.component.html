@@ -12,6 +12,18 @@
       <div class="h6 text-center mt-1 mb-0">
         Je m’occupe de ta dedikee et je t’envoie ça dès que possible
       </div>
+        <!-- 🔥 BOUTONS AJOUTÉS -->
+ <div
+  class="d-flex flex-column flex-lg-row justify-content-center align-items-center gap-1_5 mt-2 w-100"
+>
+  <button class="btn btn-primary custom-btn-primary text-uppercase w-70 w-md-auto" [routerLink]="'/ma-dedikee'">
+    Faire une nouvelle commande
+  </button>
+
+  <button class="btn btn-dark custom-btn-secondary text-uppercase w-70 w-md-auto" [routerLink]="'/'">
+    Retour à l’accueil
+  </button>
+</div>
     </div>
   </app-message-card-with-absolute-img>
 </div>
@@ -79,7 +91,7 @@
         <div class="d-flex justify-content-center">
           <div class="chip">
             <app-emo-label name="deliveryDelay">
-              <span class="ms-0_75 h6 mb-0" #label>d’ici 7 jours</span>
+              <span class="ms-0_75 h6 mb-0" #label>d’ici 15 jours</span>
             </app-emo-label>
           </div>
         </div>
@@ -89,29 +101,61 @@
 
   <div class="col-12 col-md-6 d-inline-flex">
     <div
-      class="flat-card border-radius-1_5 pt-2_5 px-1_5 px-md-2_5 pt-lg-3_75 text-center mt-2_5 mt-md-0 bg-transparent flex-1 w-100"
-    >
-      <p class="h5 text-uppercase">Créer un compte</p>
-
-      <p class="body-regular mb-1_5">
-        Vous voulez commander d’autres Dedikee dans le futur ? Enregistrez vos
-        informations personnelles
+  class="flat-card border-radius-1_5 pt-2_5 px-1_5 px-md-2_5 pt-lg-3_75 text-center mt-2_5 mt-md-0 bg-transparent flex-1 w-100"
+>
+<p class="h5 text-uppercase">
+        {{ isAuthenticated() ? 'Envie de faire une autre commande ?' : 'Créer un compte' }}
       </p>
 
-      <button class="btn btn-primary btn-sm text-uppercase mb-2_5" disabled>
-        Créer mon compte
-      </button>
+      <p class="body-regular mb-1_5">
+        @if (isAuthenticated()) {
+          Vous voulez passer une nouvelle commande ? Commandez une nouvelle
+          Dedikee.
+        } @else {
+          Vous voulez commander d’autres Dedikee dans le futur ? Enregistrez vos
+          informations personnelles
+        }
+      </p>
 
-      <div>
+    <a
+  class="btn btn-sm text-uppercase mb-2_5"
+  [ngClass]="isAuthenticated() ? 'btn-primary' : 'btn-outline-dark'"
+  [routerLink]="isAuthenticated() ? '/ma-dedikee' : '/register'"
+>
+  {{ isAuthenticated() ? 'Commander une dedikee' : 'Créer mon compte' }}
+</a>
+  <div>
         <img
           class="create-account-img"
-          src="/images/webp/create-my-account.webp"
+          src="/images/jpg/push-compte.png"
           alt="Create my account"
         />
       </div>
     </div>
   </div>
-</div>
+<!-- <div class="px-1 px-md-0">
+  <div class="add-dedikee-card mt-2 mt-md-3_75">
+    <div class="add-dedikee-content">
+      <div class="gift-icon">
+        🎁
+      </div>
+
+      <div class="add-dedikee-text">
+        <p class="add-dedikee-title mb-0">AJOUTER UNE DEDIKEE !</p>
+        <p class="add-dedikee-description mb-0">
+          Rendez un de vos proches heureux, ou faites vous un cadeau à vous même.
+        </p>
+      </div>
+
+      <a
+        class="btn btn-dark add-dedikee-btn text-uppercase"
+        routerLink="/ma-dedikee"
+      >
+        Commander
+      </a>
+    </div>
+  </div>
+</div>-->
 
 <ng-template #additionalDedicationsTooltip>
   <div>
@@ -138,4 +182,5 @@
       }
     }
   </div>
+  
 </ng-template>

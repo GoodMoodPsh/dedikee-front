@@ -26,7 +26,7 @@
     .ng-arrow-wrapper {
       padding: 0;
       width: 16px;
-
+      display: none;
       .ng-arrow {
         width: 16px;
         height: 16px;
@@ -34,6 +34,7 @@
         background-image: url('/images/svg/chevron.svg');
         background-repeat: no-repeat;
         background-position: center;
+        color:$primary;
       }
     }
   }
@@ -50,9 +51,9 @@
   &.ng-select-focused {
     &:not(.ng-select-opened) {
       .ng-select-container {
-        border-color: $primary;
+        border-color: $grey;
         outline: 0;
-        box-shadow: 0 0 0 0.25rem rgba(255, 219, 31, 0.25);
+      box-shadow: 0 0 0 0.25rem rgba(246, 217, 255, 0.4);
       }
     }
   }

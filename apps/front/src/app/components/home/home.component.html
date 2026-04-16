@@ -1,38 +1,36 @@
-<section class="position-relative">
-  <div class="section stage corner-bottom">
-    <div class="stage-content container d-flex flex-column align-items-center">
-      <h2 class="text-primary surtitle">DEDIKEE</h2>
+<section
+  class="hero-dedikee"
+  [style.background-image]="' url(' + heroBackgroundUrl + ')'"
+>
+  <div class="hero-content">
 
-      <h1 class="h1 text-white text-center mt-1 mb-2_5">
-        une vidéo personnalisée<br />de TAYC en quelques clicks
+    <div class="hero-text">
+      <p class="hero-label">DEDIKEE</p>
+
+      <h1>
+        UNE VIDÉO PERSONNALISÉE
+        DE TAYC EN QUELQUES
+        CLICKS
       </h1>
 
-      <a class="btn btn-primary text-uppercase" routerLink="ma-dedikee">
-        Commander ma dedikee
-        <fa-icon class="ms-0_75" icon="play"></fa-icon>
-      </a>
+      <button class="hero-cta" routerLink="ma-dedikee">
+        COMMANDER MA DEDIKEE
+          <svg
+    class="cta-icon"
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
+    <path d="M8 5v14l11-7z"></path>
+  </svg>
+      </button>
     </div>
-  </div>
 
-  <div class="phone-stage">
-    <div class="phone-stage-content-container">
-      <div class="profile-picture text-center">
-        <img
-          src="/images/webp/tayc-profile-picture.webp"
-          alt="photo de profil"
-        />
-      </div>
-
-      <div class="stage-text text-white body-small">
-        Bienvenue sur <strong>DEDIKEE.COM</strong>, le site qui vous rapproche
-        de Tayc (alias <strong>Taykee</strong>) ! Ici, vous pouvez demander des
-        dédicaces photo et vidéo personnalisées, des messages spéciaux. C'est
-        comme avoir son numéro de téléphone personnel : accessible pour un
-        joyeux anniversaire, une déclaration ou un message de soutien. Une
-        passerelle unique entre Tayc et sa communauté, pour des moments
-        exclusifs et inoubliables.
-      </div>
+    <div class="hero-phone">
+      <img [src]="phoneHeaderUrl" alt="phone">
     </div>
+
   </div>
 </section>
 
@@ -54,53 +52,47 @@
       <div
         class="col-12 col-lg-6 container text-center text-lg-start description px-lg-5"
       >
-        <div class="mb-1_5">
-          <span class="key fw-medium text-uppercase text-grey me-1"
-            >Taille vidéo :</span
-          >
-          <span class="fs-6 fw-semibold">env. 3min</span>
+       <!-- Infos -->
+    <div class="infos">
+
+      <div class="info">
+        <span class="title">TAILLE VIDÉO :</span>
+        <span class="value">env. 3min</span>
+      </div>
+
+      <div class="info">
+        <span class="title">TEMPS D’ENVOI :</span>
+        <span class="value">1 semaine max.</span>
+      </div>
+
+      <div class="info">
+        <span class="title">TARIFS :</span>
+        <span class="value">à partir 10€</span>
+      </div>
+
+      <div class="occasions">
+
+        <span class="title">IDÉES D’OCCASIONS :</span>
+
+        <div class="chips">
+
+          @for (item of occasions; track item) {
+
+            <div class="chip">
+              {{ item }}
+            </div>
+
+          }
+
         </div>
 
-        <div class="mb-1_5">
-          <span class="key fw-medium text-uppercase text-grey me-1"
-            >Temps d’envoi :</span
-          >
-          <span class="fs-6 fw-semibold">1 semaine max.</span>
-        </div>
+      </div>
 
-        <div class="mb-1_5">
-          <span class="key fw-medium text-uppercase text-grey me-1"
-            >Tarifs :</span
-          >
-          <span class="fs-6 fw-semibold">10€</span>
-        </div>
+      <button class="cta" routerLink="ma-dedikee">
+        COMMANDER MA DEDIKEE
+      </button>
 
-        <div class="mb-2_5">
-          <div class="mb-1 key fw-medium text-uppercase text-grey">
-            idées d’occasions :
-          </div>
-          <div class="text-center text-lg-start">
-            <div class="tag">
-              <span class="me-0_75">🥳</span>Souhaiter un anniversaire
-            </div>
-            <div class="tag">
-              <span class="me-0_75">🥰</span>Remonter le moral
-            </div>
-            <div class="tag">
-              <span class="me-0_75">👋</span>Faire un coucou
-            </div>
-            <div class="tag">
-              <span class="me-0_75">🏢</span>Promouvoir mon business
-            </div>
-            <div class="tag">...</div>
-          </div>
-        </div>
-
-        <div>
-          <a routerLink="ma-dedikee" class="btn btn-dark text-uppercase">
-            commander ma dedikee
-          </a>
-        </div>
+    </div>
       </div>
     </div>
   </div>

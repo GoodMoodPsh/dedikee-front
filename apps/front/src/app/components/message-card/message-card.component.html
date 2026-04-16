@@ -2,18 +2,25 @@
   <div class="card">
     <div class="image-container"></div>
 
-    <div class="p-1 message-container">
-      <div class="d-flex align-items-center justify-content-between">
-        <div class="h5_6 text-uppercase message-title">{{ title() }}</div>
-        <a class="btn btn-dark btn-rounded btn-arrow" [routerLink]="btnLink()">
-          <app-arrow-right-svg color="white" />
-        </a>
-      </div>
+   <div class="p-1 message-container">
+  <div class="d-flex justify-content-between message-row">
+    
+    <!-- TEXTE -->
+    <div class="message-text">
+      <div class="h5_6 text-uppercase message-title">{{ title() }}</div>
       <div class="body-small">{{ message() }}</div>
     </div>
 
+    <!-- BOUTON -->
+    <a class="btn btn-dark btn-rounded btn-arrow" [routerLink]="btnLink()">
+      <app-arrow-right-svg color="white" />
+    </a>
+
+  </div>
+</div>
+
     <div class="large-btn-container pe-1">
-      <a [routerLink]="btnLink()" class="btn btn-sm btn-dark text-uppercase">{{
+      <a [routerLink]="btnLink()" class="btn btn-sm btn-primary text-uppercase">{{
         btnLabel()
       }}</a>
     </div>

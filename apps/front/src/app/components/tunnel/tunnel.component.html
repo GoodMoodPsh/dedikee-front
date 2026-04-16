@@ -32,25 +32,40 @@
     @if (isConfirmation()) {
       <router-outlet />
     } @else {
-      <div class="row">
-        <div
-          class="col-12 col-md-5 mt-1_5 mt-md-0 ps-md-2_5 ps-lg-5 order-md-1"
-        >
-          <app-basket-recap [isCollapsible]="true" [withItems]="true" />
+      @if (isInformationStep()) {
 
-          <div class="d-none d-md-block mt-1_5">
-            <app-dedikee-warning />
-          </div>
-        </div>
-
-        <div class="col-12 col-md-7 mt-2_5 mt-md-0">
-          <router-outlet />
-
-          <div class="mt-2_5 d-md-none">
-            <app-dedikee-warning />
-          </div>
-        </div>
+        <div class="full-width-banner mb-2_5 mb-md-3_75 mb-lg-5">
+        <app-message-card
+          title="Vous avez déjà un compte ?"
+          message="Connectez-vous pour récupérer automatiquement vos informations et gagner du temps lors de votre commande."
+          btnLabel="Commander"
+          btnLink="/ma-dedikee"
+        />
       </div>
+    }
+  <div class="row align-items-start">
+  <div
+    class="col-12 col-md-7 mt-2_5 mt-md-0 order-2 order-md-1"
+  >
+    <router-outlet />
+
+    <div class="mt-2_5 d-md-none">
+      <app-dedikee-warning />
+    </div>
+  </div>
+
+  <div
+    class="col-12 col-md-5 mt-1_5 mt-md-0 ps-md-2_5 ps-lg-5 order-1 order-md-2 recap-column"
+  >
+    <div class="recap-wrapper">
+      <app-basket-recap-conf [isCollapsible]="true" [withItems]="true" />
+
+      <div class="d-none d-md-block mt-1_5">
+        <app-dedikee-warning />
+      </div>
+    </div>
+  </div>
+</div>
     }
   </section>
 </div>
