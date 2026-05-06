@@ -138,7 +138,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
   form: FormGroup<DedicationForm> = this.fb.group({
     type: [null as unknown as DedicationType, Validators.required],
     subType: [null as unknown as DedicationSubType],
-    recipient: [DedicationRecipient.relative, Validators.required],
+    recipient: [DedicationRecipient.me, Validators.required],
     from: ['', Validators.required],
     to: ['', Validators.required],
     complementaryInformation: [''],
@@ -312,7 +312,7 @@ export class MyDedicationComponent implements OnInit, OnDestroy {
       await this.orderService.putItemIntoOrder(orderItem);
 
       this.form.reset({
-        recipient: DedicationRecipient.relative,
+        recipient: DedicationRecipient.me,
       });
       this.router.navigate(['ma-dedikee']);
       this.toastrService.success(

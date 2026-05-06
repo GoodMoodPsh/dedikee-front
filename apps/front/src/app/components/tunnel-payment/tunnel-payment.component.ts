@@ -25,11 +25,12 @@ import {
   STRIPE_FONTS,
   STRIPE_PAYMENT_ELEMENT_OPTIONS,
 } from '../../constants/stripe';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-tunnel-payment',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, CommonModule],
   templateUrl: './tunnel-payment.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

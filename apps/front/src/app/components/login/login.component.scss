@@ -167,9 +167,8 @@
   color: $white;
 }
 
-.btn--yellow {
-  background: $primary;
-  color: $white;
+.btn--black:hover {
+  background: $hover-black;
 }
 
 .btn:disabled {

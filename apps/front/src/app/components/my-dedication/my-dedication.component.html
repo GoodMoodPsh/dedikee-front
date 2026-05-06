@@ -211,7 +211,7 @@
           class="btn btn-dark w-100 submit-btn text-uppercase align-items-center d-flex justify-content-center mb-2_5"
           [disabled]="form.invalid"
         >
-          <app-basket-svg class="me-0_75" />
+          <app-basket-svg class="me-0_75" [color]="form.invalid ? '#5E5662' : '#FFFFFF'" />
           <span>ajouter au panier</span>
           <span class="mx-1">&bull;</span>
           <span>{{ price() }}€</span>

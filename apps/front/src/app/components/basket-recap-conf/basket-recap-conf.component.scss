@@ -2,7 +2,8 @@
 
 .recap {
   width: 100%;
-  max-width: 372px;
+  max-width: 460px;
+  padding: 32px 28px;
   background:
     radial-gradient(circle at bottom left, rgba(187, 51, 255, 0.08), transparent 30%),
     #111;
@@ -15,9 +16,8 @@
   }
 
   .recap-title {
-    font-weight: 800;
-    font-size: 18px;
-    letter-spacing: 0.3px;
+    font-weight: 700;
+    font-size: 16px;
     line-height: 1;
     text-transform: uppercase;
     color: #fff;
@@ -73,8 +73,8 @@
   .recap-item-title {
     color: #fff;
     font-size: 16px;
-    font-weight: 800;
-    line-height: 1.2;
+    font-weight: 600;
+    line-height: 1;
   }
 
   .recap-edit-link {
@@ -87,6 +87,10 @@
     text-decoration-thickness: 2px;
     white-space: nowrap;
     flex-shrink: 0;
+    letter-spacing: 0.04em;
+  }
+  .recap-edit-link:hover{
+    color:$hover-primary;
   }
 
   .recap-item-lines {
@@ -114,19 +118,27 @@
     line-height: 1;
   }
 
-  .recap-prices {
-    margin-top: 22px;
-
+.recap-prices {
     .price {
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.72);
-      line-height: 1.2;
+      font-size: 14px;
+      font-weight: 400;
+      color: $grey;
+      letter-spacing: -0.04em;
     }
   }
 
+  
+  .fw-medium{
+    font-family: 'Sinkin Sans', sans-serif;
+    font-weight: 600 !important;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.02em !important;
+  }
+
+
   .text-grey {
-    color: rgba(255, 255, 255, 0.62) !important;
+    color: $grey !important;
   }
 
   .recap-total {
@@ -141,10 +153,9 @@
     }
 
     .total-price {
-      font-size: 16px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.2;
+       font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em !important;
     }
   }
 
@@ -177,27 +188,35 @@
     text-align: left;
   }
 
-  .recap-button {
-    width: 100%;
-    background: #bb33ff;
-    border: none;
-    border-radius: 999px;
-    padding: 16px 18px;
-    font-weight: 800;
-    font-size: 13px;
-    color: #fff;
-    text-transform: uppercase;
-    margin-top: 18px;
-    box-shadow: none;
+.recap-button {
+  width: 100%;
+  background: $primary;
+  border: none;
+  border-radius: 40px;
+  padding: 18px;
+  font-weight: 700;
+  font-size: 12px;
+  color: $light;
+  text-transform: uppercase;
+  margin-top: 18px;
+  box-shadow: none;
 
-    &:hover,
-    &:focus,
-    &:active {
-      background: #bb33ff;
-      color: #fff;
-      box-shadow: none;
-    }
+  &:hover,
+  &:focus,
+  &:active {
+    background: $hover-primary;
+    color: $light;
+    box-shadow: none;
   }
+
+  &:disabled {
+    background-color: #C9C7CD !important;
+    border-color: #C9C7CD !important;
+    color: #5E5662 !important;
+    cursor: not-allowed;
+    opacity: 1 !important;
+  }
+}
 
   .express-payment {
     margin-top: 24px;
@@ -207,13 +226,13 @@
   }
 
   .express-title {
-    color: #fff;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    margin-bottom: 14px;
-    text-transform: uppercase;
-  }
+      color: #FFFF;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
+      font-weight: 500;
+      //opacity: ;
+    }
 
   .paypal-button {
     background: #ffc439;

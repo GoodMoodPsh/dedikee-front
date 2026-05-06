@@ -4,10 +4,16 @@
   z-index: 100;
 }
 
+h1,
+h2 {
+  letter-spacing: $letter-spacing-base;
+}
+
 .footer-yellow-section-content {
   padding-top: 1.69rem;
   padding-bottom: 1.69rem;
   color: #fff;
+
 }
 
 .newsletter {

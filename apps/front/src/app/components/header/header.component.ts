@@ -119,11 +119,13 @@ svgColor: Signal<string> = computed(() => {
     ? this.colorWhite()
     : this.colorBlack();
 });
-  accountLink: Signal<string> = computed(() => {
-    const rawUser = localStorage.getItem('auth_user');
-    return rawUser ? '/profil' : '/register';
-  });
+accountLink(): string {
+  const rawUser = localStorage.getItem('auth_user');
+  const userId = localStorage.getItem('userId');
+  const email = localStorage.getItem('email');
 
+  return rawUser && userId && email ? '/profil' : '/register';
+}
   menuLinks: Signal<MenuLink[]> = signal([
     { label: 'Acceuil', path: '/', exact: true },
     { label: 'Ma dédicace', path: 'ma-dedikee' },

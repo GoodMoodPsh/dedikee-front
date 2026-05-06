@@ -125,7 +125,7 @@ $corner-lg: 5rem;
 }
 
 .form-label {
-  letter-spacing: 0.1rem;
+  letter-spacing: 0.16rem;
   text-transform: uppercase;
 }
 
@@ -161,6 +161,21 @@ $corner-lg: 5rem;
 
 .no-text-transform {
   text-transform: none;
+}
+input.form-control,
+textarea.form-control {
+  &::placeholder {
+    //font-family: 'Unbounded', sans-serif;
+  }
+
+  &:not(:placeholder-shown),
+  &:focus {
+    font-family: 'Sinkin Sans', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.04em;
+  }
 }
 
 button[type='submit'] {
@@ -234,6 +249,7 @@ button[type='submit'] {
   text-decoration: none;
   padding: 0.5rem 0;
   border-bottom: 2px solid $grey-3;
+  letter-spacing: 0.04em;
 
   &.dark {
     color: $dark;
@@ -249,7 +265,7 @@ button[type='submit'] {
 .link-decoration {
   text-decoration: none;
   border-bottom: 2px solid;
-
+letter-spacing: 0.04em;
   &.link-dark {
     border-bottom-color: $primary;
   }
@@ -373,7 +389,7 @@ a.btn {
 
   .btn-primary {
     &:hover {
-     // background: transparent;
+     background: $hover-primary;
       color: $white;
       border-color: $white;
     }
@@ -391,12 +407,12 @@ a.btn {
   .btn-dark,
   .btn-outline-light {
     &:hover {
-      background: $primary;
-      border-color: $primary;
+      background: $hover-black;
+     // border-color: $primary;
       color: $black;
 
       svg {
-        fill: $dark;
+        fill: $light;
       }
     }
   }
@@ -445,5 +461,31 @@ a.btn {
       color: $white;
       border-bottom-color: $white;
     }
+  }
+}
+
+button,
+.btn,
+a.btn {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    fill 0.5s ease,
+    transform 0.5s ease,
+    opacity 0.5s ease;
+}
+
+@media (hover: hover) {
+  button:hover,
+  .btn:hover,
+  a.btn:hover {
+    transform: translateY(-1px);
+  }
+
+  button:active,
+  .btn:active,
+  a.btn:active {
+    transform: translateY(0) scale(0.97);
   }
 }

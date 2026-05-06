@@ -8,13 +8,24 @@
     class="mt-2_5 mt-md-3_75 mt-lg-5 text-center d-md-flex justify-content-md-between align-items-md-center"
   >
     <div class="order-md-1">
-      <button
-        type="submit" style="color: white;"
-        class="btn btn-primary hover-dark btn-sm text-uppercase w-100 mb-0_75"
-        [disabled]="!isPaymentFormComplete()"
-      >
-        valider votre commande
-      </button>
+   <button
+  type="submit"
+  class="btn btn-primary hover btn-sm text-uppercase w-100 mb-0_75"
+  [disabled]="!isPaymentFormComplete()"
+  [ngStyle]="!isPaymentFormComplete()
+    ? {
+        'background-color': '#C9C7CD',
+        'border-color': '#C9C7CD',
+        'color': '#5E5662',
+        'cursor': 'not-allowed',
+        'opacity': '1'
+      }
+    : {
+        'color': 'white'
+      }"
+>
+  valider votre commande
+</button>
     </div>
 
     <a class="bold-link" routerLink="/ma-commande/mes-informations"

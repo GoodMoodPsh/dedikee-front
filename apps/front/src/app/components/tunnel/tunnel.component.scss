@@ -36,11 +36,27 @@ header {
   font-weight: 700;
 
   .step {
+    color: $black;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+
+    &:hover {
+      color: $primary;
+    }
+
     &.active {
       padding: 1.12rem 1.5rem;
       color: $white;
       background-color: $black;
       border-radius: 4.375rem;
+
+      &:hover {
+        color: $white;
+      }
     }
   }
 
@@ -65,7 +81,7 @@ header {
 :host ::ng-deep app-basket-recap-conf {
   display: block;
   width: 100%;
-  max-width: 372px;
+  max-width: 460px;
 }
 
 :host ::ng-deep app-message-card .btn {
@@ -134,6 +150,23 @@ header {
       color: $black;
       border-radius: 4.375rem;
       border: 1px solid $black;
+      text-decoration: none;
+
+      &:hover {
+        color: $primary;
+        border-color: $primary;
+      }
+
+      &.active {
+        color: $white;
+        background-color: $black;
+        border-color: $black;
+
+        &:hover {
+          color: $white;
+          border-color: $black;
+        }
+      }
     }
 
     .connector {

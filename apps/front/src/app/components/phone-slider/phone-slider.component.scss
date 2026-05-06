@@ -21,3 +21,13 @@
     }
   }
 }
+
+@media (max-width: 480px) {
+  :host {
+    ::ng-deep {
+      .phone-slide-img {
+        height: 30rem !important;
+      }
+    }
+  }
+}

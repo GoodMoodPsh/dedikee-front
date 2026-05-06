@@ -164,12 +164,20 @@
 
 .btn--black {
   background: $black;
-  color: $white;
+  color: $light;
 }
 
 .btn--yellow {
   background: $primary;
-  color: $white;
+  color: $light;
+}
+
+.btn--black:hover {
+  background: $hover-black;
+}
+
+.btn--yellow:hover {
+  background: $hover-primary;
 }
 /*
 .btn:disabled {

@@ -5,7 +5,7 @@
 }
 
 .image-container {
-  border-radius: 0.5rem;
+  border-radius: 1rem;
   margin: 0.5rem;
   height: 7.5rem;
   overflow: hidden;
@@ -17,6 +17,7 @@
 
 .message-title {
   width: 75%;
+  margin-bottom: 12px;
 }
 
 .large-btn-container {
@@ -32,11 +33,14 @@
   }
 
   .image-container {
-    min-width: 7.5rem;
+    min-width: 8.5rem;
   }
 
   .message-container {
     flex: 1;
+  }
+  .btn-primary:hover{
+    background-color: $hover-primary !important;
   }
 
   .message-title {

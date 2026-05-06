@@ -16,12 +16,11 @@ import {
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ThemeType } from '../../models/theme';
-import { AttachMailSvgComponent } from "../svg/attach-mail-svg.component";
 
 @Component({
   selector: 'app-submittable-input',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, AttachMailSvgComponent],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './submittable-input.component.html',
   styleUrl: './submittable-input.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

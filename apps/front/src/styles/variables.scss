@@ -6,15 +6,32 @@
 $md-breakpoint: map-get($grid-breakpoints, md);
 $lg-breakpoint: map-get($grid-breakpoints, lg);
 
+
+
 // colors
+
+$primary: #BB33FF;
+$secondary: #F6D9FF;
+$light:#fff;
+$hover-primary:#9500D6;
+$hover-black:#342E38;
+$hover-light:#E7E6E9;
+$hover-transparent:#19161A;
+
 $dark-grey: #2d2e33;
 $grey: #AEA9B1;
 $grey-1: #c7c8c9;
 $grey-2: #808080;
 $grey-3: #5a5a5a;
+$grey-4: #19161A;
+
 $smoke: #fafafa;
 $dark-yellow: #a98e00;
+$grey-text:#5E5662;
+
 
 // header
 $header-height: 4rem;
 $header-md-height: 6rem;
+$letter-spacing-base: 0.04em;
+

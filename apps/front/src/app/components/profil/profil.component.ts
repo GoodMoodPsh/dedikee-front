@@ -7,6 +7,7 @@ import { EditContactComponent } from '../modal/edit-contact/edit-contact.compone
 import { EditAddressComponent } from '../modal/edit-address/edit-address.component';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { HttpClient } from '@angular/common/http';
+import { ToastrService } from 'ngx-toastr';
 
 
 type PreferenceType = 'none' | 'email' | 'sms' | 'both';
@@ -64,15 +65,18 @@ type UserDedicationWithOrderNumber = {
 export class ProfilComponent implements OnInit {
   private http = inject(HttpClient);
 
-  readonly profilUrl = '/images/jpg/profilimg.jpg';
+  readonly profilUrl = '/images/jpg/profilimg.png';
 
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
+  private toastrService = inject(ToastrService);
+  
 
   readonly resetPasswordLoading = signal(false);
   readonly isEditCoordinatesModalOpen = signal(false);
   readonly isEditAddressModalOpen = signal(false);
   readonly preferenceLoading = signal(false);
+  
 
   user = signal<ProfileUser>({
     id: '',
@@ -235,7 +239,12 @@ export class ProfilComponent implements OnInit {
     } catch (e) {
       console.error('UPDATE PREFERENCE ERROR', e);
       this.user.update((u) => ({ ...u, preference: previousPreference }));
-      toast.error("Une erreur est survenue lors de la mise à jour des préférences.");
+      this.toastrService.error(
+        'COMPTE CRÉÉ AVEC SUCCÈS!',
+        'Une erreur est survenue lors de la mise à jour des préférences.'
+      );
+
+     // toast.error("Une erreur est survenue lors de la mise à jour des préférences.");
     } finally {
       this.preferenceLoading.set(false);
     }
@@ -275,7 +284,12 @@ export class ProfilComponent implements OnInit {
     const email = this.user().email?.trim();
 
     if (!email) {
-      toast.warning("Aucune adresse email n'est associée à ce compte.");
+      this.toastrService.warning(
+        '',
+        'Aucune adresse email n\'est associée à ce compte.'
+      );
+
+      //toast.warning("Aucune adresse email n'est associée à ce compte.");
       return;
     }
 
@@ -283,10 +297,20 @@ export class ProfilComponent implements OnInit {
 
     try {
       await this.authService.forgotPassword({ email });
-      toast.success("Si un compte existe, un email de réinitialisation a été envoyé.");
+      this.toastrService.success(
+        '',
+        'Si un compte existe, un email de réinitialisation a été envoyé.'
+      );
+
+     // toast.success("Si un compte existe, un email de réinitialisation a été envoyé.");
     } catch (e) {
       console.error('FORGOT PASSWORD ERROR', e);
-      toast.error("Une erreur est survenue. Réessaie plus tard.");
+      this.toastrService.error(
+        '',
+        'Une erreur est survenue. Réessaie plus tard.'
+      );
+
+     // toast.error("Une erreur est survenue. Réessaie plus tard.");
     } finally {
       this.resetPasswordLoading.set(false);
     }
@@ -318,7 +342,7 @@ export class ProfilComponent implements OnInit {
 
 private async generateInvoicePdf(order: OrderHistoryItem): Promise<Uint8Array> {
   const templateBytes = await this.http
-    .get('/images/pdf/TAYC_Template_Facture.pdf', {
+    .get('/images/pdf/Template_Facture.pdf', {
       responseType: 'arraybuffer',
     })
     .toPromise();
@@ -357,7 +381,6 @@ private async generateInvoicePdf(order: OrderHistoryItem): Promise<Uint8Array> {
   };
 
   const invoiceNumber = this.buildInvoiceNumber(order);
-  const customerNumber = user.id || '-';
   const issueDate = order.date;
   const paymentMethod = 'CB';
 
@@ -374,10 +397,10 @@ private async generateInvoicePdf(order: OrderHistoryItem): Promise<Uint8Array> {
   drawText(invoiceNumber, 63, 84, { size: 26, bold: true });
 
   // Bloc informations commande
-  drawText(order.orderNumber, 960, 295, { size: 16 });
-  drawText(customerNumber, 930, 324, { size: 16 });
-  drawText(issueDate, 1010, 350, { size: 16 });
-  drawText(paymentMethod, 1068, 382, { size: 16 });
+  drawText(order.orderNumber, 930, 293, { size: 16 });
+  drawText(order.orderNumber, 930, 324, { size: 16 });
+  drawText(issueDate, 930, 350, { size: 16 });
+  drawText(paymentMethod, 970, 380, { size: 16 });
 
   // Adresse de facturation
   drawText(user.fullName || '-', 65, 294, { size: 16, bold: true });
@@ -463,9 +486,9 @@ private async generateInvoicePdf(order: OrderHistoryItem): Promise<Uint8Array> {
   drawText(this.formatPrice(totalTtc), 1035, y, { size: 16, bold: true });
 
   // Totaux
-  drawText(this.formatPrice(totalHt), 1037, 918, { size: 14 });
-  drawText(this.formatPrice(totalVat), 1037, 960, { size: 14 });
-  drawText(this.formatPrice(totalTtc), 1010, 1035, { size: 20, bold: true });
+  drawText(this.formatPrice(totalHt), 1037, 697, { size: 14 });
+  drawText(this.formatPrice(totalVat), 1037, 740, { size: 14 });
+  drawText(this.formatPrice(totalTtc), 1010, 815, { size: 20, bold: true });
 
   return await pdfDoc.save();
 }
@@ -564,7 +587,7 @@ private buildArticleLabel(order: OrderHistoryItem): string {
   }
 
   return this.sanitizePdfText(
-    `$ Pour ${recipient} - ${order.occasion}${suffix}`
+    `Pour ${recipient} - ${order.occasion}${suffix}`
   );
 }
 
@@ -593,7 +616,12 @@ private formatInvoiceDate(date: Date): string {
 
   async logout(): Promise<void> {
     this.authService.logout();
-    toast.success('Déconnexion réussie');
+    this.toastrService.success(
+        'Déconnexion réussie!',
+        ''
+      );
+
+    //toast.success('Déconnexion réussie');
     await this.router.navigate(['/login'], { replaceUrl: true });
   }
 }

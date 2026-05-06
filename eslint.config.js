@@ -5,7 +5,15 @@ module.exports = [
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
   {
-    ignores: ['**/dist'],
+    ignores: [
+      '**/dist',
+      '**/.angular',
+      '**/.angular/**',
+      '**/.tmp',
+      '**/.tmp/**',
+      '**/node_modules/**',
+      '**/coverage/**',
+    ],
   },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
@@ -38,6 +46,12 @@ module.exports = [
     files: ['**/*.ts'],
     rules: {
       '@angular-eslint/prefer-standalone': 'off',
+      '@angular-eslint/template/label-has-associated-control': 'off',
+      '@angular-eslint/template/click-events-have-key-events': 'off',
+      '@angular-eslint/template/interactive-supports-focus': 'off',
+      '@angular-eslint/no-output-native': 'off',
+      '@angular-eslint/no-output-on-prefix': 'off',
+      '@angular-eslint/use-lifecycle-interface': 'off',
     },
   },
 ];

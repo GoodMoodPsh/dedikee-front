@@ -23,20 +23,22 @@
     </div>
   }
 
-  <div class="d-flex flex-column flex-md-row justify-content-md-end">
+<div class="d-flex flex-column flex-md-row justify-content-md-end">
   <button
-  class="btn btn-primary hover-dark text-uppercase d-flex align-items-center justify-content-center order-md-1 text-white"
-  (click)="delete()"
->
-  <span class="me-0_75">Supprimer</span>
-  <app-trash-svg />
-</button>
+    style="padding: 12px 18px;"
+    class="btn btn-primary hover text-uppercase d-flex align-items-center order-md-1 text-white"
+    (click)="delete()"
+  >
+    <span class="me-0_75">Supprimer</span>
+    <app-trash-svg />
+  </button>
 
-    <button
-      class="btn btn-outline-dark text-uppercase mt-1 mt-md-0 me-md-1 order-md-0"
-      (click)="close()"
-    >
-      Annuler
-    </button>
-  </div>
+  <button
+    style="padding: 12px 18px;"
+    class="btn btn-outline-dark text-uppercase mt-1 mt-md-0 me-md-1 order-md-0"
+    (click)="close()"
+  >
+    Annuler
+  </button>
+</div>
 </div>

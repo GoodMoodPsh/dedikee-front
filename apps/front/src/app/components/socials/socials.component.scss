@@ -4,3 +4,17 @@
   gap: 2.5rem;
   flex-wrap: wrap;
 }
+
+:host a {
+  display: inline-flex;
+  transition: all 0.2s ease;
+}
+
+:host a:hover {
+  opacity: 0.8;
+  transform: translateY(-1px) scale(1.08);
+}
+
+:host a:active {
+  transform: scale(0.95);
+}

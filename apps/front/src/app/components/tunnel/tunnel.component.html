@@ -12,21 +12,26 @@
       class="d-flex stepper align-items-center text-uppercase mb-2_5 mb-md-3_75 mb-lg-5"
     >
       @for (step of steps(); let index = $index, last = $last; track index) {
-        <div class="step" [ngClass]="{ active: step.isActive }">
-          <span class="d-md-none">
-            @if (step.isActive) {
-              {{ step.label }}
-            } @else {
-              {{ index + 1 | number: '2.0-0' }}
-            }
-          </span>
-          <span class="d-none d-md-block">{{ step.label }}</span>
-        </div>
-
-        @if (!last) {
-          <div class="connector"></div>
-        }
+  <a
+    class="step"
+    [routerLink]="step.path ? '/' + step.path : '/ma-commande'"
+    [ngClass]="{ active: step.isActive }"
+  >
+    <span class="d-md-none">
+      @if (step.isActive) {
+        {{ step.label }}
+      } @else {
+        {{ index + 1 | number: '2.0-0' }}
       }
+    </span>
+
+    <span class="d-none d-md-block">{{ step.label }}</span>
+  </a>
+
+  @if (!last) {
+    <div class="connector"></div>
+  }
+}
     </div>
 
     @if (isConfirmation()) {
@@ -60,10 +65,20 @@
     <div class="recap-wrapper">
       <app-basket-recap-conf [isCollapsible]="true" [withItems]="true" />
 
-      <div class="d-none d-md-block mt-1_5">
+      <div class="mt-1_5">
         <app-dedikee-warning />
       </div>
     </div>
+
+
+    <!-- <div class="col-12 col-md-5 mt-1_5 mt-md-0 ps-md-2_5 ps-lg-5">
+       <app-basket-recap-conf [isCollapsible]="true" [withItems]="true" />
+
+      <div class="mt-1_5">
+        <app-dedikee-warning />
+      </div>
+    </div> -->
+    
   </div>
 </div>
     }

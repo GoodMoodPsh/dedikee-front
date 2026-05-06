@@ -1,33 +1,43 @@
+@import '../../../styles/variables';
+
 .recap {
-  background: #111;
+  background: #19161A;
   border-radius: 28px;
- // padding: 28px 26px;
+  padding: 32px 28px;
   box-shadow: 0 20px 40px rgba(0,0,0,0.25);
 
   .recap-title {
     font-weight: 800;
     font-size: 20px;
-    letter-spacing: 1px;
+    letter-spacing: 0.04em;
   }
 
   .recap-prices {
     .price {
-      font-size: 12px;
-      font-weight: 500;
-      color: grey;
+      font-size: 14px;
+      font-weight: 400;
+      color: $grey;
+      letter-spacing: -0.04em;
     }
   }
 
-  .recap-total {
-    color: #fff;
-    font-weight: 700;
+
+
+  .fw-medium{
+    font-family: 'Sinkin Sans', sans-serif;
+    font-weight: 600 !important;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.02em !important;
+  }
+
+
 
     .total-price {
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 600;
+      letter-spacing: 0.04em !important;
     }
-  }
-
   .tax-info {
     width: 18px;
     height: 18px;
@@ -42,7 +52,7 @@
 
   .delivery-banner {
     margin: 22px 0;
-    background: #313131;
+    background: #000;
     border-radius: 14px;
     padding: 16px;
     gap: 12px;
@@ -52,18 +62,34 @@
   }
 
   .recap-button {
-    width: 100%;
-    background: #BB33FF;
-    border: none;
-    border-radius: 40px;
-    padding: 18px;
-    font-weight: 700;
-    font-size: 12px;
-    color: #fff;
-    text-transform: uppercase;
-    //margin-top: 12px;
+  width: 100%;
+  background: $primary;
+  border: none;
+  border-radius: 40px;
+  padding: 18px;
+  font-weight: 700;
+  font-size: 12px;
+  color: $light;
+  text-transform: uppercase;
+  margin-top: 18px;
+  box-shadow: none;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background: $hover-primary;
+    color: $light;
+    box-shadow: none;
   }
 
+  &:disabled {
+    background-color: #C9C7CD !important;
+    border-color: #C9C7CD !important;
+    color: #5E5662 !important;
+    cursor: not-allowed;
+    opacity: 1 !important;
+  }
+}
   .express-payment {
     margin-top: 24px;
     background: #000;
@@ -73,9 +99,10 @@
 
     .express-title {
       color: #FFFF;
-      font-size: 11px;
-      letter-spacing: 2px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
       margin-bottom: 10px;
+      font-weight: 500;
       //opacity: ;
     }
 

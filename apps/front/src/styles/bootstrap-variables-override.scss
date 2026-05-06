@@ -1,6 +1,7 @@
 // colors
 //$primary: #ffdb1f;
 $primary: #BB33FF;
+$min-contrast-ratio: 3;
 $secondary: #AEA9B1;
 
 
@@ -80,7 +81,7 @@ $form-switch-color: #AEA9B1;
 $form-switch-width: 3rem;
 $form-switch-padding-start: $form-switch-width + 0.5rem;
 $form-switch-border-radius: 4.25rem;
-$form-switch-checked-color: $black;
+
 
 // card
 $card-spacer-y: 1.5rem;

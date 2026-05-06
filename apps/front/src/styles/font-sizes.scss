@@ -32,7 +32,7 @@
   font-style: normal;
   font-weight: 800;
   line-height: normal;
-  letter-spacing: 0.06rem;
+  letter-spacing: 0.04rem;
   text-transform: uppercase;
 }
 
@@ -41,7 +41,7 @@
   font-style: normal;
   font-weight: 800;
   line-height: normal;
-  letter-spacing: 0.05rem;
+  letter-spacing: 0.04rem;
   text-transform: uppercase;
 }
 
@@ -101,27 +101,37 @@
   font-style: normal;
   font-weight: 300;
   line-height: 1.25rem;
-  letter-spacing: 0.06rem;
+  letter-spacing: 0.04rem;
 }
 
 .body-regular--big,
 .body-regular-all--big,
 .body-regular-all--big * {
   line-height: 1.375rem;
-  letter-spacing: 0.03rem;
+  letter-spacing: 0.04rem;
 }
 
 .body-small,
 .body-small-all,
 .body-small-all * {
   font-family: 'Sinkin Sans';
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-style: normal;
   font-weight: 300;
   line-height: 1rem;
-  letter-spacing: 0.025rem;
+  letter-spacing: 0.04rem;
 }
 
+.body-small-recap,
+.body-small-all-recap,
+.body-small-all-recap * {
+  font-family: 'Sinkin Sans';
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: 0.08rem;
+}
 @media (min-width: $md-breakpoint) {
   .surtitle {
     font-size: 1.25rem;
@@ -164,14 +174,14 @@
   .body-regular-all--big * {
     font-size: 0.875rem;
     line-height: 1.5rem;
-    letter-spacing: 0.035rem;
+    letter-spacing: 0.04rem;
   }
 }
 
 @media (min-width: $lg-breakpoint) {
   .surtitle {
     font-size: 1.5rem;
-    letter-spacing: 0.06rem;
+    letter-spacing: 0.04rem;
   }
 
   .surtitle-xsmall {
@@ -181,12 +191,12 @@
 
   .h1 {
     font-size: 2.5rem;
-    letter-spacing: 0.1rem;
+    letter-spacing: 0.4rem;
   }
 
   .h2 {
     font-size: 2rem;
-    letter-spacing: 0.08rem;
+    letter-spacing: 0.04rem;
   }
 
   .h3 {
@@ -197,7 +207,7 @@
 
   .h5_6-h4 {
     font-size: 1.25rem;
-    letter-spacing: 0.05rem;
+    letter-spacing: 0.04rem;
   }
 
   .body-regular--big,

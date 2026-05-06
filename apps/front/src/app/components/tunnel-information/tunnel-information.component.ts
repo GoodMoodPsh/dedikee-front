@@ -19,7 +19,6 @@ import { valueChangesWithInitial } from '../../functions/form';
 import { BillingInformation } from '../../models/api';
 import { OrderService } from '../../services/order.service';
 import { FormLabelComponent } from '../form-label/form-label.component';
-import { MessageCardComponent } from "../message-card/message-card.component";
 
 interface InformationForm {
   email: FormControl<string | null>;
@@ -41,7 +40,7 @@ interface InformationForm {
 @Component({
   selector: 'app-tunnel-information',
   standalone: true,
-  imports: [ReactiveFormsModule, FormLabelComponent, RouterLink, MessageCardComponent],
+  imports: [ReactiveFormsModule, FormLabelComponent, RouterLink],
   templateUrl: './tunnel-information.component.html',
   styleUrl: './tunnel-information.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

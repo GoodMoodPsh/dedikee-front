@@ -25,6 +25,14 @@
   flex: 0.6; // code postal plus petit
 }
 
+.payment-btn:disabled {
+  background-color: #C9C7CD !important;
+  border-color: #C9C7CD !important;
+  color: #5E5662 !important;
+  cursor: not-allowed;
+  opacity: 1 !important;
+}
+
 /* Responsive mobile */
 @media (max-width: 768px) {
   .form-row {

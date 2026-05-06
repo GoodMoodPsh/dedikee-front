@@ -17,7 +17,6 @@ import {
 } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { HeaderService } from '../../services/header.service';
-import { BasketRecapComponent } from '../basket-recap/basket-recap.component';
 import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.component';
 import { LogoSvgComponent } from '../svg/logo-svg.component';
 import { MessageCardComponent } from "../message-card/message-card.component";
@@ -67,7 +66,7 @@ export class TunnelComponent implements OnInit, OnDestroy {
     return [
       {
         label: 'Panier',
-        path: '',
+        path: 'mon-panier',
       },
       {
         label: 'Informations',

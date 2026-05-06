@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { environment } from '../../../environments/environment';
-import { toast } from 'ngx-sonner';
+import { ToastrService } from 'ngx-toastr';
+
 
 @Component({
   selector: 'app-reset-password',
@@ -24,6 +24,8 @@ export class ResetPasswordComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+    private toastrService = inject(ToastrService);
+  
 
   readonly loading = signal(false);
   readonly errorMessage = signal<string | null>(null);
@@ -48,6 +50,7 @@ export class ResetPasswordComponent {
   }
 
   async onSubmit() {
+    
     if (this.form.invalid || !this.token) {
       this.form.markAllAsTouched();
       return;
@@ -62,18 +65,26 @@ export class ResetPasswordComponent {
         newPassword: this.form.value.newPassword!,
       });
 
-      alert('Mot de passe modifié avec succès ✅');
+      this.toastrService.success(
+        '',
+        'Mot de passe modifié avec succès!'
+      );
+      //alert('Mot de passe modifié avec succès ✅');
 
       await this.router.navigateByUrl('/login');
-    } catch (e: any) {
-      const msg = e?.message ?? 'UNKNOWN_ERROR';
+    } catch (e: unknown) {
+  const error = e as {
+    message?: string;
+  };
 
-      this.errorMessage.set(
-        msg === 'TOKEN_INVALID_OR_EXPIRED'
-          ? 'Le lien est invalide ou expiré.'
-          : 'Erreur lors de la réinitialisation.'
-      );
-    } finally {
+  const msg = error.message ?? 'UNKNOWN_ERROR';
+
+  this.errorMessage.set(
+    msg === 'TOKEN_INVALID_OR_EXPIRED'
+      ? 'Le lien est invalide ou expiré.'
+      : 'Erreur lors de la réinitialisation.'
+  );
+} finally {
       this.loading.set(false);
     }
   }

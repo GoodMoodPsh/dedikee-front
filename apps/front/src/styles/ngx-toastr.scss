@@ -3,10 +3,15 @@
 @import './variables';
 
 .toast-container {
+  bottom: 3rem !important;
+
+  @media (max-width: 768px) {
+    bottom: 3.5rem !important; // un peu plus d’air sur mobile
+  }
   .ngx-toastr {
     display: flex;
     flex-direction: column;
-    min-width: 300px;
+    min-width: 400px;
     width: fit-content !important;
     max-width: 90%;
     color: $black !important;
@@ -28,7 +33,7 @@
 
     &.toast-success {
       background-image: url('/images/webp/success-toast-icon.webp');
-      background-color: $success;
+      background-color: $white;
     }
 
     &.toast-error {

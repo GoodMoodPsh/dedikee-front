@@ -38,6 +38,9 @@
 }
 }
 
+.link-primary{
+  color: #9500D6!important;
+}
 
 
 .form-check-label {
@@ -126,5 +129,18 @@
     background-color: #F6D9FF;
     border-color: #F6D9FF;
     color: $black;
+    letter-spacing: 0.02em;
   }
+}
+
+.submit-btn:disabled {
+  background-color: #C9C7CD !important;
+  border-color: #C9C7CD !important;
+  color: #5E5662; // ou #000 selon ton design
+  cursor: not-allowed;
+  opacity: 1; // important pour éviter le fade Bootstrap
+}
+
+.submit-btn:disabled svg {
+  fill: #5E5662 !important;
 }

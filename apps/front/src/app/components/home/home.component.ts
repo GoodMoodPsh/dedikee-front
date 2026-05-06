@@ -6,14 +6,13 @@ import {
   OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { HeaderService } from '../../services/header.service';
 import { PhoneSliderComponent } from '../phone-slider/phone-slider.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [FaIconComponent, RouterLink, PhoneSliderComponent],
+  imports: [ RouterLink, PhoneSliderComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

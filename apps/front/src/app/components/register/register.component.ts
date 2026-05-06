@@ -4,7 +4,8 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { environment } from '../../../environments/environment';
-import { toast } from 'ngx-sonner';
+import { ToastrService } from 'ngx-toastr';
+
 
 
 
@@ -22,6 +23,8 @@ export class RegisterComponent {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private toastrService = inject(ToastrService);
+  
 
   // ✅ mot de passe par défaut (min 8)
   private readonly DEFAULT_PASSWORD = 'password123';
@@ -36,11 +39,11 @@ export class RegisterComponent {
   return crypto.randomUUID().replace(/-/g, '') + 'A1';
 }
 async onContinue() {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      toast.warning('Veuillez saisir un email valide.');
-      return;
-    }
+    // if (this.form.invalid) {
+    //   this.form.markAllAsTouched();
+    //   toast.warning('Veuillez saisir un email valide.');
+    //   return;
+    // }
 
     const email = this.form.value.email ?? '';
 
@@ -56,31 +59,39 @@ async onContinue() {
       // 2. Envoi automatique du mail de reset
       await this.authService.forgotPassword({ email });
 
-      toast.success(
-        'Compte créé avec succès. Un email de réinitialisation du mot de passe a été envoyé.'
+      this.toastrService.success(
+        'COMPTE CRÉÉ AVEC SUCCÈS!',
+        'Un email de réinitialisation du mot de passe a été envoyé.'
       );
 
       // option : redirection
       await this.router.navigateByUrl('/login');
 
-    } catch (err: any) {
-      console.error('Erreur création compte :', err);
+    }catch (e: unknown) {
+  console.error('Erreur création compte :', e);
 
-      const status = err?.status;
-      const message = err?.error?.message;
+  const error = e as {
+    status?: number;
+    error?: {
+      message?: string;
+    };
+  };
 
-      if (status === 409 || message === 'EMAIL_ALREADY_USED') {
-        toast.error('Cet email est déjà utilisé.');
-        return;
-      }
+  const status = error.status;
+  const message = error.error?.message;
 
-      if (status === 400) {
-        toast.error('Email invalide.');
-        return;
-      }
+  if (status === 409 || message === 'EMAIL_ALREADY_USED') {
+    this.toastrService.error('', 'Cet email est déjà utilisé.');
+    return;
+  }
 
-      toast.error('Erreur serveur. Réessaie plus tard.');
-    }
+  if (status === 400) {
+    this.toastrService.error('', 'Email invalide.');
+    return;
+  }
+
+  this.toastrService.error('', 'Erreur serveur. Réessaie plus tard.');
+}
   }
 
   onCreateAccount() {

@@ -20,7 +20,6 @@ import { DedikeeWarningComponent } from '../dedikee-warning/dedikee-warning.comp
 import { MessageCardComponent } from '../message-card/message-card.component';
 import { TrashSvgComponent } from '../svg/trash-svg.component';
 import { CommonModule } from '@angular/common';
-import { BasketSvgComponent } from "../svg/basket-svg.component";
 
 @Component({
   selector: 'app-basket',
@@ -34,7 +33,6 @@ import { BasketSvgComponent } from "../svg/basket-svg.component";
     DedikeeWarningComponent,
     TrashSvgComponent,
     CommonModule,
-    BasketSvgComponent
 ],
   templateUrl: './basket.component.html',
   styleUrl: './basket.component.scss',
